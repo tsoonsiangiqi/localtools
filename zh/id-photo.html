@@ -48,7 +48,6 @@
   <a class="link" href="zh/remove-background.html">去除背景</a>
   <a class="link" href="zh/compress-image.html">压缩图片</a>
   <a class="link" href="zh/merge-pdf.html">合并 PDF</a>
-  <a class="link" href="zh/jpg-to-pdf.html">JPG 转 PDF</a>
   <a class="link" href="my-files.html">我的文件</a>
   <span class="langs">🌐 <a href="id-photo.html" hreflang="en">EN</a><a href="zh/id-photo.html" hreflang="zh-Hans" class="on">中文</a><a href="ms/id-photo.html" hreflang="ms">BM</a><a href="th/id-photo.html" hreflang="th">ไทย</a><a href="ko/id-photo.html" hreflang="ko">한국어</a></span>
   <button class="btn small" data-install hidden style="margin-left:auto">⬇ 安装应用</button>
@@ -58,7 +57,13 @@
   <h1>证件照在线制作</h1>
   <p class="sub">选择国家和证件，官方尺寸自动套用。支持 103 个国家、276 种证件。</p>
 
-  <div class="panel">
+  <div class="drop" id="drop">
+    <strong>把正面照片拖到这里，或点击选择</strong>
+    <span style="color:var(--muted)">正对镜头 · 光线均匀 · 露出肩膀 · 手机自拍即可</span>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+
+  <div class="panel" style="margin-top:16px">
     <div class="row">
       <label class="opt">国家/地区
         <input id="csearch" placeholder="输入搜索…" style="font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:150px">
@@ -68,12 +73,6 @@
     <div class="sizes" id="docs"></div>
     <div id="specinfo" style="margin-top:14px;font-size:14px;background:#fafbff;border:1px solid var(--line);border-radius:12px;padding:12px 14px"></div>
   </div>
-
-  <div class="drop" id="drop" style="margin-top:16px">
-    <strong>把正面照片拖到这里，或点击选择</strong>
-    <span style="color:var(--muted)">正对镜头 · 光线均匀 · 露出肩膀 · 手机自拍即可</span>
-  </div>
-  <input type="file" id="file" accept="image/*" hidden>
 
   <div class="panel" id="work" hidden>
     <div class="status" id="status"></div>

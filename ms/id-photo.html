@@ -48,7 +48,6 @@
   <a class="link" href="ms/remove-background.html">Buang Latar Belakang</a>
   <a class="link" href="ms/compress-image.html">Mampatkan Imej</a>
   <a class="link" href="ms/merge-pdf.html">Gabung PDF</a>
-  <a class="link" href="ms/jpg-to-pdf.html">JPG ke PDF</a>
   <a class="link" href="my-files.html">Fail Saya</a>
   <span class="langs">🌐 <a href="id-photo.html" hreflang="en">EN</a><a href="zh/id-photo.html" hreflang="zh-Hans">中文</a><a href="ms/id-photo.html" hreflang="ms" class="on">BM</a><a href="th/id-photo.html" hreflang="th">ไทย</a><a href="ko/id-photo.html" hreflang="ko">한국어</a></span>
   <button class="btn small" data-install hidden style="margin-left:auto">⬇ Pasang apl</button>
@@ -58,7 +57,13 @@
   <h1>Pembuat Gambar Pasport &amp; ID</h1>
   <p class="sub">Pilih negara dan dokumen — saiz rasmi ditetapkan secara automatik. 103 negara, 276 dokumen.</p>
 
-  <div class="panel">
+  <div class="drop" id="drop">
+    <strong>Letakkan gambar menghadap depan di sini, atau klik untuk pilih</strong>
+    <span style="color:var(--muted)">Hadap kamera · cahaya sekata · bahu kelihatan · swafoto telefon pun boleh</span>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+
+  <div class="panel" style="margin-top:16px">
     <div class="row">
       <label class="opt">Negara
         <input id="csearch" placeholder="Taip untuk cari…" style="font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:150px">
@@ -68,12 +73,6 @@
     <div class="sizes" id="docs"></div>
     <div id="specinfo" style="margin-top:14px;font-size:14px;background:#fafbff;border:1px solid var(--line);border-radius:12px;padding:12px 14px"></div>
   </div>
-
-  <div class="drop" id="drop" style="margin-top:16px">
-    <strong>Letakkan gambar menghadap depan di sini, atau klik untuk pilih</strong>
-    <span style="color:var(--muted)">Hadap kamera · cahaya sekata · bahu kelihatan · swafoto telefon pun boleh</span>
-  </div>
-  <input type="file" id="file" accept="image/*" hidden>
 
   <div class="panel" id="work" hidden>
     <div class="status" id="status"></div>

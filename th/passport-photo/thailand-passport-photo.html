@@ -44,7 +44,6 @@
   <a class="link" href="th/remove-background.html">ลบพื้นหลัง</a>
   <a class="link" href="th/compress-image.html">ย่อขนาดรูป</a>
   <a class="link" href="th/merge-pdf.html">รวม PDF</a>
-  <a class="link" href="th/jpg-to-pdf.html">JPG เป็น PDF</a>
   <a class="link" href="my-files.html">ไฟล์ของฉัน</a>
   <span class="langs">🌐 <a href="passport-photo/thailand-passport-photo.html" hreflang="en">EN</a><a href="th/passport-photo/thailand-passport-photo.html" hreflang="th" class="on">ไทย</a></span>
   <button class="btn small" data-install hidden style="margin-left:auto">⬇ ติดตั้งแอป</button>
@@ -54,7 +53,13 @@
   <h1>รูปหนังสือเดินทางไทย (พาสปอร์ต)</h1>
   <p class="sub">40 × 60 มม. · 472×709 พิกเซล · พื้นหลังสีขาว — ตั้งค่าให้อัตโนมัติ</p>
 
-  <div class="panel">
+  <div class="drop" id="drop">
+    <strong>ลากรูปหน้าตรงมาวางที่นี่ หรือคลิกเพื่อเลือก</strong>
+    <span style="color:var(--muted)">หันหน้าตรง · แสงสม่ำเสมอ · เห็นหัวไหล่ · ใช้รูปเซลฟี่จากมือถือได้</span>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+
+  <div class="panel" style="margin-top:16px">
     <div class="row">
       <label class="opt">ประเทศ
         <input id="csearch" placeholder="พิมพ์เพื่อค้นหา…" style="font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:150px">
@@ -64,12 +69,6 @@
     <div class="sizes" id="docs"></div>
     <div id="specinfo" style="margin-top:14px;font-size:14px;background:#fafbff;border:1px solid var(--line);border-radius:12px;padding:12px 14px"></div>
   </div>
-
-  <div class="drop" id="drop" style="margin-top:16px">
-    <strong>ลากรูปหน้าตรงมาวางที่นี่ หรือคลิกเพื่อเลือก</strong>
-    <span style="color:var(--muted)">หันหน้าตรง · แสงสม่ำเสมอ · เห็นหัวไหล่ · ใช้รูปเซลฟี่จากมือถือได้</span>
-  </div>
-  <input type="file" id="file" accept="image/*" hidden>
 
   <div class="panel" id="work" hidden>
     <div class="status" id="status"></div>
