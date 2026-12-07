@@ -75,7 +75,7 @@
       <li>Download the single photo for online applications, or the 4×6" sheet to print for a few cents.</li>
     </ol>
     <h2>Supported sizes</h2>
-    <p>US passport &amp; visa 2×2 in · UK / EU / Schengen / Singapore / Australia 35×45 mm · China passport 33×48 mm · Malaysia 35×50 mm · 1-inch 25×35 mm · 2-inch 35×49 mm · Japan 30×40 mm.</p>
+    <p>Singapore ICA e-Services 400×514 px · US passport &amp; visa 2×2 in · UK / EU / Schengen / Singapore / Australia 35×45 mm · China passport 33×48 mm · Malaysia 35×50 mm · 1-inch 25×35 mm · 2-inch 35×49 mm · Japan 30×40 mm.</p>
     <h2>FAQ</h2>
     <h3>Will it be accepted?</h3><p>Sizes follow common official dimensions, but each authority has its own rules. Check the latest requirements of the office you apply to.</p>
     <h3>Is my photo uploaded?</h3><p>No. The AI runs inside your browser.</p>
@@ -90,7 +90,9 @@ const $ = id => document.getElementById(id);
 const DPI = 300, mm = v => Math.round(v / 25.4 * DPI);
 
 // [label, width mm, height mm, head-width ratio]
+// Optional 5th/6th values: exact pixel size required for online upload.
 const SIZES = [
+  ['Singapore ICA online 400×514 px', 35, 45, 0.58, 400, 514],
   ['US 2×2 in', 50.8, 50.8, 0.50],
   ['35×45 mm (UK/EU/SG/AU)', 35, 45, 0.58],
   ['China passport 33×48', 33, 48, 0.60],
@@ -100,10 +102,10 @@ const SIZES = [
   ['Japan 30×40', 30, 40, 0.60],
 ];
 const COLORS = ['#ffffff', '#438edb', '#d9001b', '#f0f0f0'];
-let sizeIdx = 1, color = '#ffffff', cut = null, bbox = null, headW = 0, headCx = 0, srcName = 'photo';
+let sizeIdx = 0, color = '#ffffff', cut = null, bbox = null, headW = 0, headCx = 0, srcName = 'photo';
 
 function buildControls() {
-  try { sizeIdx = +(localStorage.getItem('idp_size') ?? 1); color = localStorage.getItem('idp_color') || color; } catch {}
+  try { sizeIdx = +(localStorage.getItem('idp_size') ?? 0); color = localStorage.getItem('idp_color') || color; } catch {}
   $('sizes').innerHTML = '';
   SIZES.forEach((s, i) => {
     const b = document.createElement('button'); b.textContent = s[0]; b.className = i === sizeIdx ? 'on' : '';
@@ -144,8 +146,8 @@ function analyse(bmp) {
 }
 
 function drawPhoto() {
-  const [label, wmm, hmm, ratio] = SIZES[sizeIdx];
-  const W = mm(wmm), H = mm(hmm);
+  const [label, wmm, hmm, ratio, pw, ph] = SIZES[sizeIdx];
+  const W = pw || mm(wmm), H = ph || mm(hmm);
   const c = $('photo'); c.width = W; c.height = H;
   const x = c.getContext('2d');
   x.fillStyle = color; x.fillRect(0, 0, W, H);
@@ -160,7 +162,10 @@ function drawPhoto() {
   return c;
 }
 
-function drawSheet(photo) {
+function drawSheet(digital) {
+  const [, wmm, hmm] = SIZES[sizeIdx];
+  let photo = digital;
+  if (digital.width !== mm(wmm)) { photo = document.createElement('canvas'); photo.width = mm(wmm); photo.height = mm(hmm); photo.getContext('2d').drawImage(digital, 0, 0, photo.width, photo.height); }
   const SW = 6 * DPI, SH = 4 * DPI, gap = mm(2);
   const c = $('sheet'); c.width = SW; c.height = SH;
   const x = c.getContext('2d');
