@@ -1,5 +1,5 @@
 // Offline support: cache the site, libraries and the AI model after first use.
-const CACHE = 'localtools-v5';
+const CACHE = 'localtools-v6';
 const CORE = ['./', 'index.html', 'remove-background.html', 'compress-image.html', 'merge-pdf.html', 'jpg-to-pdf.html',
   'id-photo.html', 'my-files.html', 'assets/idphoto.js', 'assets/convert.js', 'image-converter.html', 'assets/specs.json', 'assets/style.css', 'assets/common.js', 'assets/vendor/pdf-lib.min.js', 'favicon.svg', 'manifest.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });

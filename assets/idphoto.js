@@ -19,6 +19,9 @@ const TZ = {
   'Australia/Adelaide': 'AU', 'Pacific/Auckland': 'NZ',
 };
 
+// Countries with the most passport-photo demand; the US is the default when we can't detect the visitor's country.
+const DEFAULT_COUNTRY = 'us';
+const POPULAR = ['us', 'india', 'uk', 'canada', 'australia', 'schengen', 'china', 'philippines', 'saudi-arabia', 'uae', 'malaysia', 'singapore'];
 let SPECS = [], country = null, doc = null, color = '#ffffff', cut = null, box = null, srcName = 'photo', lib = null;
 
 function store(k, v) { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch {} return v; }
@@ -30,7 +33,7 @@ function detectCountry() {
   try { iso = TZ[Intl.DateTimeFormat().resolvedOptions().timeZone] || ''; } catch {}
   if (!iso) for (const l of navigator.languages || []) { const m = l.match(/-([A-Z]{2})$/i); if (m) { iso = m[1].toUpperCase(); break; } }
   const c = SPECS.find(c => c.iso === iso);
-  return c ? c.id : 'us';
+  return c ? c.id : DEFAULT_COUNTRY;
 }
 
 function findDoc(slug) {
@@ -40,7 +43,9 @@ function findDoc(slug) {
 
 function buildCountrySelect() {
   const sel = $('country');
-  sel.innerHTML = SPECS.map(c => `<option value="${c.id}">${c.flag} ${c.name}</option>`).join('');
+  const opt = c => `<option value="${c.id}">${c.flag} ${c.name}</option>`;
+  const top = POPULAR.map(id => SPECS.find(c => c.id === id)).filter(Boolean);
+  sel.innerHTML = `<optgroup label="Most popular">${top.map(opt).join('')}</optgroup><optgroup label="All countries A–Z">${SPECS.map(opt).join('')}</optgroup>`;
   sel.value = country.id;
   sel.onchange = () => { setCountry(sel.value); render(); };
   $('csearch').oninput = () => {
