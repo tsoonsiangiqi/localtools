@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<title>PNG to WebP Converter – Free, Batch, No Upload | LocalTools</title>
+<meta name="description" content="Convert PNG to WebP online for free. Batch convert in your browser in seconds - no upload, no sign-up, no watermark.">
+<link rel="canonical" href="https://tsoonsiangiqi.github.io/localtools/convert/png-to-webp.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert PNG to WebP?", "acceptedAnswer": {"@type": "Answer", "text": "Drop your PNG files on this page; they are converted to WebP in your browser and you can download them immediately."}}, {"@type": "Question", "name": "Are my images uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Conversion happens inside your browser, so your photos stay on your device."}}, {"@type": "Question", "name": "Does converting remove location data?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The converted file is re-encoded without the original EXIF metadata such as GPS location."}}]}</script>
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="index.html">Local<span>Tools</span></a>
+  <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
+  <a class="link" href="image-converter.html">Image Converter</a>
+  <a class="link" href="remove-background.html">Remove Background</a>
+  <a class="link" href="compress-image.html">Compress Image</a>
+  <a class="link" href="merge-pdf.html">Merge PDF</a>
+  <a class="link" href="jpg-to-pdf.html">JPG to PDF</a>
+  <a class="link" href="my-files.html">My Files</a>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install app</button>
+</nav></header>
+<main>
+  <p class="center"><span class="badge">🔒 Converted on your device · nothing uploaded</span></p>
+  <h1>PNG to WebP Converter</h1>
+  <p class="sub">Convert PNG images to WebP in bulk — free and private.</p>
+
+  <div class="panel row" style="justify-content:center">
+    <label class="opt">Convert to <select id="to" style="font-size:16px;padding:6px 10px;border-radius:8px"></select></label>
+    <label class="opt" id="qwrap">Quality <b id="qv">90</b>% <input type="range" id="q" min="40" max="100" value="90"></label>
+    <label class="opt" id="bgwrap">Transparent areas become <input type="color" id="bg" value="#ffffff"></label>
+    <label class="opt">Max width
+      <select id="maxw"><option value="0">Original</option><option value="3840">3840 px</option><option value="1920">1920 px</option><option value="1280">1280 px</option><option value="800">800 px</option></select></label>
+  </div>
+  <div class="drop" id="drop" style="margin-top:16px">
+    <strong>Drop images here, click to choose, or paste</strong>
+    <span style="color:var(--muted)">HEIC · HEIF · JPG · PNG · WebP · AVIF · GIF · BMP · TIFF · SVG · ICO — batch supported</span>
+  </div>
+  <input type="file" id="file" accept="image/*,.heic,.heif,.hif,.tif,.tiff,.svg,.ico,.bmp,.avif" multiple hidden>
+  <div class="panel" id="work" hidden>
+    <div class="row" style="justify-content:space-between"><div id="summary"></div><button class="btn" id="all">Download all</button></div>
+    <ul class="filelist" id="list" style="margin-top:14px"></ul>
+  </div>
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+<section class="content">
+  <h2>How to convert PNG to WebP</h2>
+  <ol><li>Drop your PNG files into the box above (or click to choose). You can add many at once.</li>
+  <li>WebP is already selected. Adjust quality if you want smaller files.</li>
+  <li>Click <b>Download</b> or <b>Download all</b>.</li></ol>
+  <h2>About PNG and WebP</h2>
+  <p>PNG is lossless and supports transparency, which makes it great for screenshots and logos, though files can be large. WebP is Google&#x27;s web image format. It&#x27;s small, but some editors and upload forms still don&#x27;t accept it.</p>
+  <h2>FAQ</h2>
+  <h3>Is this PNG to WebP converter free?</h3><p>Yes, with no sign-up, no watermark and no file limit.</p>
+  <h3>Are my files uploaded?</h3><p>No. Conversion happens in your browser.</p>
+  <h2>Related converters</h2><p><a href="convert/heic-to-webp.html">HEIC to WebP</a> · <a href="convert/png-to-jpg.html">PNG to JPG</a> · <a href="convert/jpg-to-webp.html">JPG to WebP</a> · <a href="convert/png-to-ico.html">PNG to ICO</a> · <a href="convert/png-to-gif.html">PNG to GIF</a> · <a href="convert/png-to-bmp.html">PNG to BMP</a> · <a href="convert/png-to-tiff.html">PNG to TIFF</a> · <a href="convert/png-to-avif.html">PNG to AVIF</a></p>
+  <p><a href="image-converter.html">← All formats</a></p>
+</section>
+</main>
+<footer>© LocalTools · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> ·
+Photo specs based on <a href="https://github.com/BlondDev-Art/passport-photo-specs">passport-photo-specs</a> (MIT) with our corrections</footer>
+<script type="module">
+import { initConverter } from './assets/convert.js';
+initConverter({"to": "webp"});
+</script>
+</body>
+</html>
