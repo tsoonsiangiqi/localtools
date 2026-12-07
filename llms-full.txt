@@ -225,11 +225,11 @@ Sizes: width x height in millimetres; digital size in pixels. Always confirm wit
 - Italy Residence Permit (Permesso di soggiorno): 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/italy-residence-permit-photo.html
 
 ## Japan (official: https://www.mofa.go.jp/)
-- Japan Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/japan-visa-photo.html
-- Japan Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/japan-passport-photo.html
+- Japan Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34.0 mm. Maker: https://pdffoto.com/passport-photo/japan-visa-photo.html
+- Japan Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34.0 mm. Maker: https://pdffoto.com/passport-photo/japan-passport-photo.html
 - Japan Residence Card: 30x40 mm, 354x472 px, background: Plain white, head ~27 mm. Maker: https://pdffoto.com/passport-photo/japan-residence-card-photo.html
-- Japan My Number Card: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/japan-my-number-card-photo.html
-- Japan e-Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/japan-evisa-photo.html
+- Japan My Number Card: 35x45 mm, 413x531 px, background: Plain light grey, head ~34.0 mm. Maker: https://pdffoto.com/passport-photo/japan-my-number-card-photo.html
+- Japan e-Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34.0 mm. Maker: https://pdffoto.com/passport-photo/japan-evisa-photo.html
 
 ## Jordan
 - Jordan Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/jordan-passport-photo.html
@@ -262,9 +262,9 @@ Sizes: width x height in millimetres; digital size in pixels. Always confirm wit
 - Lithuania Passport: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/lithuania-passport-photo.html
 
 ## Malaysia (official: https://www.imi.gov.my/)
-- Malaysia Passport: 35x50 mm, 413x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/malaysia-passport-photo.html
-- Malaysia Visa: 35x50 mm, 413x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/malaysia-visa-photo.html
-- Malaysia eVISA / eNTRI: 35x50 mm, 413x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/malaysia-evisa-photo.html
+- Malaysia Passport: 35x50 mm, 413x591 px, background: Plain white, head ~27.5 mm. Maker: https://pdffoto.com/passport-photo/malaysia-passport-photo.html
+- Malaysia Visa: 35x50 mm, 413x591 px, background: Plain white, head ~27.5 mm. Maker: https://pdffoto.com/passport-photo/malaysia-visa-photo.html
+- Malaysia eVISA / eNTRI: 35x50 mm, 413x591 px, background: Plain white, head ~27.5 mm. Maker: https://pdffoto.com/passport-photo/malaysia-evisa-photo.html
 
 ## Malta
 - Malta Passport: 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/malta-passport-photo.html
@@ -374,11 +374,11 @@ Sizes: width x height in millimetres; digital size in pixels. Always confirm wit
 - Serbia ID Card: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/serbia-id-card-photo.html
 
 ## Singapore (official: https://www.ica.gov.sg/photo-guidelines)
-- Singapore Passport: 35x45 mm, 400x514 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/singapore-passport-photo.html
-- Singapore NRIC / ID Card: 35x45 mm, 400x514 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/singapore-nric-photo.html
-- Singapore Visa: 35x45 mm, 400x514 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/singapore-visa-photo.html
-- Singapore Employment Pass (EP): 35x45 mm, 400x514 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/singapore-employment-pass-photo.html
-- Singapore S Pass: 35x45 mm, 400x514 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/singapore-s-pass-photo.html
+- Singapore Passport: 35x45 mm, 400x514 px, background: Plain white, head ~34.0 mm. Maker: https://pdffoto.com/passport-photo/singapore-passport-photo.html
+- Singapore NRIC / ID Card: 35x45 mm, 400x514 px, background: Plain white, head ~34.0 mm. Maker: https://pdffoto.com/passport-photo/singapore-nric-photo.html
+- Singapore Visa: 35x45 mm, 400x514 px, background: Plain white, head ~34.0 mm. Maker: https://pdffoto.com/passport-photo/singapore-visa-photo.html
+- Singapore Employment Pass (EP): 35x45 mm, 400x514 px, background: Plain white, head ~34.0 mm. Maker: https://pdffoto.com/passport-photo/singapore-employment-pass-photo.html
+- Singapore S Pass: 35x45 mm, 400x514 px, background: Plain white, head ~34.0 mm. Maker: https://pdffoto.com/passport-photo/singapore-s-pass-photo.html
 
 ## Slovakia
 - Slovakia Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/slovakia-passport-photo.html

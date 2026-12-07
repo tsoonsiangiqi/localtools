@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JPG ke PDF – Tukar Gambar ke PDF Percuma, Tanpa Muat Naik | PDFfoto</title>
+<meta name="description" content="Tukar imej JPG, PNG dan WebP kepada satu PDF secara percuma. Pilih saiz halaman A4 atau Letter dan jidar. Dalam pelayar, tanpa muat naik.">
+<link rel="canonical" href="https://pdffoto.com/ms/jpg-to-pdf.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Boleh tukar gambar iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Ya untuk JPG/PNG. Untuk HEIC, gunakan penukar HEIC ke JPG dahulu."}}, {"@type": "Question", "name": "Kualiti menurun?", "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Imej dimasukkan pada kualiti asal."}}]}</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/ms/jpg-to-pdf.html">
+<meta property="og:title" content="JPG ke PDF – Tukar Gambar ke PDF Percuma, Tanpa Muat Naik | PDFfoto">
+<meta property="og:description" content="Tukar imej JPG, PNG dan WebP kepada satu PDF secara percuma. Pilih saiz halaman A4 atau Letter dan jidar. Dalam pelayar, tanpa muat naik.">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JPG ke PDF – Tukar Gambar ke PDF Percuma, Tanpa Muat Naik | PDFfoto">
+<meta name="twitter:description" content="Tukar imej JPG, PNG dan WebP kepada satu PDF secara percuma. Pilih saiz halaman A4 atau Letter dan jidar. Dalam pelayar, tanpa muat naik.">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="alternate" hreflang="en" href="https://pdffoto.com/jpg-to-pdf.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://pdffoto.com/zh/jpg-to-pdf.html">
+<link rel="alternate" hreflang="ms" href="https://pdffoto.com/ms/jpg-to-pdf.html">
+<link rel="alternate" hreflang="th" href="https://pdffoto.com/th/jpg-to-pdf.html">
+<link rel="alternate" hreflang="ko" href="https://pdffoto.com/ko/jpg-to-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://pdffoto.com/jpg-to-pdf.html">
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="ms/"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="ms/id-photo.html">Gambar Pasport &amp; ID ✨</a>
+  <a class="link" href="ms/image-converter.html">Penukar Imej</a>
+  <a class="link" href="ms/remove-background.html">Buang Latar Belakang</a>
+  <a class="link" href="ms/compress-image.html">Mampatkan Imej</a>
+  <a class="link" href="ms/merge-pdf.html">Gabung PDF</a>
+  <a class="link" href="ms/jpg-to-pdf.html">JPG ke PDF</a>
+  <a class="link" href="my-files.html">Fail Saya</a>
+    <span class="langs">🌐 <a href="jpg-to-pdf.html" hreflang="en">EN</a><a href="zh/jpg-to-pdf.html" hreflang="zh-Hans">中文</a><a href="ms/jpg-to-pdf.html" hreflang="ms" class="on">BM</a><a href="th/jpg-to-pdf.html" hreflang="th">ไทย</a><a href="ko/jpg-to-pdf.html" hreflang="ko">한국어</a></span>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Pasang apl</button>
+</nav></header>
+
+<main>
+  <p class="center"><span class="badge">🔒 Ditukar dalam peranti anda</span></p>
+  <h1>JPG ke PDF</h1>
+  <p class="sub">Jadikan foto, imbasan dan tangkapan skrin satu PDF dalam beberapa saat.</p>
+
+  <div class="panel row" style="justify-content:center">
+    <label class="opt">Saiz halaman
+      <select id="size">
+        <option value="fit">Ikut saiz imej</option>
+        <option value="a4" selected>A4</option>
+        <option value="letter">US Letter</option>
+      </select></label>
+    <label class="opt">Jidar
+      <select id="margin">
+        <option value="0">Tiada</option>
+        <option value="20" selected>Kecil</option>
+        <option value="40">Besar</option>
+      </select></label>
+  </div>
+
+  <div class="drop" id="drop" style="margin-top:16px">
+    <strong>Letakkan imej di sini, klik untuk pilih, atau tampal</strong>
+    <span style="color:var(--muted)">JPG, PNG, WebP · banyak fail</span>
+  </div>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+
+  <div class="panel" id="work" hidden>
+    <ul class="filelist" id="list"></ul>
+    <div class="status" id="status"></div>
+    <p class="center"><button class="btn" id="go">Cipta PDF</button></p>
+  </div>
+
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+
+  <section class="content"><h2>Cara tukar JPG ke PDF</h2><ol><li>Tambah imej dan susun.</li><li>Pilih saiz halaman dan jidar.</li><li>Klik Cipta PDF.</li></ol><h2>FAQ</h2><h3>Boleh tukar gambar iPhone?</h3><p>Ya untuk JPG/PNG. Untuk HEIC, gunakan penukar HEIC ke JPG dahulu.</p><h3>Kualiti menurun?</h3><p>Tidak. Imej dimasukkan pada kualiti asal.</p></section>
+</main>
+
+<footer>© PDFfoto · Semua pemprosesan berlaku dalam pelayar anda · <a href="privacy.html">Privasi</a> · <a href="terms.html">Terma &amp; Hak Cipta</a></footer>
+
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script type="module">
+import { setupDrop, download, fmtSize, track, saveHistory, rememberInputs } from './assets/i18n/ms/common.js';
+const $ = id => document.getElementById(id);
+let files = [];
+const SIZES = { a4: [595.28, 841.89], letter: [612, 792] };
+
+function render() {
+  $('work').hidden = !files.length;
+  $('list').innerHTML = '';
+  files.forEach((f, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<b>${i + 1}.</b><span class="name"></span><span style="color:var(--muted)">${fmtSize(f.size)}</span>
+      <button data-a="up">↑</button><button data-a="down">↓</button><button data-a="del">✕</button>`;
+    li.querySelector('.name').textContent = f.name;
+    li.onclick = e => {
+      const a = e.target.dataset.a; if (!a) return;
+      if (a === 'del') files.splice(i, 1);
+      if (a === 'up' && i > 0) [files[i - 1], files[i]] = [files[i], files[i - 1]];
+      if (a === 'down' && i < files.length - 1) [files[i + 1], files[i]] = [files[i], files[i + 1]];
+      render();
+    };
+    $('list').appendChild(li);
+  });
+}
+
+// Convert any image to JPEG/PNG bytes pdf-lib can embed.
+async function toEmbeddable(file) {
+  if (file.type === 'image/jpeg' || file.type === 'image/png') return { bytes: await file.arrayBuffer(), type: file.type };
+  const img = await createImageBitmap(file);
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  c.getContext('2d').drawImage(img, 0, 0);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  return { bytes: await blob.arrayBuffer(), type: 'image/png' };
+}
+
+rememberInputs('jpg2pdf', ['size', 'margin']);
+setupDrop($('drop'), $('file'), fs => { files.push(...fs.filter(f => f.type.startsWith('image/'))); render(); });
+
+$('go').onclick = async () => {
+  $('go').disabled = true; $('status').textContent = 'Mencipta PDF…';
+  try {
+    const pdf = await PDFLib.PDFDocument.create();
+    const m = +$('margin').value, size = $('size').value;
+    for (const f of files) {
+      const { bytes, type } = await toEmbeddable(f);
+      const img = type === 'image/png' ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
+      let [pw, ph] = size === 'fit' ? [img.width + 2 * m, img.height + 2 * m] : SIZES[size];
+      if (size !== 'fit' && img.width > img.height) [pw, ph] = [ph, pw]; // landscape
+      const page = pdf.addPage([pw, ph]);
+      const s = Math.min((pw - 2 * m) / img.width, (ph - 2 * m) / img.height);
+      const w = img.width * s, h = img.height * s;
+      page.drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+    }
+    const outBlob = new Blob([await pdf.save()], { type: 'application/pdf' });
+    download(outBlob, 'images.pdf');
+    saveHistory(outBlob, 'images.pdf', 'JPG to PDF');
+    $('status').innerHTML = `<span class="ok">Siap!</span> ${files.length} halaman.`;
+    track('jpg2pdf');
+  } catch (e) { $('status').textContent = 'Gagal: ' + e.message; }
+  $('go').disabled = false;
+};
+</script>
+</body>
+</html>

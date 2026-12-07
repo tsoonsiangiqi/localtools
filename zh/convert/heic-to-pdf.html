@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<base href="../../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEIC 转 PDF – 免费在线批量转换，不上传 | PDFfoto</title>
+<meta name="description" content="免费在线把 HEIC 转换成 PDF，支持批量，在浏览器中几秒完成，无需上传、无需注册、无水印。">
+<link rel="canonical" href="https://pdffoto.com/zh/convert/heic-to-pdf.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这个 HEIC 转 PDF 工具免费吗？", "acceptedAnswer": {"@type": "Answer", "text": "免费，无需注册、没有水印、不限文件数量。"}}, {"@type": "Question", "name": "文件会被上传吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。转换在你的浏览器中完成。"}}]}</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/zh/convert/heic-to-pdf.html">
+<meta property="og:title" content="HEIC 转 PDF – 免费在线批量转换，不上传 | PDFfoto">
+<meta property="og:description" content="免费在线把 HEIC 转换成 PDF，支持批量，在浏览器中几秒完成，无需上传、无需注册、无水印。">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HEIC 转 PDF – 免费在线批量转换，不上传 | PDFfoto">
+<meta name="twitter:description" content="免费在线把 HEIC 转换成 PDF，支持批量，在浏览器中几秒完成，无需上传、无需注册、无水印。">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="alternate" hreflang="en" href="https://pdffoto.com/convert/heic-to-pdf.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://pdffoto.com/zh/convert/heic-to-pdf.html">
+<link rel="alternate" hreflang="ms" href="https://pdffoto.com/ms/convert/heic-to-pdf.html">
+<link rel="alternate" hreflang="th" href="https://pdffoto.com/th/convert/heic-to-pdf.html">
+<link rel="alternate" hreflang="ko" href="https://pdffoto.com/ko/convert/heic-to-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://pdffoto.com/convert/heic-to-pdf.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="zh/">PDF<span>foto</span></a>
+  <a class="link" href="zh/id-photo.html">证件照制作 ✨</a>
+  <a class="link" href="zh/image-converter.html">图片格式转换</a>
+  <a class="link" href="zh/remove-background.html">去除背景</a>
+  <a class="link" href="zh/compress-image.html">压缩图片</a>
+  <a class="link" href="zh/merge-pdf.html">合并 PDF</a>
+  <a class="link" href="zh/jpg-to-pdf.html">JPG 转 PDF</a>
+  <a class="link" href="my-files.html">我的文件</a>
+  <span class="langs">🌐 <a href="convert/heic-to-pdf.html" hreflang="en">EN</a><a href="zh/convert/heic-to-pdf.html" hreflang="zh-Hans" class="on">中文</a><a href="ms/convert/heic-to-pdf.html" hreflang="ms">BM</a><a href="th/convert/heic-to-pdf.html" hreflang="th">ไทย</a><a href="ko/convert/heic-to-pdf.html" hreflang="ko">한국어</a></span>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ 安装应用</button>
+</nav></header>
+<main>
+  <p class="center"><span class="badge">🔒 在你的设备上转换 · 不上传任何文件</span></p>
+  <h1>HEIC 转 PDF</h1>
+  <p class="sub">批量把 HEIC 图片转换成 PDF，免费又安全。</p>
+
+  <div class="panel row" style="justify-content:center">
+    <label class="opt">转换为 <select id="to" style="font-size:16px;padding:6px 10px;border-radius:8px"></select></label>
+    <label class="opt" id="qwrap">画质 <b id="qv">90</b>% <input type="range" id="q" min="40" max="100" value="90"></label>
+    <label class="opt" id="bgwrap">透明部分填充为 <input type="color" id="bg" value="#ffffff"></label>
+    <label class="opt">最大宽度
+      <select id="maxw"><option value="0">原始</option><option value="3840">3840 px</option><option value="1920">1920 px</option><option value="1280">1280 px</option><option value="800">800 px</option></select></label>
+  </div>
+  <div class="drop" id="drop" style="margin-top:16px">
+    <strong>把图片拖到这里、点击选择或粘贴</strong>
+    <span style="color:var(--muted)">HEIC · HEIF · JPG · PNG · WebP · AVIF · GIF · BMP · TIFF · SVG · ICO — 支持批量</span>
+  </div>
+  <input type="file" id="file" accept="image/*,.heic,.heif,.hif,.tif,.tiff,.svg,.ico,.bmp,.avif" multiple hidden>
+  <div class="panel" id="work" hidden>
+    <div class="row" style="justify-content:space-between"><div id="summary"></div><button class="btn" id="all">全部下载</button></div>
+    <ul class="filelist" id="list" style="margin-top:14px"></ul>
+  </div>
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+<section class="content"><h2>如何把 HEIC 转成 PDF</h2><ol><li>把 HEIC 文件拖进上面的框（或点击选择），可以一次加很多张。</li><li>已经自动选好 PDF。</li><li>点击“下载”或“全部下载”。</li></ol><h2>FAQ</h2><h3>这个 HEIC 转 PDF 工具免费吗？</h3><p>免费，无需注册、没有水印、不限文件数量。</p><h3>文件会被上传吗？</h3><p>不会。转换在你的浏览器中完成。</p><p><a href="zh/convert/heic-to-jpg.html">HEIC 转 JPG</a> · <a href="zh/convert/heic-to-png.html">HEIC 转 PNG</a> · <a href="zh/convert/heic-to-pdf.html">HEIC 转 PDF</a> · <a href="zh/convert/webp-to-jpg.html">WebP 转 JPG</a> · <a href="zh/convert/png-to-jpg.html">PNG 转 JPG</a> · <a href="zh/convert/jpg-to-png.html">JPG 转 PNG</a></p></section>
+</main>
+<footer>© PDFfoto · 所有处理都在你的浏览器中完成 · <a href="privacy.html">隐私政策</a> · <a href="terms.html">条款与版权</a> ·
+证件照规格基于 <a href="https://github.com/BlondDev-Art/passport-photo-specs">passport-photo-specs</a> (MIT) 并经我们修正</footer>
+<script type="module">
+import { initConverter } from './assets/i18n/zh/convert.js';
+initConverter({"to": "pdf"});
+</script>
+</body>
+</html>

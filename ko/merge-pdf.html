@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF 합치기 – 무료 온라인 PDF 병합, 업로드 없음 | PDFfoto</title>
+<meta name="description" content="여러 PDF 파일을 무료로 하나로 합치세요. 순서를 정한 뒤 브라우저에서 병합 — 업로드·워터마크 없음.">
+<link rel="canonical" href="https://pdffoto.com/ko/merge-pdf.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "파일 크기 제한이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "서버 제한은 없어요. 아주 큰 파일은 기기 메모리에 따라 달라집니다."}}, {"@type": "Question", "name": "문서가 업로드되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 계약서와 청구서는 기기에 그대로 남아요."}}]}</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/ko/merge-pdf.html">
+<meta property="og:title" content="PDF 합치기 – 무료 온라인 PDF 병합, 업로드 없음 | PDFfoto">
+<meta property="og:description" content="여러 PDF 파일을 무료로 하나로 합치세요. 순서를 정한 뒤 브라우저에서 병합 — 업로드·워터마크 없음.">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF 합치기 – 무료 온라인 PDF 병합, 업로드 없음 | PDFfoto">
+<meta name="twitter:description" content="여러 PDF 파일을 무료로 하나로 합치세요. 순서를 정한 뒤 브라우저에서 병합 — 업로드·워터마크 없음.">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="alternate" hreflang="en" href="https://pdffoto.com/merge-pdf.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://pdffoto.com/zh/merge-pdf.html">
+<link rel="alternate" hreflang="ms" href="https://pdffoto.com/ms/merge-pdf.html">
+<link rel="alternate" hreflang="th" href="https://pdffoto.com/th/merge-pdf.html">
+<link rel="alternate" hreflang="ko" href="https://pdffoto.com/ko/merge-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://pdffoto.com/merge-pdf.html">
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="ko/"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="ko/id-photo.html">여권·증명사진 ✨</a>
+  <a class="link" href="ko/image-converter.html">이미지 변환</a>
+  <a class="link" href="ko/remove-background.html">배경 제거</a>
+  <a class="link" href="ko/compress-image.html">이미지 압축</a>
+  <a class="link" href="ko/merge-pdf.html">PDF 합치기</a>
+  <a class="link" href="ko/jpg-to-pdf.html">JPG를 PDF로</a>
+  <a class="link" href="my-files.html">내 파일</a>
+    <span class="langs">🌐 <a href="merge-pdf.html" hreflang="en">EN</a><a href="zh/merge-pdf.html" hreflang="zh-Hans">中文</a><a href="ms/merge-pdf.html" hreflang="ms">BM</a><a href="th/merge-pdf.html" hreflang="th">ไทย</a><a href="ko/merge-pdf.html" hreflang="ko" class="on">한국어</a></span>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ 앱 설치</button>
+</nav></header>
+
+<main>
+  <p class="center"><span class="badge">🔒 PDF는 기기에서 합쳐집니다</span></p>
+  <h1>PDF 합치기</h1>
+  <p class="sub">원하는 순서로 PDF를 합치세요. 무료, 안전, 워터마크 없음.</p>
+
+  <div class="drop" id="drop">
+    <strong>PDF 파일을 끌어다 놓거나 클릭해서 선택하세요</strong>
+    <span style="color:var(--muted)">원하는 만큼 추가하세요</span>
+  </div>
+  <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+
+  <div class="panel" id="work" hidden>
+    <ul class="filelist" id="list"></ul>
+    <div class="status" id="status"></div>
+    <p class="center"><button class="btn" id="merge">PDF 합치기</button></p>
+  </div>
+
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+
+  <section class="content"><h2>PDF 합치는 방법</h2><ol><li>PDF 파일을 두 개 이상 추가하세요.</li><li>↑ ↓로 순서를 정하세요.</li><li>PDF 합치기를 누르면 합친 파일이 다운로드됩니다.</li></ol><h2>FAQ</h2><h3>파일 크기 제한이 있나요?</h3><p>서버 제한은 없어요. 아주 큰 파일은 기기 메모리에 따라 달라집니다.</p><h3>문서가 업로드되나요?</h3><p>아니요. 계약서와 청구서는 기기에 그대로 남아요.</p></section>
+</main>
+
+<footer>© PDFfoto · 모든 처리는 브라우저에서 이루어집니다 · <a href="privacy.html">개인정보</a> · <a href="terms.html">이용약관·저작권</a></footer>
+
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script type="module">
+import { setupDrop, download, fmtSize, track, saveHistory } from './assets/i18n/ko/common.js';
+const $ = id => document.getElementById(id);
+let files = [];
+
+function render() {
+  $('work').hidden = !files.length;
+  $('list').innerHTML = '';
+  files.forEach((f, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<b>${i + 1}.</b><span class="name"></span><span style="color:var(--muted)">${fmtSize(f.size)}</span>
+      <button data-a="up">↑</button><button data-a="down">↓</button><button data-a="del">✕</button>`;
+    li.querySelector('.name').textContent = f.name;
+    li.onclick = e => {
+      const a = e.target.dataset.a; if (!a) return;
+      if (a === 'del') files.splice(i, 1);
+      if (a === 'up' && i > 0) [files[i - 1], files[i]] = [files[i], files[i - 1]];
+      if (a === 'down' && i < files.length - 1) [files[i + 1], files[i]] = [files[i], files[i + 1]];
+      render();
+    };
+    $('list').appendChild(li);
+  });
+  $('merge').disabled = files.length < 2;
+  $('status').textContent = files.length < 2 ? 'PDF를 2개 이상 추가하세요.' : '';
+}
+
+setupDrop($('drop'), $('file'), fs => {
+  files.push(...fs.filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')));
+  render();
+});
+
+$('merge').onclick = async () => {
+  $('merge').disabled = true; $('status').textContent = '합치는 중…';
+  try {
+    const out = await PDFLib.PDFDocument.create();
+    for (const f of files) {
+      const src = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+      const pages = await out.copyPages(src, src.getPageIndices());
+      pages.forEach(p => out.addPage(p));
+    }
+    const bytes = await out.save();
+    const outBlob = new Blob([bytes], { type: 'application/pdf' });
+    download(outBlob, 'merged.pdf');
+    saveHistory(outBlob, 'merged.pdf', 'Merge PDF');
+    $('status').innerHTML = `<span class="ok">완료!</span> ${out.getPageCount()}페이지를 합쳤어요.`;
+    track('merge');
+  } catch (e) {
+    $('status').textContent = '합칠 수 없어요: ' + e.message + ' (암호가 걸린 파일이 있나요?)';
+  }
+  $('merge').disabled = false;
+};
+</script>
+</body>
+</html>

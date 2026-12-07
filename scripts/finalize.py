@@ -10,13 +10,25 @@ OLD = 'https://tsoonsiangiqi.github.io/localtools'
 OG_IMG = SITE + '/og-image.png'
 NEEDS_CDN = ('initIdPhoto', 'initConverter', 'background-removal')
 
+import json
+HL = {'en': 'en', 'zh': 'zh-Hans', 'ms': 'ms', 'th': 'th', 'ko': 'ko'}
+LN = {'en': 'EN', 'zh': '中文', 'ms': 'BM', 'th': 'ไทย', 'ko': '한국어'}
+_h = json.loads((ROOT / 'data/hreflang.json').read_text()) if (ROOT / 'data/hreflang.json').exists() else {}
+GROUPS = {}
+for en, langs in _h.items():
+    g = {'en': en, **langs}
+    for path in g.values():
+        GROUPS[path] = g
+def url_of(path):
+    return SITE + '/' + path.replace('index.html', '')
 count = 0
 for p in ROOT.rglob('*.html'):
     if any(part in ('scripts', 'data', '.git') for part in p.parts):
         continue
     s = p.read_text()
     o = s
-    s = s.replace('<a class="logo" href="index.html">PDF<span>foto</span></a>', '<a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30">PDF<span>foto</span></a>')
+    s = s.replace('<a class="logo" href="index.html">PDF<span>foto</span></a>', '<a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>')
+    s = re.sub(r'(<img src="favicon.svg" alt="PDFfoto logo" width="30" height="30">)PDF<span>foto</span>', r'\1<b class="wm">PDF<span>foto</span></b>', s)
     s = s.replace(OLD, SITE).replace('Local<span>Tools</span>', 'PDF<span>foto</span>').replace('LocalTools', BRAND)
     s = s.replace('https://github.com/tsoonsiangiqi/localtools', 'https://github.com/tsoonsiangiqi/localtools')  # repo URL unchanged
     title = re.search(r'<title>(.*?)</title>', s, re.S)
@@ -40,6 +52,17 @@ for p in ROOT.rglob('*.html'):
               '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{t}">',
               f'<meta name="twitter:description" content="{d}">', f'<meta name="twitter:image" content="{OG_IMG}">',
               '<link rel="apple-touch-icon" href="icon-180.png">', '<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">']
+    g = GROUPS.get(rel)
+    if g:
+        for k, path in g.items():
+            block.append(f'<link rel="alternate" hreflang="{HL[k]}" href="{url_of(path)}">')
+        block.append(f'<link rel="alternate" hreflang="x-default" href="{url_of(g["en"])}">')
+    # language switcher in the nav
+    s = re.sub(r'<span class="langs">.*?</span>\n?', '', s, flags=re.S)
+    targets = g or {'en': 'index.html', **{k: f'{k}/index.html' for k in ('zh', 'ms', 'th', 'ko')}}
+    cur = rel.split('/')[0] if rel.split('/')[0] in LN else 'en'
+    sw = ''.join(f'<a href="{targets[k].replace("index.html", "") or "./"}" hreflang="{HL[k]}"{" class=\"on\"" if k == cur else ""}>{LN[k]}</a>' for k in LN if k in targets)
+    s = s.replace('<button class="btn small" data-install', f'<span class="langs">🌐 {sw}</span>\n  <button class="btn small" data-install', 1)
     if any(k in s for k in NEEDS_CDN):
         block.append('<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>')
     block.append('<script type="module" src="assets/analytics.js"></script>')

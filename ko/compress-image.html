@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진 용량 줄이기 – JPG, PNG, WebP 무료 이미지 압축 | PDFfoto</title>
+<meta name="description" content="JPG, PNG, WebP 이미지 용량을 최대 90%까지 무료로 줄이세요. 브라우저에서 일괄 압축·크기 조절, 업로드 없음.">
+<link rel="canonical" href="https://pdffoto.com/ko/compress-image.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "얼마나 줄어드나요?", "acceptedAnswer": {"@type": "Answer", "text": "휴대폰 사진은 품질 70–80%에서 보통 60–90% 줄어들고 눈에 띄는 차이는 거의 없어요."}}, {"@type": "Question", "name": "안전한가요?", "acceptedAnswer": {"@type": "Answer", "text": "파일이 컴퓨터 밖으로 나가지 않습니다."}}]}</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/ko/compress-image.html">
+<meta property="og:title" content="사진 용량 줄이기 – JPG, PNG, WebP 무료 이미지 압축 | PDFfoto">
+<meta property="og:description" content="JPG, PNG, WebP 이미지 용량을 최대 90%까지 무료로 줄이세요. 브라우저에서 일괄 압축·크기 조절, 업로드 없음.">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사진 용량 줄이기 – JPG, PNG, WebP 무료 이미지 압축 | PDFfoto">
+<meta name="twitter:description" content="JPG, PNG, WebP 이미지 용량을 최대 90%까지 무료로 줄이세요. 브라우저에서 일괄 압축·크기 조절, 업로드 없음.">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="alternate" hreflang="en" href="https://pdffoto.com/compress-image.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://pdffoto.com/zh/compress-image.html">
+<link rel="alternate" hreflang="ms" href="https://pdffoto.com/ms/compress-image.html">
+<link rel="alternate" hreflang="th" href="https://pdffoto.com/th/compress-image.html">
+<link rel="alternate" hreflang="ko" href="https://pdffoto.com/ko/compress-image.html">
+<link rel="alternate" hreflang="x-default" href="https://pdffoto.com/compress-image.html">
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="ko/"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="ko/id-photo.html">여권·증명사진 ✨</a>
+  <a class="link" href="ko/image-converter.html">이미지 변환</a>
+  <a class="link" href="ko/remove-background.html">배경 제거</a>
+  <a class="link" href="ko/compress-image.html">이미지 압축</a>
+  <a class="link" href="ko/merge-pdf.html">PDF 합치기</a>
+  <a class="link" href="ko/jpg-to-pdf.html">JPG를 PDF로</a>
+  <a class="link" href="my-files.html">내 파일</a>
+    <span class="langs">🌐 <a href="compress-image.html" hreflang="en">EN</a><a href="zh/compress-image.html" hreflang="zh-Hans">中文</a><a href="ms/compress-image.html" hreflang="ms">BM</a><a href="th/compress-image.html" hreflang="th">ไทย</a><a href="ko/compress-image.html" hreflang="ko" class="on">한국어</a></span>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ 앱 설치</button>
+</nav></header>
+
+<main>
+  <p class="center"><span class="badge">🔒 이미지는 기기에서 압축됩니다</span></p>
+  <h1>이미지 압축 (사진 용량 줄이기)</h1>
+  <p class="sub">JPG, PNG, WebP 파일을 일괄로 줄이세요. 품질을 고르고 다운로드.</p>
+
+  <div class="panel row" style="justify-content:center">
+    <label class="opt">품질 <b id="qv">75</b>%
+      <input type="range" id="q" min="30" max="95" value="75"></label>
+    <label class="opt">형식
+      <select id="fmt">
+        <option value="image/jpeg">JPG (사진에 가장 작음)</option>
+        <option value="image/webp">WebP (더 작고 최신)</option>
+        <option value="keep">원본 형식 유지</option>
+      </select></label>
+    <label class="opt">최대 너비
+      <select id="maxw">
+        <option value="0">원본</option>
+        <option value="3840">3840 px</option>
+        <option value="1920">1920 px</option>
+        <option value="1280">1280 px</option>
+        <option value="800">800 px</option>
+      </select></label>
+  </div>
+
+  <div class="drop" id="drop" style="margin-top:16px">
+    <strong>이미지를 끌어다 놓거나, 클릭해서 선택하거나, 붙여넣으세요</strong>
+    <span style="color:var(--muted)">일괄 처리 · JPG, PNG, WebP</span>
+  </div>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+
+  <div class="panel" id="work" hidden>
+    <div class="row" style="justify-content:space-between">
+      <div id="summary"></div>
+      <button class="btn" id="all">모두 다운로드</button>
+    </div>
+    <ul class="filelist" id="list" style="margin-top:14px"></ul>
+  </div>
+
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+
+  <section class="content"><h2>이미지 압축하는 방법</h2><ol><li>품질(75%가 적당)과 출력 형식을 정하세요.</li><li>이미지를 하나 또는 여러 개 끌어다 놓으세요.</li><li>파일별로 받거나 모두 다운로드를 누르세요.</li></ol><h2>FAQ</h2><h3>얼마나 줄어드나요?</h3><p>휴대폰 사진은 품질 70–80%에서 보통 60–90% 줄어들고 눈에 띄는 차이는 거의 없어요.</p><h3>안전한가요?</h3><p>파일이 컴퓨터 밖으로 나가지 않습니다.</p></section>
+</main>
+
+<footer>© PDFfoto · 모든 처리는 브라우저에서 이루어집니다 · <a href="privacy.html">개인정보</a> · <a href="terms.html">이용약관·저작권</a></footer>
+
+<script type="module">
+import { setupDrop, download, fmtSize, baseName, track, saveHistory, rememberInputs } from './assets/i18n/ko/common.js';
+const $ = id => document.getElementById(id);
+const results = [];
+let totalIn = 0, totalOut = 0;
+
+$('q').oninput = () => $('qv').textContent = $('q').value;
+
+async function compress(file) {
+  const img = await createImageBitmap(file);
+  const maxw = +$('maxw').value;
+  const scale = maxw && img.width > maxw ? maxw / img.width : 1;
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+  const x = c.getContext('2d');
+  let type = $('fmt').value === 'keep' ? file.type : $('fmt').value;
+  if (!['image/jpeg', 'image/webp', 'image/png'].includes(type)) type = 'image/jpeg';
+  if (type === 'image/jpeg') { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); }
+  x.drawImage(img, 0, 0, c.width, c.height);
+  let out = await new Promise(r => c.toBlob(r, type, +$('q').value / 100));
+  // Never return a bigger file than the original when nothing was resized/converted.
+  if (out.size >= file.size && scale === 1 && type === file.type) out = file;
+  const ext = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' }[type];
+  return { blob: out, name: baseName(file.name) + '-compressed.' + ext };
+}
+
+async function handle(files) {
+  $('work').hidden = false;
+  for (const f of files.filter(f => f.type.startsWith('image/'))) {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="name"></span><span class="st">압축 중…</span>`;
+    li.querySelector('.name').textContent = f.name;
+    $('list').appendChild(li);
+    try {
+      const r = await compress(f);
+      results.push(r);
+      totalIn += f.size; totalOut += r.blob.size;
+      const pct = Math.max(0, Math.round((1 - r.blob.size / f.size) * 100));
+      li.querySelector('.st').innerHTML = `${fmtSize(f.size)} → <b>${fmtSize(r.blob.size)}</b> <span class="ok">-${pct}%</span>`;
+      const b = document.createElement('button'); b.textContent = '다운로드';
+      b.onclick = () => download(r.blob, r.name);
+      li.appendChild(b);
+      track('compress');
+      saveHistory(r.blob, r.name, 'Compress image');
+    } catch (e) { li.querySelector('.st').textContent = '실패: ' + e.message; }
+    $('summary').innerHTML = `절약: <b>${fmtSize(totalIn - totalOut)}</b> (${Math.round((1 - totalOut / totalIn) * 100)}%) · 총 ${results.length}개 파일`;
+  }
+}
+
+rememberInputs('compress', ['q', 'fmt', 'maxw']);
+setupDrop($('drop'), $('file'), handle);
+$('all').onclick = async () => { for (const r of results) { download(r.blob, r.name); await new Promise(s => setTimeout(s, 350)); } };
+</script>
+</body>
+</html>

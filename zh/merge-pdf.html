@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>合并 PDF – 免费在线合并多个 PDF 文件，不上传 | PDFfoto</title>
+<meta name="description" content="免费把多个 PDF 合并成一个，可调整顺序。在浏览器中完成，文件不上传，无水印、无大小限制。">
+<link rel="canonical" href="https://pdffoto.com/zh/merge-pdf.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "有文件大小限制吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有服务器限制，超大文件取决于你设备的内存。"}}, {"@type": "Question", "name": "文件会被上传吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会，合同、发票都留在你的设备上。"}}]}</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/zh/merge-pdf.html">
+<meta property="og:title" content="合并 PDF – 免费在线合并多个 PDF 文件，不上传 | PDFfoto">
+<meta property="og:description" content="免费把多个 PDF 合并成一个，可调整顺序。在浏览器中完成，文件不上传，无水印、无大小限制。">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="合并 PDF – 免费在线合并多个 PDF 文件，不上传 | PDFfoto">
+<meta name="twitter:description" content="免费把多个 PDF 合并成一个，可调整顺序。在浏览器中完成，文件不上传，无水印、无大小限制。">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="alternate" hreflang="en" href="https://pdffoto.com/merge-pdf.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://pdffoto.com/zh/merge-pdf.html">
+<link rel="alternate" hreflang="ms" href="https://pdffoto.com/ms/merge-pdf.html">
+<link rel="alternate" hreflang="th" href="https://pdffoto.com/th/merge-pdf.html">
+<link rel="alternate" hreflang="ko" href="https://pdffoto.com/ko/merge-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://pdffoto.com/merge-pdf.html">
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="zh/"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="zh/id-photo.html">证件照制作 ✨</a>
+  <a class="link" href="zh/image-converter.html">图片格式转换</a>
+  <a class="link" href="zh/remove-background.html">去除背景</a>
+  <a class="link" href="zh/compress-image.html">压缩图片</a>
+  <a class="link" href="zh/merge-pdf.html">合并 PDF</a>
+  <a class="link" href="zh/jpg-to-pdf.html">JPG 转 PDF</a>
+  <a class="link" href="my-files.html">我的文件</a>
+    <span class="langs">🌐 <a href="merge-pdf.html" hreflang="en">EN</a><a href="zh/merge-pdf.html" hreflang="zh-Hans" class="on">中文</a><a href="ms/merge-pdf.html" hreflang="ms">BM</a><a href="th/merge-pdf.html" hreflang="th">ไทย</a><a href="ko/merge-pdf.html" hreflang="ko">한국어</a></span>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ 安装应用</button>
+</nav></header>
+
+<main>
+  <p class="center"><span class="badge">🔒 PDF 在你的设备上合并</span></p>
+  <h1>合并 PDF</h1>
+  <p class="sub">按你想要的顺序合并 PDF，免费、安全、无水印。</p>
+
+  <div class="drop" id="drop">
+    <strong>把 PDF 文件拖到这里或点击选择</strong>
+    <span style="color:var(--muted)">想加多少都可以</span>
+  </div>
+  <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+
+  <div class="panel" id="work" hidden>
+    <ul class="filelist" id="list"></ul>
+    <div class="status" id="status"></div>
+    <p class="center"><button class="btn" id="merge">合并 PDF</button></p>
+  </div>
+
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+
+  <section class="content"><h2>如何合并 PDF</h2><ol><li>添加两个或更多 PDF 文件。</li><li>用 ↑ ↓ 调整顺序。</li><li>点击“合并 PDF”，合并好的文件会自动下载。</li></ol><h2>FAQ</h2><h3>有文件大小限制吗？</h3><p>没有服务器限制，超大文件取决于你设备的内存。</p><h3>文件会被上传吗？</h3><p>不会，合同、发票都留在你的设备上。</p></section>
+</main>
+
+<footer>© PDFfoto · 所有处理都在你的浏览器中完成 · <a href="privacy.html">隐私政策</a> · <a href="terms.html">条款与版权</a></footer>
+
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script type="module">
+import { setupDrop, download, fmtSize, track, saveHistory } from './assets/i18n/zh/common.js';
+const $ = id => document.getElementById(id);
+let files = [];
+
+function render() {
+  $('work').hidden = !files.length;
+  $('list').innerHTML = '';
+  files.forEach((f, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<b>${i + 1}.</b><span class="name"></span><span style="color:var(--muted)">${fmtSize(f.size)}</span>
+      <button data-a="up">↑</button><button data-a="down">↓</button><button data-a="del">✕</button>`;
+    li.querySelector('.name').textContent = f.name;
+    li.onclick = e => {
+      const a = e.target.dataset.a; if (!a) return;
+      if (a === 'del') files.splice(i, 1);
+      if (a === 'up' && i > 0) [files[i - 1], files[i]] = [files[i], files[i - 1]];
+      if (a === 'down' && i < files.length - 1) [files[i + 1], files[i]] = [files[i], files[i + 1]];
+      render();
+    };
+    $('list').appendChild(li);
+  });
+  $('merge').disabled = files.length < 2;
+  $('status').textContent = files.length < 2 ? '请至少添加 2 个 PDF。' : '';
+}
+
+setupDrop($('drop'), $('file'), fs => {
+  files.push(...fs.filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')));
+  render();
+});
+
+$('merge').onclick = async () => {
+  $('merge').disabled = true; $('status').textContent = '合并中…';
+  try {
+    const out = await PDFLib.PDFDocument.create();
+    for (const f of files) {
+      const src = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+      const pages = await out.copyPages(src, src.getPageIndices());
+      pages.forEach(p => out.addPage(p));
+    }
+    const bytes = await out.save();
+    const outBlob = new Blob([bytes], { type: 'application/pdf' });
+    download(outBlob, 'merged.pdf');
+    saveHistory(outBlob, 'merged.pdf', 'Merge PDF');
+    $('status').innerHTML = `<span class="ok">完成！</span> ${out.getPageCount()} 页已合并。`;
+    track('merge');
+  } catch (e) {
+    $('status').textContent = '无法合并：' + e.message + '（是否有文件设置了密码？）';
+  }
+  $('merge').disabled = false;
+};
+</script>
+</body>
+</html>

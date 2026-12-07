@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mampatkan Imej Dalam Talian – Kecilkan JPG, PNG, WebP Percuma | PDFfoto</title>
+<meta name="description" content="Mampatkan imej JPG, PNG dan WebP sehingga 90% lebih kecil secara percuma. Mampat dan ubah saiz secara pukal dalam pelayar — tanpa muat naik.">
+<link rel="canonical" href="https://pdffoto.com/ms/compress-image.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Berapa kecil imej saya?", "acceptedAnswer": {"@type": "Answer", "text": "Foto telefon biasanya mengecil 60–90% pada kualiti 70–80% tanpa beza ketara."}}, {"@type": "Question", "name": "Selamatkah?", "acceptedAnswer": {"@type": "Answer", "text": "Fail anda tidak pernah keluar dari komputer anda."}}]}</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/ms/compress-image.html">
+<meta property="og:title" content="Mampatkan Imej Dalam Talian – Kecilkan JPG, PNG, WebP Percuma | PDFfoto">
+<meta property="og:description" content="Mampatkan imej JPG, PNG dan WebP sehingga 90% lebih kecil secara percuma. Mampat dan ubah saiz secara pukal dalam pelayar — tanpa muat naik.">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mampatkan Imej Dalam Talian – Kecilkan JPG, PNG, WebP Percuma | PDFfoto">
+<meta name="twitter:description" content="Mampatkan imej JPG, PNG dan WebP sehingga 90% lebih kecil secara percuma. Mampat dan ubah saiz secara pukal dalam pelayar — tanpa muat naik.">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="alternate" hreflang="en" href="https://pdffoto.com/compress-image.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://pdffoto.com/zh/compress-image.html">
+<link rel="alternate" hreflang="ms" href="https://pdffoto.com/ms/compress-image.html">
+<link rel="alternate" hreflang="th" href="https://pdffoto.com/th/compress-image.html">
+<link rel="alternate" hreflang="ko" href="https://pdffoto.com/ko/compress-image.html">
+<link rel="alternate" hreflang="x-default" href="https://pdffoto.com/compress-image.html">
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="ms/"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="ms/id-photo.html">Gambar Pasport &amp; ID ✨</a>
+  <a class="link" href="ms/image-converter.html">Penukar Imej</a>
+  <a class="link" href="ms/remove-background.html">Buang Latar Belakang</a>
+  <a class="link" href="ms/compress-image.html">Mampatkan Imej</a>
+  <a class="link" href="ms/merge-pdf.html">Gabung PDF</a>
+  <a class="link" href="ms/jpg-to-pdf.html">JPG ke PDF</a>
+  <a class="link" href="my-files.html">Fail Saya</a>
+    <span class="langs">🌐 <a href="compress-image.html" hreflang="en">EN</a><a href="zh/compress-image.html" hreflang="zh-Hans">中文</a><a href="ms/compress-image.html" hreflang="ms" class="on">BM</a><a href="th/compress-image.html" hreflang="th">ไทย</a><a href="ko/compress-image.html" hreflang="ko">한국어</a></span>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Pasang apl</button>
+</nav></header>
+
+<main>
+  <p class="center"><span class="badge">🔒 Imej dimampatkan dalam peranti anda</span></p>
+  <h1>Mampatkan Imej</h1>
+  <p class="sub">Kecilkan fail JPG, PNG dan WebP secara pukal. Pilih kualiti dan muat turun.</p>
+
+  <div class="panel row" style="justify-content:center">
+    <label class="opt">Kualiti <b id="qv">75</b>%
+      <input type="range" id="q" min="30" max="95" value="75"></label>
+    <label class="opt">Format
+      <select id="fmt">
+        <option value="image/jpeg">JPG (paling kecil untuk foto)</option>
+        <option value="image/webp">WebP (lebih kecil, moden)</option>
+        <option value="keep">Kekalkan asal</option>
+      </select></label>
+    <label class="opt">Lebar maksimum
+      <select id="maxw">
+        <option value="0">Asal</option>
+        <option value="3840">3840 px</option>
+        <option value="1920">1920 px</option>
+        <option value="1280">1280 px</option>
+        <option value="800">800 px</option>
+      </select></label>
+  </div>
+
+  <div class="drop" id="drop" style="margin-top:16px">
+    <strong>Letakkan imej di sini, klik untuk pilih, atau tampal</strong>
+    <span style="color:var(--muted)">Boleh pukal · JPG, PNG, WebP</span>
+  </div>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+
+  <div class="panel" id="work" hidden>
+    <div class="row" style="justify-content:space-between">
+      <div id="summary"></div>
+      <button class="btn" id="all">Muat turun semua</button>
+    </div>
+    <ul class="filelist" id="list" style="margin-top:14px"></ul>
+  </div>
+
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+
+  <section class="content"><h2>Cara mampatkan imej</h2><ol><li>Tetapkan kualiti (75% seimbang) dan format output.</li><li>Letakkan satu atau banyak imej ke dalam kotak.</li><li>Muat turun setiap fail atau klik Muat turun semua.</li></ol><h2>FAQ</h2><h3>Berapa kecil imej saya?</h3><p>Foto telefon biasanya mengecil 60–90% pada kualiti 70–80% tanpa beza ketara.</p><h3>Selamatkah?</h3><p>Fail anda tidak pernah keluar dari komputer anda.</p></section>
+</main>
+
+<footer>© PDFfoto · Semua pemprosesan berlaku dalam pelayar anda · <a href="privacy.html">Privasi</a> · <a href="terms.html">Terma &amp; Hak Cipta</a></footer>
+
+<script type="module">
+import { setupDrop, download, fmtSize, baseName, track, saveHistory, rememberInputs } from './assets/i18n/ms/common.js';
+const $ = id => document.getElementById(id);
+const results = [];
+let totalIn = 0, totalOut = 0;
+
+$('q').oninput = () => $('qv').textContent = $('q').value;
+
+async function compress(file) {
+  const img = await createImageBitmap(file);
+  const maxw = +$('maxw').value;
+  const scale = maxw && img.width > maxw ? maxw / img.width : 1;
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+  const x = c.getContext('2d');
+  let type = $('fmt').value === 'keep' ? file.type : $('fmt').value;
+  if (!['image/jpeg', 'image/webp', 'image/png'].includes(type)) type = 'image/jpeg';
+  if (type === 'image/jpeg') { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); }
+  x.drawImage(img, 0, 0, c.width, c.height);
+  let out = await new Promise(r => c.toBlob(r, type, +$('q').value / 100));
+  // Never return a bigger file than the original when nothing was resized/converted.
+  if (out.size >= file.size && scale === 1 && type === file.type) out = file;
+  const ext = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' }[type];
+  return { blob: out, name: baseName(file.name) + '-compressed.' + ext };
+}
+
+async function handle(files) {
+  $('work').hidden = false;
+  for (const f of files.filter(f => f.type.startsWith('image/'))) {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="name"></span><span class="st">Memampatkan…</span>`;
+    li.querySelector('.name').textContent = f.name;
+    $('list').appendChild(li);
+    try {
+      const r = await compress(f);
+      results.push(r);
+      totalIn += f.size; totalOut += r.blob.size;
+      const pct = Math.max(0, Math.round((1 - r.blob.size / f.size) * 100));
+      li.querySelector('.st').innerHTML = `${fmtSize(f.size)} → <b>${fmtSize(r.blob.size)}</b> <span class="ok">-${pct}%</span>`;
+      const b = document.createElement('button'); b.textContent = 'Muat turun';
+      b.onclick = () => download(r.blob, r.name);
+      li.appendChild(b);
+      track('compress');
+      saveHistory(r.blob, r.name, 'Compress image');
+    } catch (e) { li.querySelector('.st').textContent = 'Gagal: ' + e.message; }
+    $('summary').innerHTML = `Jimat <b>${fmtSize(totalIn - totalOut)}</b> (${Math.round((1 - totalOut / totalIn) * 100)}%) merentasi ${results.length} fail`;
+  }
+}
+
+rememberInputs('compress', ['q', 'fmt', 'maxw']);
+setupDrop($('drop'), $('file'), handle);
+$('all').onclick = async () => { for (const r of results) { download(r.blob, r.name); await new Promise(s => setTimeout(s, 350)); } };
+</script>
+</body>
+</html>

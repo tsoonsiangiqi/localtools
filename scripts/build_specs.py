@@ -39,6 +39,16 @@ def iso(flag):
     cps = [ord(ch) - 0x1F1E6 for ch in flag if 0x1F1E6 <= ord(ch) <= 0x1F1FF]
     return ''.join(chr(65 + c) for c in cps) if len(cps) == 2 else ''
 
+import re
+HEAD_RE = re.compile(r'(?:head|chin to (?:crown|top)|face)[^.\d]{0,40}?(\d+(?:\.\d+)?)\s*(?:-|–|to)\s*(\d+(?:\.\d+)?)\s*mm', re.I)
+def official_head(d):
+    m = HEAD_RE.search(' | '.join(d['requirements']))
+    if m:
+        a, b = float(m.group(1)), float(m.group(2))
+        if 15 <= a <= 45 and 15 <= b <= 45 and b < d['heightMm']:
+            return round((a + b) / 2, 1)
+    return None
+
 out = []
 for c in up['countries']:
     ov = OVERRIDES.get(c['id'], {})
@@ -50,6 +60,13 @@ for c in up['countries']:
         for k in ('widthPx', 'heightPx'):
             if k in ov: doc[k] = ov[k]
         docs.append(doc)
+    # Official head-height ranges stated in the requirements win; share them with same-size documents of the country.
+    for d0, doc in zip(c['documents'], docs):
+        h = official_head(d0)
+        if h:
+            for other in docs:
+                if (other['widthMm'], other['heightMm']) == (doc['widthMm'], doc['heightMm']):
+                    other['headMm'] = h
     out.append({'id': c['id'], 'name': c['name'], 'flag': c['flag'], 'iso': iso(c['flag']),
                 'official': ov.get('source') or OFFICIAL.get(c['id'], ''), 'documents': docs})
 out.sort(key=lambda c: c['name'])

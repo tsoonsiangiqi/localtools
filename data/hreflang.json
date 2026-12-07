@@ -1,0 +1,163 @@
+{
+ "id-photo.html": {
+  "zh": "zh/id-photo.html",
+  "ms": "ms/id-photo.html",
+  "th": "th/id-photo.html",
+  "ko": "ko/id-photo.html"
+ },
+ "remove-background.html": {
+  "zh": "zh/remove-background.html",
+  "ms": "ms/remove-background.html",
+  "th": "th/remove-background.html",
+  "ko": "ko/remove-background.html"
+ },
+ "compress-image.html": {
+  "zh": "zh/compress-image.html",
+  "ms": "ms/compress-image.html",
+  "th": "th/compress-image.html",
+  "ko": "ko/compress-image.html"
+ },
+ "merge-pdf.html": {
+  "zh": "zh/merge-pdf.html",
+  "ms": "ms/merge-pdf.html",
+  "th": "th/merge-pdf.html",
+  "ko": "ko/merge-pdf.html"
+ },
+ "jpg-to-pdf.html": {
+  "zh": "zh/jpg-to-pdf.html",
+  "ms": "ms/jpg-to-pdf.html",
+  "th": "th/jpg-to-pdf.html",
+  "ko": "ko/jpg-to-pdf.html"
+ },
+ "image-converter.html": {
+  "zh": "zh/image-converter.html",
+  "ms": "ms/image-converter.html",
+  "th": "th/image-converter.html",
+  "ko": "ko/image-converter.html"
+ },
+ "convert/heic-to-jpg.html": {
+  "zh": "zh/convert/heic-to-jpg.html",
+  "ms": "ms/convert/heic-to-jpg.html",
+  "th": "th/convert/heic-to-jpg.html",
+  "ko": "ko/convert/heic-to-jpg.html"
+ },
+ "convert/heic-to-png.html": {
+  "zh": "zh/convert/heic-to-png.html",
+  "ms": "ms/convert/heic-to-png.html",
+  "th": "th/convert/heic-to-png.html",
+  "ko": "ko/convert/heic-to-png.html"
+ },
+ "convert/heic-to-pdf.html": {
+  "zh": "zh/convert/heic-to-pdf.html",
+  "ms": "ms/convert/heic-to-pdf.html",
+  "th": "th/convert/heic-to-pdf.html",
+  "ko": "ko/convert/heic-to-pdf.html"
+ },
+ "convert/webp-to-jpg.html": {
+  "zh": "zh/convert/webp-to-jpg.html",
+  "ms": "ms/convert/webp-to-jpg.html",
+  "th": "th/convert/webp-to-jpg.html",
+  "ko": "ko/convert/webp-to-jpg.html"
+ },
+ "convert/png-to-jpg.html": {
+  "zh": "zh/convert/png-to-jpg.html",
+  "ms": "ms/convert/png-to-jpg.html",
+  "th": "th/convert/png-to-jpg.html",
+  "ko": "ko/convert/png-to-jpg.html"
+ },
+ "convert/jpg-to-png.html": {
+  "zh": "zh/convert/jpg-to-png.html",
+  "ms": "ms/convert/jpg-to-png.html",
+  "th": "th/convert/jpg-to-png.html",
+  "ko": "ko/convert/jpg-to-png.html"
+ },
+ "passport-photo/china-passport-photo.html": {
+  "zh": "zh/passport-photo/china-passport-photo.html"
+ },
+ "passport-photo/china-visa-photo.html": {
+  "zh": "zh/passport-photo/china-visa-photo.html",
+  "th": "th/passport-photo/china-visa-photo.html",
+  "ko": "ko/passport-photo/china-visa-photo.html"
+ },
+ "passport-photo/china-green-card-photo.html": {
+  "zh": "zh/passport-photo/china-green-card-photo.html"
+ },
+ "passport-photo/hong-kong-passport-photo.html": {
+  "zh": "zh/passport-photo/hong-kong-passport-photo.html"
+ },
+ "passport-photo/hong-kong-id-card-photo.html": {
+  "zh": "zh/passport-photo/hong-kong-id-card-photo.html"
+ },
+ "passport-photo/taiwan-passport-photo.html": {
+  "zh": "zh/passport-photo/taiwan-passport-photo.html"
+ },
+ "passport-photo/singapore-passport-photo.html": {
+  "zh": "zh/passport-photo/singapore-passport-photo.html",
+  "ms": "ms/passport-photo/singapore-passport-photo.html"
+ },
+ "passport-photo/singapore-nric-photo.html": {
+  "zh": "zh/passport-photo/singapore-nric-photo.html",
+  "ms": "ms/passport-photo/singapore-nric-photo.html"
+ },
+ "passport-photo/malaysia-passport-photo.html": {
+  "zh": "zh/passport-photo/malaysia-passport-photo.html",
+  "ms": "ms/passport-photo/malaysia-passport-photo.html"
+ },
+ "passport-photo/us-visa-photo.html": {
+  "zh": "zh/passport-photo/us-visa-photo.html",
+  "ms": "ms/passport-photo/us-visa-photo.html",
+  "th": "th/passport-photo/us-visa-photo.html",
+  "ko": "ko/passport-photo/us-visa-photo.html"
+ },
+ "passport-photo/schengen-visa-photo.html": {
+  "zh": "zh/passport-photo/schengen-visa-photo.html",
+  "ms": "ms/passport-photo/schengen-visa-photo.html",
+  "th": "th/passport-photo/schengen-visa-photo.html",
+  "ko": "ko/passport-photo/schengen-visa-photo.html"
+ },
+ "passport-photo/uk-visa-photo.html": {
+  "zh": "zh/passport-photo/uk-visa-photo.html",
+  "ms": "ms/passport-photo/uk-visa-photo.html",
+  "th": "th/passport-photo/uk-visa-photo.html",
+  "ko": "ko/passport-photo/uk-visa-photo.html"
+ },
+ "passport-photo/japan-visa-photo.html": {
+  "zh": "zh/passport-photo/japan-visa-photo.html",
+  "ms": "ms/passport-photo/japan-visa-photo.html",
+  "th": "th/passport-photo/japan-visa-photo.html",
+  "ko": "ko/passport-photo/japan-visa-photo.html"
+ },
+ "index.html": {
+  "zh": "zh/index.html",
+  "ms": "ms/index.html",
+  "th": "th/index.html",
+  "ko": "ko/index.html"
+ },
+ "passport-photo/malaysia-visa-photo.html": {
+  "ms": "ms/passport-photo/malaysia-visa-photo.html"
+ },
+ "passport-photo/malaysia-evisa-photo.html": {
+  "ms": "ms/passport-photo/malaysia-evisa-photo.html"
+ },
+ "passport-photo/south-korea-visa-photo.html": {
+  "ms": "ms/passport-photo/south-korea-visa-photo.html",
+  "th": "th/passport-photo/south-korea-visa-photo.html",
+  "ko": "ko/passport-photo/south-korea-visa-photo.html"
+ },
+ "passport-photo/thailand-passport-photo.html": {
+  "th": "th/passport-photo/thailand-passport-photo.html"
+ },
+ "passport-photo/thailand-visa-photo.html": {
+  "th": "th/passport-photo/thailand-visa-photo.html",
+  "ko": "ko/passport-photo/thailand-visa-photo.html"
+ },
+ "passport-photo/thailand-voa-photo.html": {
+  "th": "th/passport-photo/thailand-voa-photo.html"
+ },
+ "passport-photo/south-korea-passport-photo.html": {
+  "ko": "ko/passport-photo/south-korea-passport-photo.html"
+ },
+ "passport-photo/south-korea-arc-photo.html": {
+  "ko": "ko/passport-photo/south-korea-arc-photo.html"
+ }
+}

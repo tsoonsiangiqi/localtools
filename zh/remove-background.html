@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在线抠图去背景 – 免费 AI 一键去除图片背景，不上传 | PDFfoto</title>
+<meta name="description" content="免费 AI 抠图：一键去除照片背景，生成透明 PNG，或换成白底、蓝底、红底证件照背景。在浏览器中处理，照片不上传，无水印。">
+<link rel="canonical" href="https://pdffoto.com/zh/remove-background.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么第一次比较慢？", "acceptedAnswer": {"@type": "Answer", "text": "浏览器需要先下载一次 AI 模型（40–80 MB），之后会缓存，速度快很多。"}}, {"@type": "Question", "name": "真的免费吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的，网站靠广告维持。"}}]}</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/zh/remove-background.html">
+<meta property="og:title" content="在线抠图去背景 – 免费 AI 一键去除图片背景，不上传 | PDFfoto">
+<meta property="og:description" content="免费 AI 抠图：一键去除照片背景，生成透明 PNG，或换成白底、蓝底、红底证件照背景。在浏览器中处理，照片不上传，无水印。">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="在线抠图去背景 – 免费 AI 一键去除图片背景，不上传 | PDFfoto">
+<meta name="twitter:description" content="免费 AI 抠图：一键去除照片背景，生成透明 PNG，或换成白底、蓝底、红底证件照背景。在浏览器中处理，照片不上传，无水印。">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="alternate" hreflang="en" href="https://pdffoto.com/remove-background.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://pdffoto.com/zh/remove-background.html">
+<link rel="alternate" hreflang="ms" href="https://pdffoto.com/ms/remove-background.html">
+<link rel="alternate" hreflang="th" href="https://pdffoto.com/th/remove-background.html">
+<link rel="alternate" hreflang="ko" href="https://pdffoto.com/ko/remove-background.html">
+<link rel="alternate" hreflang="x-default" href="https://pdffoto.com/remove-background.html">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="zh/"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="zh/id-photo.html">证件照制作 ✨</a>
+  <a class="link" href="zh/image-converter.html">图片格式转换</a>
+  <a class="link" href="zh/remove-background.html">去除背景</a>
+  <a class="link" href="zh/compress-image.html">压缩图片</a>
+  <a class="link" href="zh/merge-pdf.html">合并 PDF</a>
+  <a class="link" href="zh/jpg-to-pdf.html">JPG 转 PDF</a>
+  <a class="link" href="my-files.html">我的文件</a>
+    <span class="langs">🌐 <a href="remove-background.html" hreflang="en">EN</a><a href="zh/remove-background.html" hreflang="zh-Hans" class="on">中文</a><a href="ms/remove-background.html" hreflang="ms">BM</a><a href="th/remove-background.html" hreflang="th">ไทย</a><a href="ko/remove-background.html" hreflang="ko">한국어</a></span>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ 安装应用</button>
+</nav></header>
+
+<main>
+  <p class="center"><span class="badge">🔒 图片不会离开你的设备</span></p>
+  <h1>在线抠图 · 去除背景</h1>
+  <p class="sub">免费 AI 抠图，几秒得到透明背景 PNG。不上传、不注册、无水印。</p>
+
+  <div class="drop" id="drop">
+    <strong>把图片拖到这里、点击选择或粘贴 (Ctrl+V)</strong>
+    <span style="color:var(--muted)">JPG, PNG, WebP</span>
+  </div>
+  <input type="file" id="file" accept="image/*" hidden>
+
+  <div class="panel" id="work" hidden>
+    <div class="row">
+      <label class="opt">质量：
+        <select id="model">
+          <option value="isnet_quint8">快速（约 40 MB，仅首次下载）</option>
+          <option value="isnet_fp16" selected>最佳（约 80 MB，仅首次下载）</option>
+        </select>
+      </label>
+      <label class="opt">背景：
+        <select id="bg">
+          <option value="">透明 (PNG)</option>
+          <option value="#ffffff">白色</option>
+          <option value="#000000">黑色</option>
+          <option value="#2563eb">蓝色（证件照）</option>
+          <option value="#dc2626">红色（证件照）</option>
+        </select>
+      </label>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="preview" style="margin-top:16px">
+      <figure><img id="before" alt="Original"><figcaption>原图</figcaption></figure>
+      <figure class="checker"><img id="after" alt="Result"><figcaption>结果</figcaption></figure>
+    </div>
+    <p class="center" style="margin-top:16px">
+      <button class="btn" id="dl" disabled>下载 PNG</button>
+      <button class="btn ghost" id="again">换一张</button>
+    </p>
+    <div id="next" hidden></div>
+  </div>
+
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+
+  <div class="pro">
+    <strong>需要处理成百上千张图片？</strong>批量模式和高清导出即将在 <b>PDFfoto Pro</b> 推出。
+    <a href="pro.html">加入等候名单 →</a>
+  </div>
+
+  <section class="content"><h2>如何去除照片背景</h2><ol><li>把照片拖进上面的框（也可以 Ctrl+V 粘贴）。</li><li>AI 在你的浏览器里自动识别主体并抠图。</li><li>选择透明、白色或彩色背景，点击“下载 PNG”。</li></ol><h2>FAQ</h2><h3>为什么第一次比较慢？</h3><p>浏览器需要先下载一次 AI 模型（40–80 MB），之后会缓存，速度快很多。</p><h3>真的免费吗？</h3><p>是的，网站靠广告维持。</p></section>
+</main>
+
+<footer>© PDFfoto · 所有处理都在你的浏览器中完成 · <a href="privacy.html">隐私政策</a> · <a href="terms.html">条款与版权</a> · <a href="https://github.com/tsoonsiangiqi/localtools">Source code (AGPL-3.0)</a></footer>
+
+<script type="module">
+import { setupDrop, download, baseName, track, saveHistory, nextSteps, rememberInputs } from './assets/i18n/zh/common.js';
+
+const $ = id => document.getElementById(id);
+let lib = null, current = null, resultBlob = null;
+
+async function loadLib() {
+  if (!lib) lib = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+  return lib.removeBackground || lib.default;
+}
+
+async function applyBg(blob, color) {
+  if (!color) return blob;
+  const img = await createImageBitmap(blob);
+  const c = document.createElement('canvas');
+  c.width = img.width; c.height = img.height;
+  const x = c.getContext('2d');
+  x.fillStyle = color; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0);
+  return new Promise(r => c.toBlob(r, 'image/png'));
+}
+
+let rawCutout = null;
+async function run(file) {
+  if (!file.type.startsWith('image/')) { alert('请选择图片文件。'); return; }
+  current = file; rawCutout = null; resultBlob = null;
+  $('work').hidden = false; $('dl').disabled = true;
+  $('before').src = URL.createObjectURL(file); $('after').removeAttribute('src');
+  $('status').textContent = '正在加载 AI 模型…'; $('bar').style.width = '5%';
+  try {
+    const removeBackground = await loadLib();
+    const t0 = performance.now();
+    rawCutout = await removeBackground(file, {
+      model: $('model').value,
+      output: { format: 'image/png' },
+      progress: (key, cur, total) => {
+        if (total) { $('bar').style.width = Math.round(cur / total * 100) + '%'; $('status').textContent = '正在下载模型（仅首次）… ' + Math.round(cur / total * 100) + '%'; }
+      }
+    });
+    $('status').textContent = '处理中…';
+    await refresh();
+    $('bar').style.width = '100%';
+    $('status').innerHTML = '<span class="ok">完成</span>，用时 ' + ((performance.now() - t0) / 1000).toFixed(1) + 's';
+    track('rmbg');
+    saveHistory(resultBlob, baseName(current.name) + '-no-bg.png', 'Remove background');
+    $('next').hidden = false;
+  } catch (e) {
+    console.error(e);
+    $('status').textContent = '出错了：' + e.message + '。请试试“快速”模式或更小的图片。';
+  }
+}
+
+async function refresh() {
+  if (!rawCutout) return;
+  resultBlob = await applyBg(rawCutout, $('bg').value);
+  $('after').src = URL.createObjectURL(resultBlob);
+  $('dl').disabled = false;
+}
+
+rememberInputs('rmbg', ['model', 'bg']);
+nextSteps($('next'), () => resultBlob, () => baseName(current.name) + '-no-bg.png', [['🪪 制作证件照', 'zh/id-photo.html'], ['🗜️ 压缩', 'zh/compress-image.html'], ['📄 转 PDF', 'zh/jpg-to-pdf.html']]);
+setupDrop($('drop'), $('file'), files => run(files[0]));
+$('bg').addEventListener('change', refresh);
+$('model').addEventListener('change', () => current && run(current));
+$('dl').addEventListener('click', () => resultBlob && download(resultBlob, baseName(current.name) + '-no-bg.png'));
+$('again').addEventListener('click', () => $('file').click());
+</script>
+</body>
+</html>
