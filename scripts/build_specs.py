@@ -53,7 +53,7 @@ for c in up['countries']:
     out.append({'id': c['id'], 'name': c['name'], 'flag': c['flag'], 'iso': iso(c['flag']),
                 'official': ov.get('source') or OFFICIAL.get(c['id'], ''), 'documents': docs})
 out.sort(key=lambda c: c['name'])
-meta = {'source': 'passport-photo-specs ' + up['meta']['version'] + ' (MIT, (c) 2026 IDPhotoSnap) + LocalTools corrections',
+meta = {'source': 'passport-photo-specs ' + up['meta']['version'] + ' (MIT, (c) 2026 IDPhotoSnap) + PDFfoto corrections',
         'upstreamUpdated': up['meta']['lastUpdated'], 'countries': len(out), 'documents': sum(len(c['documents']) for c in out)}
 (root / 'assets/specs.json').write_text(json.dumps({'meta': meta, 'countries': out}, ensure_ascii=False, separators=(',', ':')))
 print(meta)

@@ -1,6 +1,6 @@
 {
- "name": "LocalTools \u2013 Private Image & PDF Tools",
- "short_name": "LocalTools",
+ "name": "PDFfoto – Passport Photo, Image & PDF Tools",
+ "short_name": "PDFfoto",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",

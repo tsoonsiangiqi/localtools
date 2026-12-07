@@ -1,0 +1,103 @@
+"""Generate index.html (homepage) with strong internal linking and Organization/WebSite schema."""
+import json, pathlib, html, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from build_pages import NAV, FOOT, SITE, BRAND, C, label  # noqa: E402
+from build_convert import PAIRS, NAMES  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+e = html.escape
+TOP = ['us', 'india', 'uk', 'canada', 'australia', 'schengen', 'china', 'philippines', 'malaysia', 'singapore',
+       'indonesia', 'japan', 'south-korea', 'germany', 'france', 'uae', 'saudi-arabia', 'brazil', 'mexico', 'nigeria']
+popular_docs = []
+for cid in TOP:
+    c = next((x for x in C if x['id'] == cid), None)
+    if c:
+        d = c['documents'][0]
+        popular_docs.append(f'<a href="passport-photo/{d["slug"]}.html">{c["flag"]} {e(label(c, d))} <small>{d["widthMm"]}×{d["heightMm"]} mm</small></a>')
+conv = ''.join(f'<a href="convert/{a}-to-{b}.html">{NAMES[a]} → {NAMES[b]}</a>' for a, b in PAIRS[:16])
+
+ld = [
+    {'@context': 'https://schema.org', '@type': 'WebSite', 'name': BRAND, 'url': SITE + '/',
+     'description': 'Free passport & ID photo maker for 103 countries, image converter, background remover and PDF tools that run in your browser.'},
+    {'@context': 'https://schema.org', '@type': 'Organization', 'name': BRAND, 'url': SITE + '/', 'logo': SITE + '/icon-512.png'},
+    {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': BRAND, 'url': SITE + '/', 'applicationCategory': 'MultimediaApplication',
+     'operatingSystem': 'Any (web browser)', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+     'featureList': ['Passport, visa and ID photo maker for 103 countries', 'HEIC to JPG and image format converter',
+                     'AI background remover', 'Image compressor', 'Merge PDF', 'JPG to PDF']},
+]
+
+page = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{BRAND} – Free Passport Photo Maker, Image Converter &amp; PDF Tools</title>
+<meta name="description" content="Make passport, visa and ID photos for 103 countries, convert HEIC to JPG, remove backgrounds, compress images and merge PDFs - free, no sign-up, and your files never leave your device.">
+<link rel="canonical" href="{SITE}/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>.pills{{display:flex;flex-wrap:wrap;gap:8px}}.pills a{{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;color:var(--text)}}.pills a:hover{{border-color:var(--brand);color:var(--brand)}}.pills small{{color:var(--muted)}}</style>
+</head>
+<body>
+{NAV}
+<main>
+  <p class="center"><span class="badge">🔒 100% in your browser · nothing uploaded · free</span></p>
+  <h1>Passport photos, image converter &amp; PDF tools — free and private</h1>
+  <p class="sub">Official photo sizes for 103 countries, every image format, and the PDF tools you use most. No sign-up, no watermark.</p>
+  <div class="recent" id="recent" hidden></div>
+
+  <div class="grid">
+    <a class="card" href="id-photo.html" style="border-color:var(--brand)"><div class="ic">🪪</div><h3>Passport &amp; ID Photo</h3><p>103 countries, 276 documents. Official size, background and print sheet set automatically.</p></a>
+    <a class="card" href="image-converter.html"><div class="ic">🔄</div><h3>Image Converter</h3><p>HEIC (iPhone), WebP, AVIF, PNG, JPG, TIFF, GIF, BMP, SVG, ICO, PDF.</p></a>
+    <a class="card" href="remove-background.html"><div class="ic">✂️</div><h3>Remove Background</h3><p>AI cut-out to transparent PNG or white / blue / red background.</p></a>
+    <a class="card" href="compress-image.html"><div class="ic">🗜️</div><h3>Compress Image</h3><p>Shrink JPG, PNG and WebP up to 90%, in bulk.</p></a>
+    <a class="card" href="merge-pdf.html"><div class="ic">📎</div><h3>Merge PDF</h3><p>Combine PDFs in any order.</p></a>
+    <a class="card" href="jpg-to-pdf.html"><div class="ic">🖼️</div><h3>JPG to PDF</h3><p>Turn photos and scans into one PDF.</p></a>
+    <a class="card" href="my-files.html"><div class="ic">🗂️</div><h3>My Files</h3><p>Your recent results, kept only on this device.</p></a>
+  </div>
+
+  <p class="center" style="margin-top:20px"><button class="btn" data-install hidden>⬇ Install {BRAND} — works offline</button></p>
+  <p class="stat" id="stat"></p>
+
+  <section class="content">
+    <h2>Popular passport &amp; visa photo sizes</h2>
+    <div class="pills">{''.join(popular_docs)}</div>
+    <p><a href="passport-photo/">See all 103 countries and 276 documents →</a></p>
+    <h2>Popular image conversions</h2>
+    <div class="pills">{conv}</div>
+  </section>
+
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+
+  <section class="content">
+    <h2>Why {BRAND}?</h2>
+    <p><b>Private by design.</b> Most online converters upload your files to a server. {BRAND} does all the work inside your browser, so passports, IDs and contracts never leave your device.</p>
+    <p><b>Accurate photo sizes.</b> Each country page lists the official size in millimetres and pixels, the background colour and head height, with a link to the issuing authority.</p>
+    <p><b>Free, no sign-up, no watermark.</b> The site is supported by ads.</p>
+    <h2>FAQ</h2>
+    <h3>How do I make a passport photo at home?</h3><p>Open the <a href="id-photo.html">passport photo maker</a>, pick your country and document, upload a phone photo taken against any wall, then download the digital file or a 4×6" print sheet.</p>
+    <h3>How do I convert HEIC to JPG?</h3><p>Open the <a href="convert/heic-to-jpg.html">HEIC to JPG converter</a> and drop your iPhone photos. They're converted in your browser in seconds.</p>
+    <h3>Are my files uploaded?</h3><p>No. Every tool runs locally in your web browser.</p>
+  </section>
+</main>
+{FOOT}
+<script type="module">
+import './assets/common.js';
+const names = {{'remove-background.html':'✂️ Remove Background','compress-image.html':'🗜️ Compress','merge-pdf.html':'📎 Merge PDF','jpg-to-pdf.html':'🖼️ JPG to PDF','id-photo.html':'🪪 ID Photo','image-converter.html':'🔄 Converter'}};
+try {{
+  const r = JSON.parse(localStorage.getItem('recent_tools') || '[]').filter(p => names[p]);
+  if (r.length) {{ const el = document.getElementById('recent'); el.hidden = false;
+    el.innerHTML = '<span style="color:var(--muted);font-size:14px;align-self:center">Continue:</span>' + r.map(p => `<a href="${{p}}">${{names[p]}}</a>`).join(''); }}
+  const n = +localStorage.getItem('uses_total') || 0;
+  if (n) document.getElementById('stat').textContent = `You've processed ${{n}} file${{n > 1 ? 's' : ''}} privately with {BRAND}.`;
+}} catch {{}}
+</script>
+</body>
+</html>
+'''
+(ROOT / 'index.html').write_text(page)
+print('home written')

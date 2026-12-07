@@ -1,0 +1,486 @@
+# PDFfoto – passport, visa and ID photo sizes for 103 countries
+
+Source: https://pdffoto.com/passport-photo/ . Free browser-based maker for every format below; photos are never uploaded.
+Sizes: width x height in millimetres; digital size in pixels. Always confirm with the issuing authority.
+
+## Afghanistan
+- Afghanistan Passport: 40x45 mm, 472x531 px, background: Plain white, head ~32.4 mm. Maker: https://pdffoto.com/passport-photo/afghanistan-passport-photo.html
+- Afghanistan Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/afghanistan-visa-photo.html
+- Afghanistan e-Tazkira (National ID): 30x40 mm, 354x472 px, background: Plain white, head ~27 mm. Maker: https://pdffoto.com/passport-photo/afghanistan-e-tazkira-photo.html
+
+## Albania
+- Albania Passport: 40x50 mm, 472x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/albania-passport-photo.html
+
+## Algeria
+- Algeria Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/algeria-passport-photo.html
+
+## Argentina
+- Argentina Passport: 40x40 mm, 472x472 px, background: Plain white, head ~28.8 mm. Maker: https://pdffoto.com/passport-photo/argentina-passport-photo.html
+- Argentina DNI / ID Card: 40x40 mm, 472x472 px, background: Plain white, head ~28.8 mm. Maker: https://pdffoto.com/passport-photo/argentina-dni-photo.html
+- Argentina Visa: 40x40 mm, 472x472 px, background: Plain white, head ~28.8 mm. Maker: https://pdffoto.com/passport-photo/argentina-visa-photo.html
+
+## Armenia
+- Armenia Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/armenia-passport-photo.html
+
+## Australia (official: https://www.passports.gov.au/)
+- Australia Passport: 35x45 mm, 413x531 px, background: Plain white or light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/australia-passport-photo.html
+- Australia Visa: 35x45 mm, 413x531 px, background: Plain white or light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/australia-visa-photo.html
+- Australia ID Card: 35x45 mm, 413x531 px, background: Plain white or light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/australia-id-card-photo.html
+- Australia Citizenship: 35x45 mm, 413x531 px, background: Plain white or light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/australia-citizenship-photo.html
+- Australia Driver's Licence: 35x45 mm, 413x531 px, background: Plain white or light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/australia-drivers-licence-photo.html
+
+## Austria
+- Austria Passport: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/austria-passport-photo.html
+- Austria ID Card: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/austria-id-card-photo.html
+- Austria Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/austria-visa-photo.html
+- Austria Residence Permit (Aufenthaltstitel): 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/austria-residence-permit-photo.html
+
+## Azerbaijan
+- Azerbaijan Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/azerbaijan-passport-photo.html
+- Azerbaijan Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/azerbaijan-visa-photo.html
+
+## Bahrain
+- Bahrain Passport: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/bahrain-passport-photo.html
+- Bahrain eVisa: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/bahrain-evisa-photo.html
+
+## Bangladesh
+- Bangladesh Passport: 45x55 mm, 531x650 px, background: Plain white, head ~39.6 mm. Maker: https://pdffoto.com/passport-photo/bangladesh-passport-photo.html
+- Bangladesh e-Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/bangladesh-evisa-photo.html
+
+## Belarus
+- Belarus Passport: 40x50 mm, 472x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/belarus-passport-photo.html
+
+## Belgium
+- Belgium Passport: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/belgium-passport-photo.html
+- Belgium eID Card: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/belgium-id-card-photo.html
+- Belgium Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/belgium-visa-photo.html
+- Belgium Residence Card (A/B/C/D/F card): 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/belgium-residence-card-photo.html
+
+## Bosnia & Herzegovina
+- Bosnia & Herzegovina Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/bosnia-passport-photo.html
+
+## Brazil
+- Brazil Visa & Passport: 50x70 mm, 591x827 px, background: Plain white, head ~33.5 mm. Maker: https://pdffoto.com/passport-photo/brazil-passport-photo.html
+- Brazil Visa: 50x70 mm, 591x827 px, background: Plain white, head ~33.5 mm. Maker: https://pdffoto.com/passport-photo/brazil-visa-photo.html
+- Brazil ID Card (RG): 30x40 mm, 354x472 px, background: Plain white, head ~27 mm. Maker: https://pdffoto.com/passport-photo/brazil-id-card-photo.html
+
+## Bulgaria
+- Bulgaria Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/bulgaria-passport-photo.html
+- Bulgaria ID Card: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/bulgaria-id-card-photo.html
+- Bulgaria Residence Permit (Разрешение за пребиваване): 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/bulgaria-residence-permit-photo.html
+
+## Cambodia
+- Cambodia Passport: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/cambodia-passport-photo.html
+- Cambodia eVisa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/cambodia-evisa-photo.html
+
+## Cameroon
+- Cameroon Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/cameroon-passport-photo.html
+- Cameroon Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/cameroon-visa-photo.html
+
+## Canada (official: https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html)
+- Canada Canadian Citizen Passport & PR Card: 50x70 mm, 591x827 px, background: White, head ~33.5 mm. Maker: https://pdffoto.com/passport-photo/canada-passport-photo.html
+- Canada PR Card: 50x70 mm, 591x827 px, background: White, head ~33.5 mm. Maker: https://pdffoto.com/passport-photo/canada-pr-card-photo.html
+- Canada Visa (TRV / Study / Work / Express Entry): 35x45 mm, 413x531 px, background: White, head ~34 mm. Maker: https://pdffoto.com/passport-photo/canada-visa-photo.html
+
+## Chile
+- Chile Passport: 45x45 mm, 532x532 px, background: Plain white, head ~32.4 mm. Maker: https://pdffoto.com/passport-photo/chile-passport-photo.html
+
+## China (official: https://cs.mfa.gov.cn/)
+- China Visa: 33x48 mm, 390x567 px, background: Plain white, head ~30.5 mm. Maker: https://pdffoto.com/passport-photo/china-visa-photo.html
+- China Passport: 33x48 mm, 390x567 px, background: Plain white, head ~30.5 mm. Maker: https://pdffoto.com/passport-photo/china-passport-photo.html
+- China Green Card: 33x48 mm, 390x567 px, background: Plain white, head ~30.5 mm. Maker: https://pdffoto.com/passport-photo/china-green-card-photo.html
+
+## Colombia
+- Colombia Passport: 30x40 mm, 354x472 px, background: Plain white, head ~27 mm. Maker: https://pdffoto.com/passport-photo/colombia-passport-photo.html
+- Colombia Visa: 30x40 mm, 354x472 px, background: Plain white, head ~27 mm. Maker: https://pdffoto.com/passport-photo/colombia-visa-photo.html
+
+## Croatia
+- Croatia Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/croatia-passport-photo.html
+- Croatia ID Card: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/croatia-id-card-photo.html
+
+## Cyprus
+- Cyprus Passport: 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/cyprus-passport-photo.html
+- Cyprus ID Card: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/cyprus-id-card-photo.html
+- Cyprus Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/cyprus-visa-photo.html
+
+## Czech Republic
+- Czech Republic Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/czech-republic-passport-photo.html
+- Czech Republic ID Card: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/czech-republic-id-card-photo.html
+- Czech Republic Residence Permit (Povolení k pobytu): 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/czech-republic-residence-permit-photo.html
+
+## Denmark
+- Denmark Passport: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/denmark-passport-photo.html
+- Denmark ID Card: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/denmark-id-card-photo.html
+- Denmark Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/denmark-visa-photo.html
+- Denmark Driver's Licence: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/denmark-drivers-licence-photo.html
+
+## Dominican Republic
+- Dominican Republic Passport: 51x51 mm, 600x600 px, background: Plain white, head ~30 mm. Maker: https://pdffoto.com/passport-photo/dominican-republic-passport-photo.html
+- Dominican Republic Visa: 51x51 mm, 600x600 px, background: Plain white, head ~30 mm. Maker: https://pdffoto.com/passport-photo/dominican-republic-visa-photo.html
+- Dominican Republic Cédula (National ID): 51x51 mm, 600x600 px, background: Plain white, head ~30 mm. Maker: https://pdffoto.com/passport-photo/dominican-republic-cedula-photo.html
+- Dominican Republic Residence Permit (Residencia): 51x51 mm, 600x600 px, background: Plain white, head ~30 mm. Maker: https://pdffoto.com/passport-photo/dominican-republic-residence-permit-photo.html
+
+## Egypt
+- Egypt Passport: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/egypt-passport-photo.html
+- Egypt Visa: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/egypt-visa-photo.html
+
+## Estonia
+- Estonia Passport: 40x50 mm, 472x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/estonia-passport-photo.html
+- Estonia ID Card: 40x50 mm, 472x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/estonia-id-card-photo.html
+- Estonia Residence Permit (Elamisluba): 40x50 mm, 472x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/estonia-residence-permit-photo.html
+
+## Ethiopia
+- Ethiopia Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/ethiopia-passport-photo.html
+- Ethiopia eVisa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/ethiopia-evisa-photo.html
+
+## Finland
+- Finland Passport: 36x47 mm, 425x555 px, background: Plain grey, head ~33.8 mm. Maker: https://pdffoto.com/passport-photo/finland-passport-photo.html
+- Finland Visa: 36x47 mm, 425x555 px, background: Plain grey, head ~33.8 mm. Maker: https://pdffoto.com/passport-photo/finland-visa-photo.html
+- Finland ID Card: 36x47 mm, 425x555 px, background: Plain grey, head ~33.8 mm. Maker: https://pdffoto.com/passport-photo/finland-id-card-photo.html
+- Finland Residence Permit: 36x47 mm, 425x555 px, background: Plain grey, head ~33.8 mm. Maker: https://pdffoto.com/passport-photo/finland-residence-photo.html
+- Finland Driver's Licence: 36x47 mm, 425x555 px, background: Plain grey, head ~33.8 mm. Maker: https://pdffoto.com/passport-photo/finland-drivers-licence-photo.html
+
+## France
+- France Schengen Visa & Passport: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/france-passport-photo.html
+- France ID Card (CNI): 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/france-id-card-photo.html
+- France Schengen Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/france-visa-photo.html
+- France Driver's Licence: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/france-drivers-licence-photo.html
+- France Residence Permit (Titre de séjour): 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/france-residence-permit-photo.html
+
+## Georgia
+- Georgia Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/georgia-passport-photo.html
+- Georgia Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/georgia-visa-photo.html
+
+## Germany (official: https://www.auswaertiges-amt.de/)
+- Germany Visa & Passport: 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/germany-passport-photo.html
+- Germany ID Card: 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/germany-id-card-photo.html
+- Germany Schengen Visa: 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/germany-visa-photo.html
+- Germany Driver's Licence: 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/germany-drivers-licence-photo.html
+- Germany Residence Permit (Aufenthaltstitel): 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/germany-residence-permit-photo.html
+
+## Ghana
+- Ghana Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/ghana-passport-photo.html
+- Ghana eVisa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/ghana-evisa-photo.html
+
+## Greece
+- Greece Passport: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/greece-passport-photo.html
+- Greece Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/greece-visa-photo.html
+
+## Hong Kong (official: https://www.immd.gov.hk/)
+- Hong Kong Passport: 40x50 mm, 472x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/hong-kong-passport-photo.html
+- Hong Kong HKID Card: 40x50 mm, 472x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/hong-kong-id-card-photo.html
+- Hong Kong Visa: 40x50 mm, 472x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/hong-kong-visa-photo.html
+
+## Hungary
+- Hungary Passport: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/hungary-passport-photo.html
+- Hungary ID Card: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/hungary-id-card-photo.html
+- Hungary Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/hungary-visa-photo.html
+
+## Iceland
+- Iceland Passport: 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/iceland-passport-photo.html
+- Iceland ID Card: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/iceland-id-card-photo.html
+- Iceland Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/iceland-visa-photo.html
+
+## India (official: https://www.passportindia.gov.in/)
+- Indian Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/india-passport-photo.html
+- India e-Visa (for foreigners): 51x51 mm, 600x600 px, background: Plain white, head ~30 mm. Maker: https://pdffoto.com/passport-photo/india-visa-photo.html
+- India OCI Card: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/india-oci-photo.html
+- India PAN Card: 25x35 mm, 295x413 px, background: Plain white, head ~24 mm. Maker: https://pdffoto.com/passport-photo/india-pan-card-photo.html
+- India PCC (Police Clearance Certificate): 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/india-pcc-photo.html
+- India Driving License: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/india-driving-license-photo.html
+- India Voter ID: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/india-voter-id-photo.html
+
+## Indonesia (official: https://www.imigrasi.go.id/)
+- Indonesia Passport 4×6cm: 40x60 mm, 472x709 px, background: Red, head ~36 mm. Maker: https://pdffoto.com/passport-photo/indonesia-passport-photo.html
+- Indonesia Visa 3×4cm: 30x40 mm, 354x472 px, background: Red, head ~27 mm. Maker: https://pdffoto.com/passport-photo/indonesia-visa-photo-3x4.html
+- Indonesia Visa 4×6cm Red: 40x60 mm, 472x709 px, background: Red, head ~36 mm. Maker: https://pdffoto.com/passport-photo/indonesia-visa-photo-4x6.html
+- Indonesia Visa 35×45mm: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/indonesia-visa-photo-35x45.html
+- Indonesia EVoA: 40x60 mm, 472x709 px, background: Red, head ~36 mm. Maker: https://pdffoto.com/passport-photo/indonesia-evoa-photo.html
+- Indonesia E-Visa: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/indonesia-evisa-photo.html
+
+## Iran
+- Iran Passport: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/iran-passport-photo.html
+- Iran Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/iran-visa-photo.html
+
+## Iraq
+- Iraq Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/iraq-passport-photo.html
+- Iraq Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/iraq-visa-photo.html
+
+## Ireland (official: https://www.ireland.ie/en/dfa/passports/)
+- Ireland Passport: 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/ireland-passport-photo.html
+- Ireland Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/ireland-visa-photo.html
+- Ireland Public Services Card: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/ireland-public-services-card-photo.html
+- Ireland Residence Permit (IRP): 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/ireland-irp-photo.html
+
+## Israel
+- Israel Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/israel-passport-photo.html
+- Israel ID Card: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/israel-id-card-photo.html
+- Israel Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/israel-visa-photo.html
+
+## Italy
+- Italy Visa & Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/italy-passport-photo.html
+- Italy ID Card (CIE): 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/italy-id-card-photo.html
+- Italy Schengen Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/italy-visa-photo.html
+- Italy Driver's Licence: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/italy-drivers-licence-photo.html
+- Italy Residence Permit (Permesso di soggiorno): 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/italy-residence-permit-photo.html
+
+## Japan (official: https://www.mofa.go.jp/)
+- Japan Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/japan-visa-photo.html
+- Japan Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/japan-passport-photo.html
+- Japan Residence Card: 30x40 mm, 354x472 px, background: Plain white, head ~27 mm. Maker: https://pdffoto.com/passport-photo/japan-residence-card-photo.html
+- Japan My Number Card: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/japan-my-number-card-photo.html
+- Japan e-Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/japan-evisa-photo.html
+
+## Jordan
+- Jordan Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/jordan-passport-photo.html
+- Jordan Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/jordan-visa-photo.html
+
+## Kazakhstan
+- Kazakhstan Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/kazakhstan-passport-photo.html
+- Kazakhstan ID Card: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/kazakhstan-id-card-photo.html
+
+## Kenya
+- Kenya Passport: 51x51 mm, 600x600 px, background: Plain white, head ~30 mm. Maker: https://pdffoto.com/passport-photo/kenya-passport-photo.html
+- Kenya eVisa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/kenya-evisa-photo.html
+
+## Kuwait
+- Kuwait Passport: 40x60 mm, 472x709 px, background: Light blue, head ~36 mm. Maker: https://pdffoto.com/passport-photo/kuwait-passport-photo.html
+- Kuwait Civil ID: 40x60 mm, 472x709 px, background: Light blue, head ~36 mm. Maker: https://pdffoto.com/passport-photo/kuwait-id-card-photo.html
+- Kuwait Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/kuwait-visa-photo.html
+
+## Kyrgyzstan
+- Kyrgyzstan Passport: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/kyrgyzstan-passport-photo.html
+
+## Latvia
+- Latvia Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/latvia-passport-photo.html
+- Latvia Residence Permit (Uzturēšanās atļauja): 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/latvia-residence-permit-photo.html
+
+## Lebanon
+- Lebanon Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/lebanon-passport-photo.html
+
+## Lithuania
+- Lithuania Passport: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/lithuania-passport-photo.html
+
+## Malaysia (official: https://www.imi.gov.my/)
+- Malaysia Passport: 35x50 mm, 413x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/malaysia-passport-photo.html
+- Malaysia Visa: 35x50 mm, 413x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/malaysia-visa-photo.html
+- Malaysia eVISA / eNTRI: 35x50 mm, 413x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/malaysia-evisa-photo.html
+
+## Malta
+- Malta Passport: 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/malta-passport-photo.html
+- Malta ID Card: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/malta-id-card-photo.html
+- Malta Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/malta-visa-photo.html
+
+## Mexico
+- Mexico Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/mexico-passport-photo.html
+- Mexico Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/mexico-visa-photo.html
+- Mexico Driver's Licence: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/mexico-drivers-licence-photo.html
+
+## Moldova
+- Moldova Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/moldova-passport-photo.html
+
+## Montenegro
+- Montenegro Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/montenegro-passport-photo.html
+
+## Morocco
+- Morocco Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/morocco-passport-photo.html
+- Morocco Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/morocco-visa-photo.html
+
+## Myanmar
+- Myanmar Passport: 38x48 mm, 449x567 px, background: Plain white, head ~34.6 mm. Maker: https://pdffoto.com/passport-photo/myanmar-passport-photo.html
+- Myanmar eVisa: 38x48 mm, 449x567 px, background: Plain white, head ~34.6 mm. Maker: https://pdffoto.com/passport-photo/myanmar-evisa-photo.html
+
+## Nepal
+- Nepal Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/nepal-passport-photo.html
+- Nepal Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/nepal-visa-photo.html
+
+## Netherlands
+- Netherlands Schengen Visa & Passport: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/netherlands-passport-photo.html
+- Netherlands Schengen Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/netherlands-visa-photo.html
+- Netherlands Residence Permit (Verblijfsvergunning): 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/netherlands-residence-permit-photo.html
+
+## New Zealand (official: https://www.passports.govt.nz/)
+- New Zealand Passport: 35x45 mm, 413x531 px, background: Plain white or light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/new-zealand-passport-photo.html
+- New Zealand Visa / NZeTA: 35x45 mm, 413x531 px, background: Plain white or light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/new-zealand-visa-photo.html
+
+## Nigeria
+- Nigeria Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/nigeria-passport-photo.html
+- Nigeria Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/nigeria-visa-photo.html
+
+## North Macedonia
+- North Macedonia Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/north-macedonia-passport-photo.html
+
+## Norway
+- Norway Passport: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/norway-passport-photo.html
+- Norway Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/norway-visa-photo.html
+
+## Oman
+- Oman Passport: 43x55 mm, 508x650 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/oman-passport-photo.html
+- Oman eVisa: 43x55 mm, 508x650 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/oman-evisa-photo.html
+
+## Pakistan
+- Pakistan Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/pakistan-passport-photo.html
+- Pakistan CNIC / NICOP: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/pakistan-cnic-photo.html
+- Pakistan Driver's Licence: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/pakistan-drivers-licence-photo.html
+
+## Peru
+- Peru Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/peru-passport-photo.html
+
+## Philippines (official: https://consular.dfa.gov.ph/)
+- Philippines Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/philippines-passport-photo.html
+- Philippines Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/philippines-visa-photo.html
+- Philippines NBI Clearance: 51x51 mm, 600x600 px, background: Plain white, head ~30 mm. Maker: https://pdffoto.com/passport-photo/philippines-nbi-clearance-photo.html
+
+## Poland
+- Poland Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/poland-passport-photo.html
+- Poland ID Card (Dowód): 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/poland-id-card-photo.html
+- Poland Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/poland-visa-photo.html
+- Poland Residence Card: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/poland-residence-photo.html
+
+## Portugal
+- Portugal Passport: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/portugal-passport-photo.html
+- Portugal Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/portugal-visa-photo.html
+- Portugal Residence Permit: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/portugal-residence-photo.html
+
+## Qatar
+- Qatar Passport: 38x48 mm, 449x567 px, background: Plain blue, head ~34.6 mm. Maker: https://pdffoto.com/passport-photo/qatar-passport-photo.html
+- Qatar ID Card (QID): 38x48 mm, 449x567 px, background: Plain white, head ~34.6 mm. Maker: https://pdffoto.com/passport-photo/qatar-id-card-photo.html
+- Qatar Visa: 38x48 mm, 449x567 px, background: Plain white, head ~34.6 mm. Maker: https://pdffoto.com/passport-photo/qatar-visa-photo.html
+
+## Romania
+- Romania Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/romania-passport-photo.html
+- Romania ID Card: 30x40 mm, 354x472 px, background: Plain white, head ~27 mm. Maker: https://pdffoto.com/passport-photo/romania-id-card-photo.html
+- Romania Visa: 30x40 mm, 354x472 px, background: Plain light grey, head ~27 mm. Maker: https://pdffoto.com/passport-photo/romania-visa-photo.html
+- Romania Residence Permit (Permis de ședere): 30x40 mm, 354x472 px, background: Plain white, head ~27 mm. Maker: https://pdffoto.com/passport-photo/romania-residence-permit-photo.html
+
+## Russia
+- Russia International Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/russia-passport-photo.html
+- Russia Internal Passport (Паспорт РФ): 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/russia-internal-passport-photo.html
+
+## Saudi Arabia
+- Saudi Arabia Passport: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/saudi-arabia-passport-photo.html
+- Saudi Arabia National ID: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/saudi-arabia-id-card-photo.html
+- Saudi Arabia Iqama (Work Permit): 40x60 mm, 472x709 px, background: Plain light grey, head ~36 mm. Maker: https://pdffoto.com/passport-photo/saudi-arabia-work-permit-photo.html
+
+## Schengen / EU (official: https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en)
+- Schengen / EU Schengen Visa: 35x45 mm, 413x531 px, background: Plain white or light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/schengen-visa-photo.html
+
+## Senegal
+- Senegal Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/senegal-passport-photo.html
+- Senegal Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/senegal-visa-photo.html
+
+## Serbia
+- Serbia Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/serbia-passport-photo.html
+- Serbia ID Card: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/serbia-id-card-photo.html
+
+## Singapore (official: https://www.ica.gov.sg/photo-guidelines)
+- Singapore Passport: 35x45 mm, 400x514 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/singapore-passport-photo.html
+- Singapore NRIC / ID Card: 35x45 mm, 400x514 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/singapore-nric-photo.html
+- Singapore Visa: 35x45 mm, 400x514 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/singapore-visa-photo.html
+- Singapore Employment Pass (EP): 35x45 mm, 400x514 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/singapore-employment-pass-photo.html
+- Singapore S Pass: 35x45 mm, 400x514 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/singapore-s-pass-photo.html
+
+## Slovakia
+- Slovakia Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/slovakia-passport-photo.html
+- Slovakia ID Card: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/slovakia-id-card-photo.html
+
+## Slovenia
+- Slovenia Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/slovenia-passport-photo.html
+
+## South Africa
+- South Africa Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/south-africa-passport-photo.html
+- South Africa Smart ID Card: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/south-africa-id-card-photo.html
+- South Africa Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/south-africa-visa-photo.html
+
+## South Korea
+- South Korea Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/south-korea-passport-photo.html
+- South Korea Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/south-korea-visa-photo.html
+- South Korea Alien Registration Card: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/south-korea-arc-photo.html
+
+## Spain
+- Spain Passport & DNI: 26x32 mm, 307x378 px, background: Plain white, head ~23.0 mm. Maker: https://pdffoto.com/passport-photo/spain-passport-photo.html
+- Spain DNI / ID Card: 26x32 mm, 307x378 px, background: Plain white, head ~23.0 mm. Maker: https://pdffoto.com/passport-photo/spain-dni-photo.html
+- Spain Schengen Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/spain-visa-photo.html
+- Spain Foreigner ID Card (TIE): 32x26 mm, 378x307 px, background: Plain white, head ~18.7 mm. Maker: https://pdffoto.com/passport-photo/spain-tie-photo.html
+- Spain Residence Permit (Tarjeta de residencia): 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/spain-residence-permit-photo.html
+
+## Sri Lanka
+- Sri Lanka Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/sri-lanka-passport-photo.html
+- Sri Lanka eVisa / ETA: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/sri-lanka-visa-photo.html
+
+## Sudan
+- Sudan Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/sudan-passport-photo.html
+- Sudan Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/sudan-visa-photo.html
+
+## Sweden
+- Sweden Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/sweden-passport-photo.html
+- Sweden ID Card: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/sweden-id-card-photo.html
+- Sweden Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/sweden-visa-photo.html
+
+## Switzerland
+- Switzerland Schengen Visa & Passport: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/switzerland-passport-photo.html
+- Switzerland Schengen Visa: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/switzerland-visa-photo.html
+- Switzerland Driver's Licence: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/switzerland-drivers-licence-photo.html
+- Switzerland Residence Permit (Ausländerausweis B/C): 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/switzerland-residence-permit-photo.html
+
+## Taiwan
+- Taiwan Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/taiwan-passport-photo.html
+- Taiwan Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/taiwan-visa-photo.html
+
+## Tanzania
+- Tanzania Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/tanzania-passport-photo.html
+- Tanzania eVisa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/tanzania-evisa-photo.html
+
+## Thailand (official: https://www.consular.mfa.go.th/)
+- Thailand Passport: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/thailand-passport-photo.html
+- Thailand Visa: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/thailand-visa-photo.html
+- Thailand Visa On Arrival: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/thailand-voa-photo.html
+
+## Tunisia
+- Tunisia Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/tunisia-passport-photo.html
+
+## Turkey
+- Turkey Passport: 50x60 mm, 591x709 px, background: Plain white, head ~43.2 mm. Maker: https://pdffoto.com/passport-photo/turkey-passport-photo.html
+- Turkey ID Card: 50x60 mm, 591x709 px, background: Plain white, head ~43.2 mm. Maker: https://pdffoto.com/passport-photo/turkey-id-card-photo.html
+- Turkey Visa: 50x60 mm, 591x709 px, background: Plain white, head ~43.2 mm. Maker: https://pdffoto.com/passport-photo/turkey-visa-photo.html
+- Turkey Driver's Licence: 50x60 mm, 591x709 px, background: Plain white, head ~43.2 mm. Maker: https://pdffoto.com/passport-photo/turkey-drivers-licence-photo.html
+
+## UAE
+- UAE Passport: 40x60 mm, 472x709 px, background: White, head ~36 mm. Maker: https://pdffoto.com/passport-photo/uae-passport-photo.html
+- UAE Visa: 43x55 mm, 508x650 px, background: White, head ~36 mm. Maker: https://pdffoto.com/passport-photo/uae-visa-photo.html
+- UAE Emirates ID: 35x40 mm, 413x472 px, background: White, head ~30 mm. Maker: https://pdffoto.com/passport-photo/uae-emirates-id-photo.html
+- UAE Visa Offline 43×55mm: 43x55 mm, 508x650 px, background: Light grey, head ~36 mm. Maker: https://pdffoto.com/passport-photo/uae-visa-offline-photo.html
+
+## Ukraine
+- Ukraine International Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/ukraine-passport-photo.html
+- Ukraine Internal Passport (ID Card): 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/ukraine-id-card-photo.html
+- Ukraine Visa: 30x40 mm, 354x472 px, background: Plain white, head ~27 mm. Maker: https://pdffoto.com/passport-photo/ukraine-visa-photo.html
+
+## United Kingdom (official: https://www.gov.uk/photos-for-passports)
+- UK ETA & Visa & Passport: 35x45 mm, 413x531 px, background: Plain cream or light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/uk-passport-photo.html
+- UK Standard Visitor Visa: 35x45 mm, 413x531 px, background: Plain cream or light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/uk-visa-photo.html
+- United Kingdom Driver's Licence: 35x45 mm, 413x531 px, background: Plain cream or light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/uk-drivers-licence-photo.html
+- UK BRP / eVisa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/uk-id-card-photo.html
+
+## United States (official: https://travel.state.gov/content/travel/en/passports/how-apply/photos.html)
+- US Visa & Passport: 51x51 mm, 600x600 px, background: White or off-white, head ~30 mm. Maker: https://pdffoto.com/passport-photo/us-passport-photo.html
+- United States Nonimmigrant Visa (DS-160): 51x51 mm, 600x600 px, background: White or off-white, head ~30 mm. Maker: https://pdffoto.com/passport-photo/us-visa-photo.html
+- United States Green Card / I-485: 51x51 mm, 600x600 px, background: White or off-white, head ~30 mm. Maker: https://pdffoto.com/passport-photo/us-green-card-photo.html
+
+## Uzbekistan
+- Uzbekistan Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/uzbekistan-passport-photo.html
+
+## Venezuela
+- Venezuela Passport: 51x51 mm, 600x600 px, background: Plain white, head ~30 mm. Maker: https://pdffoto.com/passport-photo/venezuela-passport-photo.html
+- Venezuela Visa: 30x40 mm, 354x472 px, background: Plain white, head ~27 mm. Maker: https://pdffoto.com/passport-photo/venezuela-visa-photo.html
+- Venezuela Cédula (National ID): 51x51 mm, 600x600 px, background: Plain white, head ~30 mm. Maker: https://pdffoto.com/passport-photo/venezuela-cedula-photo.html
+- Venezuela Residence Permit: 30x40 mm, 354x472 px, background: Plain white, head ~27 mm. Maker: https://pdffoto.com/passport-photo/venezuela-residence-permit-photo.html
+
+## Vietnam (official: https://xuatnhapcanh.gov.vn/)
+- Vietnam Passport: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/vietnam-passport-photo.html
+- Vietnam Visa: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/vietnam-visa-photo.html
+- Vietnam ID Card (CCCD): 30x40 mm, 354x472 px, background: Plain white, head ~27 mm. Maker: https://pdffoto.com/passport-photo/vietnam-id-card-photo.html
+
+## Yemen
+- Yemen Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/yemen-passport-photo.html
+- Yemen Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/yemen-visa-photo.html

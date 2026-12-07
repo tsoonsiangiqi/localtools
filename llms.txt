@@ -1,44 +1,38 @@
-# LocalTools
+# PDFfoto
 
 > Free, private image and PDF tools that run entirely in the browser. Includes a passport, visa and ID photo maker for 103 countries (276 documents) with official sizes, AI background removal and printable 4x6 sheets. Photos are never uploaded.
 
 ## Passport photo sizes
-- [All countries](https://tsoonsiangiqi.github.io/localtools/passport-photo/)
-- [US Visa & Passport](https://tsoonsiangiqi.github.io/localtools/passport-photo/us-passport-photo.html): 51x51 mm, 600x600 px, White background
-- [United States Nonimmigrant Visa (DS-160)](https://tsoonsiangiqi.github.io/localtools/passport-photo/us-visa-photo.html): 51x51 mm, 600x600 px, White background
-- [UK ETA & Visa & Passport](https://tsoonsiangiqi.github.io/localtools/passport-photo/uk-passport-photo.html): 35x45 mm, 413x531 px, Cream background
-- [UK Standard Visitor Visa](https://tsoonsiangiqi.github.io/localtools/passport-photo/uk-visa-photo.html): 35x45 mm, 413x531 px, Cream background
-- [Canada Canadian Citizen Passport & PR Card](https://tsoonsiangiqi.github.io/localtools/passport-photo/canada-passport-photo.html): 50x70 mm, 591x827 px, White background
-- [Canada PR Card](https://tsoonsiangiqi.github.io/localtools/passport-photo/canada-pr-card-photo.html): 50x70 mm, 591x827 px, White background
-- [Australia Passport](https://tsoonsiangiqi.github.io/localtools/passport-photo/australia-passport-photo.html): 35x45 mm, 413x531 px, White background
-- [Australia Visa](https://tsoonsiangiqi.github.io/localtools/passport-photo/australia-visa-photo.html): 35x45 mm, 413x531 px, White background
-- [Indian Passport](https://tsoonsiangiqi.github.io/localtools/passport-photo/india-passport-photo.html): 35x45 mm, 413x531 px, White background
-- [India e-Visa (for foreigners)](https://tsoonsiangiqi.github.io/localtools/passport-photo/india-visa-photo.html): 51x51 mm, 600x600 px, White background
-- [Schengen / EU Schengen Visa](https://tsoonsiangiqi.github.io/localtools/passport-photo/schengen-visa-photo.html): 35x45 mm, 413x531 px, White background
-- [China Visa](https://tsoonsiangiqi.github.io/localtools/passport-photo/china-visa-photo.html): 33x48 mm, 390x567 px, White background
-- [China Passport](https://tsoonsiangiqi.github.io/localtools/passport-photo/china-passport-photo.html): 33x48 mm, 390x567 px, White background
-- [Malaysia Passport](https://tsoonsiangiqi.github.io/localtools/passport-photo/malaysia-passport-photo.html): 35x50 mm, 413x591 px, White background
-- [Malaysia Visa](https://tsoonsiangiqi.github.io/localtools/passport-photo/malaysia-visa-photo.html): 35x50 mm, 413x591 px, White background
-- [Singapore Passport](https://tsoonsiangiqi.github.io/localtools/passport-photo/singapore-passport-photo.html): 35x45 mm, 400x514 px, White background
-- [Singapore NRIC / ID Card](https://tsoonsiangiqi.github.io/localtools/passport-photo/singapore-nric-photo.html): 35x45 mm, 400x514 px, White background
-- [Philippines Passport](https://tsoonsiangiqi.github.io/localtools/passport-photo/philippines-passport-photo.html): 35x45 mm, 413x531 px, White background
-- [Philippines Visa](https://tsoonsiangiqi.github.io/localtools/passport-photo/philippines-visa-photo.html): 35x45 mm, 413x531 px, White background
-- [Indonesia Passport 4×6cm](https://tsoonsiangiqi.github.io/localtools/passport-photo/indonesia-passport-photo.html): 40x60 mm, 472x709 px, Red background
-- [Indonesia Visa 3×4cm](https://tsoonsiangiqi.github.io/localtools/passport-photo/indonesia-visa-photo-3x4.html): 30x40 mm, 354x472 px, Red background
-- [Japan Visa](https://tsoonsiangiqi.github.io/localtools/passport-photo/japan-visa-photo.html): 35x45 mm, 413x531 px, White background
-- [Japan Passport](https://tsoonsiangiqi.github.io/localtools/passport-photo/japan-passport-photo.html): 35x45 mm, 413x531 px, White background
+- [All countries](https://pdffoto.com/passport-photo/)
+- [US Visa & Passport](https://pdffoto.com/passport-photo/us-passport-photo.html): 51x51 mm, 600x600 px, White background
+- [United States Nonimmigrant Visa (DS-160)](https://pdffoto.com/passport-photo/us-visa-photo.html): 51x51 mm, 600x600 px, White background
+- [UK ETA & Visa & Passport](https://pdffoto.com/passport-photo/uk-passport-photo.html): 35x45 mm, 413x531 px, Cream background
+- [UK Standard Visitor Visa](https://pdffoto.com/passport-photo/uk-visa-photo.html): 35x45 mm, 413x531 px, Cream background
+- [Canada Canadian Citizen Passport & PR Card](https://pdffoto.com/passport-photo/canada-passport-photo.html): 50x70 mm, 591x827 px, White background
+- [Canada PR Card](https://pdffoto.com/passport-photo/canada-pr-card-photo.html): 50x70 mm, 591x827 px, White background
+- [Australia Passport](https://pdffoto.com/passport-photo/australia-passport-photo.html): 35x45 mm, 413x531 px, White background
+- [Australia Visa](https://pdffoto.com/passport-photo/australia-visa-photo.html): 35x45 mm, 413x531 px, White background
+- [Indian Passport](https://pdffoto.com/passport-photo/india-passport-photo.html): 35x45 mm, 413x531 px, White background
+- [India e-Visa (for foreigners)](https://pdffoto.com/passport-photo/india-visa-photo.html): 51x51 mm, 600x600 px, White background
+- [Schengen / EU Schengen Visa](https://pdffoto.com/passport-photo/schengen-visa-photo.html): 35x45 mm, 413x531 px, White background
+- [China Visa](https://pdffoto.com/passport-photo/china-visa-photo.html): 33x48 mm, 390x567 px, White background
+- [China Passport](https://pdffoto.com/passport-photo/china-passport-photo.html): 33x48 mm, 390x567 px, White background
+- [Malaysia Passport](https://pdffoto.com/passport-photo/malaysia-passport-photo.html): 35x50 mm, 413x591 px, White background
+- [Malaysia Visa](https://pdffoto.com/passport-photo/malaysia-visa-photo.html): 35x50 mm, 413x591 px, White background
+- [Singapore Passport](https://pdffoto.com/passport-photo/singapore-passport-photo.html): 35x45 mm, 400x514 px, White background
+- [Singapore NRIC / ID Card](https://pdffoto.com/passport-photo/singapore-nric-photo.html): 35x45 mm, 400x514 px, White background
+- [Philippines Passport](https://pdffoto.com/passport-photo/philippines-passport-photo.html): 35x45 mm, 413x531 px, White background
+- [Philippines Visa](https://pdffoto.com/passport-photo/philippines-visa-photo.html): 35x45 mm, 413x531 px, White background
+- [Indonesia Passport 4×6cm](https://pdffoto.com/passport-photo/indonesia-passport-photo.html): 40x60 mm, 472x709 px, Red background
+- [Indonesia Visa 3×4cm](https://pdffoto.com/passport-photo/indonesia-visa-photo-3x4.html): 30x40 mm, 354x472 px, Red background
+- [Japan Visa](https://pdffoto.com/passport-photo/japan-visa-photo.html): 35x45 mm, 413x531 px, White background
+- [Japan Passport](https://pdffoto.com/passport-photo/japan-passport-photo.html): 35x45 mm, 413x531 px, White background
 
 ## Other tools
-- [Remove background](https://tsoonsiangiqi.github.io/localtools/remove-background.html)
-- [Compress image](https://tsoonsiangiqi.github.io/localtools/compress-image.html)
-- [Merge PDF](https://tsoonsiangiqi.github.io/localtools/merge-pdf.html)
-- [JPG to PDF](https://tsoonsiangiqi.github.io/localtools/jpg-to-pdf.html)
-- [Image converter (HEIC, WebP, AVIF, PNG, JPG, TIFF, GIF, BMP, SVG, ICO, PDF)](https://tsoonsiangiqi.github.io/localtools/image-converter.html)
-- [HEIC to JPG](https://tsoonsiangiqi.github.io/localtools/convert/heic-to-jpg.html)
-- [HEIC to PNG](https://tsoonsiangiqi.github.io/localtools/convert/heic-to-png.html)
-- [HEIC to WebP](https://tsoonsiangiqi.github.io/localtools/convert/heic-to-webp.html)
-- [HEIC to PDF](https://tsoonsiangiqi.github.io/localtools/convert/heic-to-pdf.html)
-- [WebP to JPG](https://tsoonsiangiqi.github.io/localtools/convert/webp-to-jpg.html)
-- [WebP to PNG](https://tsoonsiangiqi.github.io/localtools/convert/webp-to-png.html)
-- [PNG to JPG](https://tsoonsiangiqi.github.io/localtools/convert/png-to-jpg.html)
-- [JPG to PNG](https://tsoonsiangiqi.github.io/localtools/convert/jpg-to-png.html)
+- [Remove background](https://pdffoto.com/remove-background.html)
+- [Compress image](https://pdffoto.com/compress-image.html)
+- [Merge PDF](https://pdffoto.com/merge-pdf.html)
+- [JPG to PDF](https://pdffoto.com/jpg-to-pdf.html)
+
+## Full data
+- [All photo specifications as text](https://pdffoto.com/llms-full.txt)

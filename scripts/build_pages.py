@@ -4,14 +4,14 @@ Run: python3 scripts/build_specs.py && python3 scripts/build_pages.py
 import json, pathlib, html, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = 'https://tsoonsiangiqi.github.io/localtools'
-BRAND = 'LocalTools'
+SITE = 'https://pdffoto.com'
+BRAND = 'PDFfoto'
 data = json.loads((ROOT / 'assets/specs.json').read_text())
 C = data['countries']
 e = html.escape
 
 NAV = '''<header><nav class="nav">
-  <a class="logo" href="index.html">Local<span>Tools</span></a>
+  <a class="logo" href="index.html">PDF<span>foto</span></a>
   <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
   <a class="link" href="image-converter.html">Image Converter</a>
   <a class="link" href="remove-background.html">Remove Background</a>
