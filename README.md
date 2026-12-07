@@ -11,6 +11,14 @@ LocalTools 是一个纯静态网站，图片和 PDF 都在用户自己的浏览�
 | id-photo.html ✨ | passport photo / id photo maker | 证件照：多国标准尺寸、换底色、生成 4×6 寸冲印排版 |
 | my-files.html | – | 最近 30 个处理结果，只保存在用户自己的浏览器里 |
 
+
+## 全球证件照（主打功能）
+
+- `id-photo.html`：根据用户所在时区和浏览器语言**自动选择国家**，也可以手动搜索。选好国家后显示该国所有证件类型，**尺寸、像素、背景色、头部比例全部自动套用**，并附上官方规定和官方链接。
+- `passport-photo/`：按国家列出的目录页，加上 **276 个独立证件页面**，每个对应一个长尾搜索词（例如 malaysia-passport-photo.html），都带 FAQ 结构化数据，方便 Google 和 AI 搜索引用。
+- 数据来源：[passport-photo-specs](https://github.com/BlondDev-Art/passport-photo-specs)（MIT 许可，© IDPhotoSnap），我们在此基础上做了更正。更正内容写在 `scripts/build_specs.py` 的 `OVERRIDES`，每条附官方来源，例如新加坡 ICA 要求 400×514 px。
+- 更新数据的步骤：替换 `data/specs-upstream.json` → 运行 `python3 scripts/build_specs.py && python3 scripts/build_pages.py`，会重新生成所有页面、sitemap.xml 和 llms.txt。
+
 ### 让用户回头的功能
 - **证件照制作**：护照、签证、求职都会反复用到，用户会收藏网站。
 - **My Files**：结果自动保存在用户本地，下次打开就能看到。
