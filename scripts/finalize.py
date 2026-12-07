@@ -13,6 +13,7 @@ NEEDS_CDN = ('initIdPhoto', 'initConverter', 'background-removal')
 import json
 HL = {'en': 'en', 'zh': 'zh-Hans', 'ms': 'ms', 'th': 'th', 'ko': 'ko'}
 LN = {'en': 'EN', 'zh': '中文', 'ms': 'BM', 'th': 'ไทย', 'ko': '한국어'}
+LFULL = {'en': 'English', 'zh': '中文', 'ms': 'Bahasa Melayu', 'th': 'ไทย', 'ko': '한국어'}
 _h = json.loads((ROOT / 'data/hreflang.json').read_text()) if (ROOT / 'data/hreflang.json').exists() else {}
 GROUPS = {}
 for en, langs in _h.items():
@@ -59,10 +60,11 @@ for p in ROOT.rglob('*.html'):
         block.append(f'<link rel="alternate" hreflang="x-default" href="{url_of(g["en"])}">')
     # language switcher in the nav
     s = re.sub(r'<span class="langs">.*?</span>\n?', '', s, flags=re.S)
+    s = re.sub(r'<details class="menu langs">.*?</details>\n?', '', s, flags=re.S)
     targets = g or {'en': 'index.html', **{k: f'{k}/index.html' for k in ('zh', 'ms', 'th', 'ko')}}
     cur = rel.split('/')[0] if rel.split('/')[0] in LN else 'en'
-    sw = ''.join(f'<a href="{targets[k].replace("index.html", "") or "./"}" hreflang="{HL[k]}"{" class=\"on\"" if k == cur else ""}>{LN[k]}</a>' for k in LN if k in targets)
-    s = s.replace('<button class="btn small" data-install', f'<span class="langs">🌐 {sw}</span>\n  <button class="btn small" data-install', 1)
+    sw = ''.join(f'<a href="{targets[k].replace("index.html", "") or "./"}" hreflang="{HL[k]}"{" class=\"on\"" if k == cur else ""}>{LFULL[k]}</a>' for k in LN if k in targets)
+    s = s.replace('<button class="btn small" data-install', f'<details class="menu langs"><summary>🌐 {LN[cur]}</summary><div>{sw}</div></details>\n  <button class="btn small" data-install', 1)
     if any(k in s for k in NEEDS_CDN):
         block.append('<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>')
     block.append('<script type="module" src="assets/analytics.js"></script>')

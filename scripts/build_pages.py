@@ -13,10 +13,8 @@ e = html.escape
 NAV = '''<header><nav class="nav">
   <a class="logo" href="index.html">PDF<span>foto</span></a>
   <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
-  <a class="link" href="image-converter.html">Image Converter</a>
-  <a class="link" href="remove-background.html">Remove Background</a>
-  <a class="link" href="compress-image.html">Compress Image</a>
-  <a class="link" href="merge-pdf.html">Merge PDF</a>
+  <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a></div></details>
+  <details class="menu"><summary>PDF tools</summary><div><a href="merge-pdf.html">Merge PDF</a><a href="split-pdf.html">Split PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a></div></details>
   <a class="link" href="my-files.html">My Files</a>
   <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install app</button>
 </nav></header>'''

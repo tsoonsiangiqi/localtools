@@ -55,7 +55,8 @@ for c in C:
         lines.append(f'- {label(c, d)}: {d["widthMm"]}x{d["heightMm"]} mm, {d["widthPx"]}x{d["heightPx"]} px, background: {d["background"]}, head ~{d["headMm"]} mm. Maker: {SITE}/passport-photo/{d["slug"]}.html')
     lines.append('')
 (ROOT / 'llms-full.txt').write_text('\n'.join(lines))
+llms_tools = f'\n## PDF tools\n- [PDF to JPG]({SITE}/pdf-to-jpg.html)\n- [Compress PDF]({SITE}/compress-pdf.html)\n- [Split PDF]({SITE}/split-pdf.html)\n- [Merge PDF]({SITE}/merge-pdf.html)\n- [JPG to PDF]({SITE}/jpg-to-pdf.html)\n'
 llms = (ROOT / 'llms.txt').read_text()
 if 'llms-full.txt' not in llms:
-    (ROOT / 'llms.txt').write_text(llms + f'\n## Full data\n- [All photo specifications as text]({SITE}/llms-full.txt)\n')
+    (ROOT / 'llms.txt').write_text(llms + llms_tools + f'\n## Full data\n- [All photo specifications as text]({SITE}/llms-full.txt)\n')
 print('extras written; IndexNow key', INDEXNOW_KEY)

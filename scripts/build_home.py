@@ -23,7 +23,7 @@ ld = [
     {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': BRAND, 'url': SITE + '/', 'applicationCategory': 'MultimediaApplication',
      'operatingSystem': 'Any (web browser)', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
      'featureList': ['Passport, visa and ID photo maker for 103 countries', 'HEIC to JPG and image format converter',
-                     'AI background remover', 'Image compressor', 'Merge PDF', 'JPG to PDF']},
+                     'AI background remover', 'Image compressor', 'Merge PDF', 'Split PDF', 'Compress PDF', 'PDF to JPG']},
 ]
 
 page = f'''<!DOCTYPE html>
@@ -56,6 +56,9 @@ page = f'''<!DOCTYPE html>
     <a class="card" href="remove-background.html"><div class="ic">✂️</div><h3>Remove Background</h3><p>AI cut-out to transparent PNG or white / blue / red background.</p></a>
     <a class="card" href="compress-image.html"><div class="ic">🗜️</div><h3>Compress Image</h3><p>Shrink JPG, PNG and WebP up to 90%, in bulk.</p></a>
     <a class="card" href="merge-pdf.html"><div class="ic">📎</div><h3>Merge PDF</h3><p>Combine PDFs in any order.</p></a>
+    <a class="card" href="pdf-to-jpg.html"><div class="ic">🖼️</div><h3>PDF to JPG</h3><p>Turn every PDF page into a JPG or PNG image.</p></a>
+    <a class="card" href="compress-pdf.html"><div class="ic">📉</div><h3>Compress PDF</h3><p>Shrink large PDFs for email and upload forms.</p></a>
+    <a class="card" href="split-pdf.html"><div class="ic">✂️</div><h3>Split PDF</h3><p>Split into pages or extract page ranges.</p></a>
     <a class="card" href="my-files.html"><div class="ic">🗂️</div><h3>My Files</h3><p>Your recent results, kept only on this device.</p></a>
   </div>
 

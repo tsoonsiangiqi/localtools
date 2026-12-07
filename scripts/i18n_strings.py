@@ -19,6 +19,11 @@ UI = [
     ('>Terms &amp; Copyright<', '>条款与版权<', '>Terma &amp; Hak Cipta<', '>ข้อกำหนดและลิขสิทธิ์<', '>이용약관·저작권<'),
     ('Photo specs based on', '证件照规格基于', 'Spesifikasi foto berdasarkan', 'ข้อมูลขนาดรูปอ้างอิงจาก', '사진 규격 출처:'),
     ('with our corrections', '并经我们修正', 'dengan pembetulan kami', 'พร้อมการแก้ไขของเรา', '(자체 수정 반영)'),
+    ('>Photo tools<', '>图片工具<', '>Alat foto<', '>เครื่องมือรูปภาพ<', '>사진 도구<'),
+    ('>PDF tools<', '>PDF 工具<', '>Alat PDF<', '>เครื่องมือ PDF<', '>PDF 도구<'),
+    ('>Split PDF<', '>拆分 PDF<', '>Pisah PDF<', '>แยก PDF<', '>PDF 분할<'),
+    ('>Compress PDF<', '>压缩 PDF<', '>Mampatkan PDF<', '>บีบอัด PDF<', '>PDF 압축<'),
+    ('>PDF to JPG<', '>PDF 转 JPG<', '>PDF ke JPG<', '>PDF เป็น JPG<', '>PDF를 JPG로<'),
     # ID photo tool
     ('🔒 Your photo never leaves your device · 100% free', '🔒 照片不会离开你的设备 · 完全免费', '🔒 Gambar anda kekal dalam peranti anda · 100% percuma', '🔒 รูปของคุณไม่ถูกอัปโหลด · ฟรี 100%', '🔒 사진이 기기 밖으로 나가지 않아요 · 100% 무료'),
     ('class="opt">Country', 'class="opt">国家/地区', 'class="opt">Negara', 'class="opt">ประเทศ', 'class="opt">국가'),

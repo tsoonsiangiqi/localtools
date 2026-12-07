@@ -131,10 +131,39 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 let installEvt = null;
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault(); installEvt = e;
-  document.querySelectorAll('[data-install]').forEach(b => b.hidden = false);
-});
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function showInstallButtons(show) { document.querySelectorAll('[data-install]').forEach(b => b.hidden = !show); }
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; showInstallButtons(true); });
+window.addEventListener('appinstalled', () => { installEvt = null; showInstallButtons(false); });
+document.addEventListener('DOMContentLoaded', () => showInstallButtons(!standalone()));
+if (document.readyState !== 'loading') showInstallButtons(!standalone());
+
+function installHelp() {
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(ua);
+  const firefox = /firefox|fxios/i.test(ua);
+  let steps;
+  if (ios) steps = ['Tap the Share button (square with an arrow).', 'Choose “Add to Home Screen”.', 'Tap “Add”.'];
+  else if (safari) steps = ['In the menu bar, choose File.', 'Click “Add to Dock”.', 'Click “Add”.'];
+  else if (firefox) steps = ['Firefox desktop cannot install web apps.', 'Open this page in Chrome or Edge, then click Install app again.'];
+  else steps = ['Open the browser menu (⋮ at the top right).', 'Choose “Cast, save and share” → “Install page as app”, or look for the install icon in the address bar.', 'Click “Install”.'];
+  const m = document.createElement('div'); m.className = 'pf-modal';
+  m.innerHTML = '<div><h3>Install PDFfoto</h3><p>Use it like an app, even offline:</p><ol>' + steps.map(x => '<li>' + x + '</li>').join('') +
+    '</ol><p style="text-align:right;margin:0"><button class="btn small">OK</button></p></div>';
+  m.onclick = e => { if (e.target === m || e.target.tagName === 'BUTTON') m.remove(); };
+  document.body.appendChild(m);
+}
 document.addEventListener('click', async e => {
-  if (e.target.closest('[data-install]') && installEvt) { installEvt.prompt(); installEvt = null; }
+  if (!e.target.closest('[data-install]')) return;
+  if (installEvt) {
+    const ev = installEvt; installEvt = null;
+    ev.prompt();
+    try { const r = await ev.userChoice; if (r.outcome === 'accepted') showInstallButtons(false); } catch {}
+  } else installHelp();
 });
+// Close dropdown menus when clicking elsewhere or pressing Escape.
+document.addEventListener('click', e => {
+  document.querySelectorAll('details.menu[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.menu[open]').forEach(d => d.open = false); });

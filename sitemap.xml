@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pdffoto.com/compress-image.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pdffoto.com/compress-pdf.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://pdffoto.com/convert/avif-to-jpg.html</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://pdffoto.com/convert/avif-to-png.html</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://pdffoto.com/convert/bmp-to-jpg.html</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
@@ -357,8 +358,10 @@
   <url><loc>https://pdffoto.com/passport-photo/vietnam-visa-photo.html</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://pdffoto.com/passport-photo/yemen-passport-photo.html</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://pdffoto.com/passport-photo/yemen-visa-photo.html</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://pdffoto.com/pdf-to-jpg.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://pdffoto.com/privacy.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://pdffoto.com/remove-background.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pdffoto.com/split-pdf.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://pdffoto.com/terms.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://pdffoto.com/th/compress-image.html</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://pdffoto.com/th/convert/heic-to-jpg.html</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
