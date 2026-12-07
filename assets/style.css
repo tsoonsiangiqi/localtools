@@ -4,7 +4,8 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC
 a{color:var(--brand);text-decoration:none}
 header{background:var(--card);border-bottom:1px solid var(--line)}
 .nav{max-width:1080px;margin:auto;display:flex;align-items:center;gap:18px;padding:14px 20px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:20px;color:var(--text)}
+.logo{font-weight:800;font-size:21px;color:var(--text);display:inline-flex;align-items:center;gap:8px}
+.logo img{border-radius:8px}
 .logo span{color:var(--brand)}
 .nav a.link{color:var(--muted);font-size:15px}
 .nav a.link:hover{color:var(--brand)}

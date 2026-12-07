@@ -1,4 +1,5 @@
 // Shared helpers: drag & drop, downloads, local history, settings, tool chaining, PWA.
+import { pfTrack } from './analytics.js';
 
 export function setupDrop(el, input, onFiles) {
   el.addEventListener('click', () => input.click());
@@ -18,6 +19,7 @@ export function download(blob, filename) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = filename;
+  pfTrack('file_download', { file_extension: (filename.split('.').pop() || '').toLowerCase(), page: location.pathname });
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -33,7 +35,8 @@ export function fmtSize(b) {
 export function baseName(name) { return name.replace(/\.[^.]+$/, ''); }
 
 // ---------- usage + recent tools ----------
-export function track(tool) {
+export function track(tool, params = {}) {
+  pfTrack('tool_use', { tool, ...params });
   try {
     const k = 'use_' + tool + '_' + new Date().toISOString().slice(0, 10);
     const n = (+localStorage.getItem(k) || 0) + 1;

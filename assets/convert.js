@@ -216,7 +216,7 @@ export async function initConverter(preset = {}) {
         results.push({ blob, name });
         li.querySelector('.st').innerHTML = `${fmtSize(f.size)} → <b>${OUTPUTS[to].label}</b> ${fmtSize(blob.size)} <span class="ok">✓</span>`;
         const b = document.createElement('button'); b.textContent = 'Download'; b.onclick = () => download(blob, name); li.appendChild(b);
-        saveHistory(blob, name, 'Image converter'); track('convert');
+        saveHistory(blob, name, 'Image converter'); track('convert', { from: (f.name.split('.').pop() || '').toLowerCase(), to });
       } catch (e) {
         console.error(e);
         li.querySelector('.st').textContent = 'Failed: ' + (e.message || e) + ' (unsupported or damaged file)';

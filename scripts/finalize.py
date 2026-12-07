@@ -16,6 +16,7 @@ for p in ROOT.rglob('*.html'):
         continue
     s = p.read_text()
     o = s
+    s = s.replace('<a class="logo" href="index.html">PDF<span>foto</span></a>', '<a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30">PDF<span>foto</span></a>')
     s = s.replace(OLD, SITE).replace('Local<span>Tools</span>', 'PDF<span>foto</span>').replace('LocalTools', BRAND)
     s = s.replace('https://github.com/tsoonsiangiqi/localtools', 'https://github.com/tsoonsiangiqi/localtools')  # repo URL unchanged
     title = re.search(r'<title>(.*?)</title>', s, re.S)
@@ -38,9 +39,10 @@ for p in ROOT.rglob('*.html'):
               '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
               '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{t}">',
               f'<meta name="twitter:description" content="{d}">', f'<meta name="twitter:image" content="{OG_IMG}">',
-              '<link rel="apple-touch-icon" href="icon-192.png">']
+              '<link rel="apple-touch-icon" href="icon-180.png">', '<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">']
     if any(k in s for k in NEEDS_CDN):
         block.append('<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>')
+    block.append('<script type="module" src="assets/analytics.js"></script>')
     block.append('<!-- /social -->')
     s = s.replace('</head>', '\n'.join(block) + '\n</head>', 1)
     if s != o:

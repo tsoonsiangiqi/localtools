@@ -1,0 +1,49 @@
+// Google Analytics 4 with Consent Mode v2.
+// Visitors in the EEA / UK / Switzerland are asked first; elsewhere analytics runs by default.
+// Set GA_ID to your Measurement ID (G-XXXXXXXXXX). While empty, nothing is loaded.
+const GA_ID = '';
+
+const EEA = /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/;
+const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } })();
+const needsConsent = EEA.test(tz);
+const KEY = 'pf_consent';
+const stored = (() => { try { return localStorage.getItem(KEY); } catch { return null; } })();
+
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+window.gtag = window.gtag || gtag;
+
+if (GA_ID) {
+  const granted = stored === 'granted' || (!needsConsent && stored !== 'denied');
+  gtag('consent', 'default', {
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    analytics_storage: granted ? 'granted' : 'denied', wait_for_update: 500,
+  });
+  gtag('js', new Date());
+  gtag('config', GA_ID, { anonymize_ip: true });
+  const s = document.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(s);
+  if (needsConsent && !stored) document.addEventListener('DOMContentLoaded', banner);
+}
+
+function banner() {
+  const b = document.createElement('div');
+  b.setAttribute('role', 'dialog');
+  b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;background:#fff;border:1px solid #e4e7ec;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:16px;z-index:9999;font-size:14px';
+  b.innerHTML = 'We use Google Analytics to see which tools are used, so we can improve them. Your files are never collected. <a href="privacy.html">Privacy</a>' +
+    '<div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost small" data-c="denied">Decline</button><button class="btn small" data-c="granted">Accept</button></div>';
+  b.onclick = e => {
+    const c = e.target.dataset.c; if (!c) return;
+    try { localStorage.setItem(KEY, c); } catch {}
+    gtag('consent', 'update', { analytics_storage: c });
+    b.remove();
+  };
+  document.body.appendChild(b);
+}
+
+// Custom events: which tool, which country/document, which format.
+export function pfTrack(name, params = {}) {
+  if (GA_ID) gtag('event', name, params);
+}
+window.pfTrack = pfTrack;

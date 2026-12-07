@@ -188,7 +188,7 @@ async function run(file) {
     cut = await createImageBitmap(blob); box = analyse(cut);
     $('bar').style.width = '100%';
     $('status').innerHTML = '<span class="ok">Ready.</span> Check the dashed lines: top of head on the upper line, chin on the lower line. Use Zoom / Up-down to adjust.';
-    render(); track('idphoto');
+    render(); track('idphoto', { country: country.id, document: doc.slug });
     $('work').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (e) { console.error(e); $('status').textContent = 'Something went wrong: ' + e.message; }
 }
@@ -202,8 +202,8 @@ export async function initIdPhoto(preset) {
   ['zoom', 'dx', 'dy', 'guides'].forEach(id => $(id).addEventListener('input', render));
   $('reset').onclick = () => { $('zoom').value = 100; $('dx').value = 0; $('dy').value = 0; render(); };
   const save = (canvas, suffix) => canvas.toBlob(b => { const n = `${srcName}-${doc.slug}-${suffix}.jpg`; download(b, n); saveHistory(b, n, 'ID photo'); }, 'image/jpeg', 0.95);
-  $('dl1').onclick = () => cut && save(compose(doc.widthPx, doc.heightPx), 'digital');
-  $('dl2').onclick = () => cut && save($('sheet'), 'print-4x6');
+  $('dl1').onclick = () => { if (!cut) return; window.pfTrack?.('idphoto_download', { country: country.id, document: doc.slug, kind: 'digital' }); save(compose(doc.widthPx, doc.heightPx), 'digital'); };
+  $('dl2').onclick = () => { if (!cut) return; window.pfTrack?.('idphoto_download', { country: country.id, document: doc.slug, kind: 'print_sheet' }); save($('sheet'), 'print-4x6'); };
   setupDrop($('drop'), $('file'), f => run(f[0]));
   render();
 }
