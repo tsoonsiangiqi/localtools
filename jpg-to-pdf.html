@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JPG to PDF Converter Free – Images to PDF, No Upload | LocalTools</title>
+<meta name="description" content="Convert JPG, PNG and WebP images to one PDF, free. Choose page size and margins. Works in your browser – no upload, no sign-up, no watermark.">
+<link rel="canonical" href="https://tsoonsiangiqi.github.io/localtools/jpg-to-pdf.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="index.html">Local<span>Tools</span></a>
+  <a class="link" href="remove-background.html">Remove Background</a>
+  <a class="link" href="compress-image.html">Compress Image</a>
+  <a class="link" href="merge-pdf.html">Merge PDF</a>
+  <a class="link" href="jpg-to-pdf.html">JPG to PDF</a>
+  <a class="link" href="id-photo.html">ID Photo ✨</a>
+  <a class="link" href="my-files.html">My Files</a>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install app</button>
+</nav></header>
+
+<main>
+  <p class="center"><span class="badge">🔒 Converted on your device</span></p>
+  <h1>JPG to PDF</h1>
+  <p class="sub">Turn photos, scans and screenshots into a single PDF in seconds.</p>
+
+  <div class="panel row" style="justify-content:center">
+    <label class="opt">Page size
+      <select id="size">
+        <option value="fit">Fit to image</option>
+        <option value="a4" selected>A4</option>
+        <option value="letter">US Letter</option>
+      </select></label>
+    <label class="opt">Margin
+      <select id="margin">
+        <option value="0">None</option>
+        <option value="20" selected>Small</option>
+        <option value="40">Large</option>
+      </select></label>
+  </div>
+
+  <div class="drop" id="drop" style="margin-top:16px">
+    <strong>Drop images here, click to choose, or paste</strong>
+    <span style="color:var(--muted)">JPG, PNG, WebP · multiple files</span>
+  </div>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+
+  <div class="panel" id="work" hidden>
+    <ul class="filelist" id="list"></ul>
+    <div class="status" id="status"></div>
+    <p class="center"><button class="btn" id="go">Create PDF</button></p>
+  </div>
+
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+
+  <section class="content">
+    <h2>How to convert JPG to PDF</h2>
+    <ol>
+      <li>Add your images and put them in order.</li>
+      <li>Pick a page size and margin.</li>
+      <li>Click <b>Create PDF</b>.</li>
+    </ol>
+    <h2>FAQ</h2>
+    <h3>Can I convert iPhone photos?</h3><p>Yes for JPG/PNG. HEIC photos: on iPhone, share as "Most Compatible" or use Safari, which converts automatically.</p>
+    <h3>Will image quality drop?</h3><p>No. Images are placed in the PDF at their original quality.</p>
+  </section>
+</main>
+
+<footer>© LocalTools · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a></footer>
+
+<script src="assets/vendor/pdf-lib.min.js"></script>
+<script type="module">
+import { setupDrop, download, fmtSize, track, saveHistory, rememberInputs } from './assets/common.js';
+const $ = id => document.getElementById(id);
+let files = [];
+const SIZES = { a4: [595.28, 841.89], letter: [612, 792] };
+
+function render() {
+  $('work').hidden = !files.length;
+  $('list').innerHTML = '';
+  files.forEach((f, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<b>${i + 1}.</b><span class="name"></span><span style="color:var(--muted)">${fmtSize(f.size)}</span>
+      <button data-a="up">↑</button><button data-a="down">↓</button><button data-a="del">✕</button>`;
+    li.querySelector('.name').textContent = f.name;
+    li.onclick = e => {
+      const a = e.target.dataset.a; if (!a) return;
+      if (a === 'del') files.splice(i, 1);
+      if (a === 'up' && i > 0) [files[i - 1], files[i]] = [files[i], files[i - 1]];
+      if (a === 'down' && i < files.length - 1) [files[i + 1], files[i]] = [files[i], files[i + 1]];
+      render();
+    };
+    $('list').appendChild(li);
+  });
+}
+
+// Convert any image to JPEG/PNG bytes pdf-lib can embed.
+async function toEmbeddable(file) {
+  if (file.type === 'image/jpeg' || file.type === 'image/png') return { bytes: await file.arrayBuffer(), type: file.type };
+  const img = await createImageBitmap(file);
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  c.getContext('2d').drawImage(img, 0, 0);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  return { bytes: await blob.arrayBuffer(), type: 'image/png' };
+}
+
+rememberInputs('jpg2pdf', ['size', 'margin']);
+setupDrop($('drop'), $('file'), fs => { files.push(...fs.filter(f => f.type.startsWith('image/'))); render(); });
+
+$('go').onclick = async () => {
+  $('go').disabled = true; $('status').textContent = 'Creating PDF…';
+  try {
+    const pdf = await PDFLib.PDFDocument.create();
+    const m = +$('margin').value, size = $('size').value;
+    for (const f of files) {
+      const { bytes, type } = await toEmbeddable(f);
+      const img = type === 'image/png' ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
+      let [pw, ph] = size === 'fit' ? [img.width + 2 * m, img.height + 2 * m] : SIZES[size];
+      if (size !== 'fit' && img.width > img.height) [pw, ph] = [ph, pw]; // landscape
+      const page = pdf.addPage([pw, ph]);
+      const s = Math.min((pw - 2 * m) / img.width, (ph - 2 * m) / img.height);
+      const w = img.width * s, h = img.height * s;
+      page.drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+    }
+    const outBlob = new Blob([await pdf.save()], { type: 'application/pdf' });
+    download(outBlob, 'images.pdf');
+    saveHistory(outBlob, 'images.pdf', 'JPG to PDF');
+    $('status').innerHTML = `<span class="ok">Done!</span> ${files.length} page(s).`;
+    track('jpg2pdf');
+  } catch (e) { $('status').textContent = 'Failed: ' + e.message; }
+  $('go').disabled = false;
+};
+</script>
+</body>
+</html>

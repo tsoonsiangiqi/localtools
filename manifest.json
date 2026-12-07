@@ -1,0 +1,36 @@
+{
+ "name": "LocalTools \u2013 Private Image & PDF Tools",
+ "short_name": "LocalTools",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f7f8fb",
+ "theme_color": "#4f46e5",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Remove background",
+   "url": "./remove-background.html"
+  },
+  {
+   "name": "ID photo",
+   "url": "./id-photo.html"
+  },
+  {
+   "name": "Compress image",
+   "url": "./compress-image.html"
+  }
+ ]
+}

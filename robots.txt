@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tsoonsiangiqi.github.io/localtools/sitemap.xml

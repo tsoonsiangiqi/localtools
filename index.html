@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LocalTools – Free Private Image &amp; PDF Tools (No Upload)</title>
+<meta name="description" content="Free online tools that run in your browser: remove image background, compress images, merge PDF, JPG to PDF. Your files are never uploaded.">
+<link rel="canonical" href="https://tsoonsiangiqi.github.io/localtools/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="index.html">Local<span>Tools</span></a>
+  <a class="link" href="remove-background.html">Remove Background</a>
+  <a class="link" href="compress-image.html">Compress Image</a>
+  <a class="link" href="merge-pdf.html">Merge PDF</a>
+  <a class="link" href="jpg-to-pdf.html">JPG to PDF</a>
+  <a class="link" href="id-photo.html">ID Photo ✨</a>
+  <a class="link" href="my-files.html">My Files</a>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install app</button>
+</nav></header>
+
+<main>
+  <p class="center"><span class="badge">🔒 100% in your browser · nothing uploaded</span></p>
+  <h1>Free image &amp; PDF tools that respect your privacy</h1>
+  <p class="sub">No sign-up. No watermark. Your files never leave your device.</p>
+
+  <div class="recent" id="recent" hidden></div>
+  <div class="grid">
+    <a class="card" href="remove-background.html"><div class="ic">✂️</div><h3>Remove Background</h3><p>AI cut-out to transparent PNG, white or ID-photo colors.</p></a>
+    <a class="card" href="compress-image.html"><div class="ic">🗜️</div><h3>Compress Image</h3><p>Shrink JPG, PNG, WebP up to 90%, in bulk.</p></a>
+    <a class="card" href="merge-pdf.html"><div class="ic">📎</div><h3>Merge PDF</h3><p>Combine PDFs in any order.</p></a>
+    <a class="card" href="jpg-to-pdf.html"><div class="ic">🖼️</div><h3>JPG to PDF</h3><p>Turn photos and scans into one PDF.</p></a>
+    <a class="card" href="id-photo.html" style="border-color:var(--brand)"><div class="ic">🪪</div><h3>Passport &amp; ID Photo ✨</h3><p>Official sizes, any background color, 4×6 print sheet.</p></a>
+    <a class="card" href="my-files.html"><div class="ic">🗂️</div><h3>My Files</h3><p>Your recent results, kept only on this device.</p></a>
+  </div>
+
+  <p class="center" style="margin-top:20px"><button class="btn" data-install hidden>⬇ Install LocalTools — works offline</button></p>
+  <p class="stat" id="stat"></p>
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+
+  <section class="content">
+    <h2>Why LocalTools?</h2>
+    <p>Most online converters upload your files to their servers. LocalTools does all the work inside your browser using modern web technology, so it's faster, works with sensitive documents, and costs us nothing to run — which is why it's free.</p>
+  </section>
+</main>
+
+<footer>© LocalTools · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> · <a href="pro.html">Pro</a> · <a href="https://github.com/tsoonsiangiqi/localtools">Source code</a></footer>
+<script type="module">
+import './assets/common.js';
+const names = {'remove-background.html':'✂️ Remove Background','compress-image.html':'🗜️ Compress','merge-pdf.html':'📎 Merge PDF','jpg-to-pdf.html':'🖼️ JPG to PDF','id-photo.html':'🪪 ID Photo'};
+try {
+  const r = JSON.parse(localStorage.getItem('recent_tools') || '[]').filter(p => names[p]);
+  if (r.length) { const el = document.getElementById('recent'); el.hidden = false;
+    el.innerHTML = '<span style="color:var(--muted);font-size:14px;align-self:center">Continue:</span>' + r.map(p => `<a href="${p}">${names[p]}</a>`).join(''); }
+  const n = +localStorage.getItem('uses_total') || 0;
+  if (n) document.getElementById('stat').textContent = `You've processed ${n} file${n > 1 ? 's' : ''} privately with LocalTools.`;
+} catch {}
+</script>
+</body>
+</html>

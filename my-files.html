@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Files – Your Recent Results, Stored Only on This Device | LocalTools</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="index.html">Local<span>Tools</span></a>
+  <a class="link" href="remove-background.html">Remove Background</a>
+  <a class="link" href="compress-image.html">Compress Image</a>
+  <a class="link" href="merge-pdf.html">Merge PDF</a>
+  <a class="link" href="jpg-to-pdf.html">JPG to PDF</a>
+  <a class="link" href="id-photo.html">ID Photo ✨</a>
+  <a class="link" href="my-files.html">My Files</a>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install app</button>
+</nav></header>
+<main>
+  <h1>My Files</h1>
+  <p class="sub">Your last 30 results, saved only in this browser. Nobody else — not even us — can see them.</p>
+  <p class="center"><button class="btn ghost small" id="clear">Clear all</button></p>
+  <div class="hist" id="hist" style="margin-top:16px"></div>
+  <p class="stat" id="empty" hidden>Nothing here yet. Results from any tool will appear here automatically.</p>
+</main>
+<footer>© LocalTools · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a></footer>
+<script type="module">
+import { listHistory, deleteHistory, clearHistory, download, fmtSize, handoff } from './assets/common.js';
+const $ = id => document.getElementById(id);
+async function render() {
+  const items = await listHistory();
+  $('hist').innerHTML = ''; $('empty').hidden = items.length > 0;
+  for (const f of items) {
+    const d = document.createElement('div'); d.className = 'item';
+    const isImg = f.type.startsWith('image/');
+    d.innerHTML = (isImg ? `<img class="checker" alt="">` : `<div class="ph">📄</div>`) +
+      `<div class="meta"><b class="n"></b><br><span style="color:var(--muted)">${f.tool} · ${fmtSize(f.size)} · ${new Date(f.date).toLocaleDateString()}</span></div>
+       <div class="acts"><button data-a="dl">Download</button>${isImg ? '<button data-a="edit">Edit</button>' : ''}<button data-a="del">✕</button></div>`;
+    d.querySelector('.n').textContent = f.name;
+    if (isImg) d.querySelector('img').src = URL.createObjectURL(f.blob);
+    d.onclick = async e => {
+      const a = e.target.dataset.a;
+      if (a === 'dl') download(f.blob, f.name);
+      if (a === 'del') { await deleteHistory(f.id); render(); }
+      if (a === 'edit') {
+        const page = prompt('Open in which tool? 1 = Remove background, 2 = Compress, 3 = ID photo, 4 = To PDF', '2');
+        const map = { 1: 'remove-background.html', 2: 'compress-image.html', 3: 'id-photo.html', 4: 'jpg-to-pdf.html' };
+        if (map[page]) handoff(f.blob, f.name, map[page]);
+      }
+    };
+    $('hist').appendChild(d);
+  }
+}
+$('clear').onclick = async () => { if (confirm('Delete all saved results from this browser? This cannot be undone.')) { await clearHistory(); render(); } };
+render();
+</script>
+</body>
+</html>
