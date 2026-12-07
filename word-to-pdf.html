@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word to PDF Converter – Free DOCX to PDF Online, No Upload | PDFfoto</title>
+<meta name="description" content="Convert Word documents (DOCX) to PDF online for free. Pages, images, tables, headers and footers are kept. Runs in your browser - no upload, no sign-up, no watermark.">
+<link rel="canonical" href="https://pdffoto.com/word-to-pdf.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert Word to PDF for free?", "acceptedAnswer": {"@type": "Answer", "text": "Drop your .docx file on this page. The PDF is created in your browser and downloads automatically, with no sign-up or watermark."}}, {"@type": "Question", "name": "Is my document uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs on your device, so contracts, CVs and other private documents never leave your computer or phone."}}, {"@type": "Question", "name": "Will the layout stay the same?", "acceptedAnswer": {"@type": "Answer", "text": "Text, images, tables, headers, footers and page breaks are kept. Very complex layouts (text boxes, SmartArt, unusual fonts) may look slightly different, so check the preview before sending."}}, {"@type": "Question", "name": "Can I convert an old .doc file?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly. Open it in Word, Google Docs or LibreOffice, save it as .docx, then convert it here."}}, {"@type": "Question", "name": "Can I select or copy text in the PDF?", "acceptedAnswer": {"@type": "Answer", "text": "The standard download keeps the exact look of every page as an image. If you need selectable, searchable text, click “Print → Save as PDF” after converting."}}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "PDFfoto Word to PDF", "url": "https://pdffoto.com/word-to-pdf.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/word-to-pdf.html">
+<meta property="og:title" content="Word to PDF Converter – Free DOCX to PDF Online, No Upload | PDFfoto">
+<meta property="og:description" content="Convert Word documents (DOCX) to PDF online for free. Pages, images, tables, headers and footers are kept. Runs in your browser - no upload, no sign-up, no watermark.">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Word to PDF Converter – Free DOCX to PDF Online, No Upload | PDFfoto">
+<meta name="twitter:description" content="Convert Word documents (DOCX) to PDF online for free. Pages, images, tables, headers and footers are kept. Runs in your browser - no upload, no sign-up, no watermark.">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
+  <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a></div></details>
+  <details class="menu"><summary>PDF tools</summary><div><a href="jpg-to-pdf.html">JPG to PDF</a><a href="word-to-pdf.html">Word to PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a><a href="merge-pdf.html">Merge PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="split-pdf.html">Split PDF</a></div></details>
+  <a class="link" href="my-files.html">My Files</a>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install app</button>
+</nav></header>
+<main>
+  <p class="center"><span class="badge">🔒 Converted on your device · nothing uploaded</span></p>
+  <h1>Word to PDF</h1>
+  <p class="sub">Convert a Word document (.docx) to PDF in seconds. Free, private, no sign-up.</p>
+  <div class="drop" id="drop">
+    <strong>Drop a Word file (.docx) here or click to choose</strong>
+    <span style="color:var(--muted)">DOCX from Word, Google Docs, WPS or LibreOffice</span>
+  </div>
+  <input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.doc,application/msword" hidden>
+  
+  <div class="panel" id="work" hidden>
+    <div class="status" id="status"></div>
+    <div class="bar"><i id="bar"></i></div>
+    <ul class="filelist" id="list" style="margin-top:14px"></ul>
+    <div id="printbox" class="center" hidden style="margin-top:12px"><button class="btn small" id="print" type="button">🖨 Need selectable text? Print → Save as PDF</button>
+      <p class="hint">Opens your browser's print window. Choose “Save as PDF” as the printer to get a PDF with selectable, searchable text.</p></div>
+    <div class="preview-pages" id="preview"></div>
+  </div>
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+  <section class="content">
+    <h2>How to convert Word to PDF online</h2>
+    <ol><li>Drop your .docx file into the box above.</li><li>Wait a few seconds while each page is rendered, then the PDF downloads automatically.</li><li>Check the preview. If you need selectable text, use “Print → Save as PDF”.</li></ol>
+    <h2>FAQ</h2><h3>How do I convert Word to PDF for free?</h3><p>Drop your .docx file on this page. The PDF is created in your browser and downloads automatically, with no sign-up or watermark.</p><h3>Is my document uploaded?</h3><p>No. The conversion runs on your device, so contracts, CVs and other private documents never leave your computer or phone.</p><h3>Will the layout stay the same?</h3><p>Text, images, tables, headers, footers and page breaks are kept. Very complex layouts (text boxes, SmartArt, unusual fonts) may look slightly different, so check the preview before sending.</p><h3>Can I convert an old .doc file?</h3><p>Not directly. Open it in Word, Google Docs or LibreOffice, save it as .docx, then convert it here.</p><h3>Can I select or copy text in the PDF?</h3><p>The standard download keeps the exact look of every page as an image. If you need selectable, searchable text, click “Print → Save as PDF” after converting.</p>
+    <h2>More PDF tools</h2><p><a href="pdf-to-jpg.html">PDF to JPG</a> · <a href="split-pdf.html">Split PDF</a> · <a href="compress-pdf.html">Compress PDF</a> · <a href="merge-pdf.html">Merge PDF</a> · <a href="jpg-to-pdf.html">JPG to PDF</a></p>
+  </section>
+</main>
+<footer>© PDFfoto · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> ·
+Photo specs based on <a href="https://github.com/BlondDev-Art/passport-photo-specs">passport-photo-specs</a> (MIT) with our corrections</footer>
+<script type="module">
+import { initPdfTool } from './assets/pdftools.js';
+initPdfTool("word2pdf");
+</script>
+</body>
+</html>

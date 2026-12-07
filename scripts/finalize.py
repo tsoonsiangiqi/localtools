@@ -64,7 +64,7 @@ for p in ROOT.rglob('*.html'):
     targets = g or {'en': 'index.html', **{k: f'{k}/index.html' for k in ('zh', 'ms', 'th', 'ko')}}
     cur = rel.split('/')[0] if rel.split('/')[0] in LN else 'en'
     sw = ''.join(f'<a href="{targets[k].replace("index.html", "") or "./"}" hreflang="{HL[k]}"{" class=\"on\"" if k == cur else ""}>{LFULL[k]}</a>' for k in LN if k in targets)
-    s = s.replace('<button class="btn small" data-install', f'<details class="menu langs"><summary>🌐 {LN[cur]}</summary><div>{sw}</div></details>\n  <button class="btn small" data-install', 1)
+    # (language switcher removed at the owner's request; localized pages stay reachable via hreflang + sitemap)
     if any(k in s for k in NEEDS_CDN):
         block.append('<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>')
     block.append('<script type="module" src="assets/analytics.js"></script>')

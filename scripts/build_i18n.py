@@ -132,7 +132,7 @@ for lang in LANGS:
     H = L['home']
     hrefs = ['id-photo.html', 'image-converter.html', 'remove-background.html', 'compress-image.html', 'merge-pdf.html', 'jpg-to-pdf.html', 'my-files.html']
     icons = ['🪪', '🔄', '✂️', '🗜️', '📎', '🖼️', '🗂️']
-    cards = ''.join(f'<a class="card" href="{(lang + "/") if h != "my-files.html" else ""}{h}"{" style=\"border-color:var(--brand)\"" if i == 0 else ""}><div class="ic">{icons[i]}</div><h3>{H["cards"][i][0]}</h3><p>{H["cards"][i][1]}</p></a>' for i, h in enumerate(hrefs) if h != 'jpg-to-pdf.html')
+    cards = ''.join(f'<a class="card" href="{(lang + "/") if h != "my-files.html" else ""}{h}"{" style=\"border-color:var(--brand)\"" if i == 0 else ""}><div class="ic">{icons[i]}</div><h3>{H["cards"][i][0]}</h3><p>{H["cards"][i][1]}</p></a>' for i, h in enumerate(hrefs))
     pop = ''.join(f'<a href="{lang}/passport-photo/{s}.html">{BYSLUG[s][0]["flag"]} {DOC[s][li]} <small>{BYSLUG[s][1]["widthMm"]}×{BYSLUG[s][1]["heightMm"]} mm</small></a>' for s in LOCAL_DOCS[lang])
     conv = ''.join(f'<a href="{lang}/convert/{a}-to-{b}.html">{NAMES[a]} → {NAMES[b]}</a>' for a, b in CONV_PAIRS)
     sec = (f'<section class="content"><h2>{H["pop"]}</h2><div class="pills">{pop}</div><h2>{H["conv"]}</h2><div class="pills">{conv}</div></section>'

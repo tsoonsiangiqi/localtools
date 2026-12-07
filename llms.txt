@@ -40,6 +40,7 @@
 - [Split PDF](https://pdffoto.com/split-pdf.html)
 - [Merge PDF](https://pdffoto.com/merge-pdf.html)
 - [JPG to PDF](https://pdffoto.com/jpg-to-pdf.html)
+- [Word to PDF](https://pdffoto.com/word-to-pdf.html)
 
 ## Full data
 - [All photo specifications as text](https://pdffoto.com/llms-full.txt)

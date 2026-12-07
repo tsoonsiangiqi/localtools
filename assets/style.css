@@ -87,3 +87,16 @@ select,input[type=range]{font-size:15px}
 .pf-modal{position:fixed;inset:0;background:rgba(15,18,30,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}
 .pf-modal>div{background:#fff;border-radius:16px;max-width:440px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
 .pf-modal h3{margin:0 0 8px}.pf-modal ol{padding-left:20px;margin:8px 0 16px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:10px 0}
+.thumb{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px;cursor:grab;text-align:center}
+.thumb.dragging{opacity:.4}
+.thumb .num{position:absolute;top:6px;left:6px;background:var(--brand);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px;z-index:1}
+.thumb .pic{height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f4f4f7;border-radius:8px}
+.thumb img{max-width:100%;max-height:120px;transition:transform .2s}
+.thumb .tb{display:flex;gap:4px;justify-content:center;margin:6px 0 2px}
+.thumb .tb button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:2px 7px;cursor:pointer;font-size:13px}
+.thumb .name{display:block;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.docx-stage{position:absolute;left:-10000px;top:0}
+.preview-pages{max-height:520px;overflow:auto;background:#eef0f4;border-radius:10px;padding:12px;margin-top:12px}
+.preview-pages canvas{display:block;max-width:100%;margin:0 auto 12px;box-shadow:0 1px 4px rgba(0,0,0,.15);background:#fff}
+.hint{color:var(--muted);font-size:14px}

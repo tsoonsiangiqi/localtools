@@ -1,7 +1,9 @@
-// PDF to JPG/PNG, Split PDF, Compress PDF — all in the browser (pdf.js + pdf-lib).
+// PDF to JPG/PNG, Split PDF, Compress PDF, Word to PDF — all in the browser (pdf.js, pdf-lib, docx-preview, html2canvas).
 import { setupDrop, download, fmtSize, baseName, track, saveHistory } from './common.js';
 
 const $ = id => document.getElementById(id);
+const DOCX_PREVIEW = 'https://cdn.jsdelivr.net/npm/docx-preview@0.4.1/+esm';   // Apache-2.0
+const HTML2CANVAS = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/+esm';      // MIT
 let pdfjs = null;
 async function getPdfjs() {
   if (!pdfjs) {
@@ -76,7 +78,121 @@ function result(blob, name, label) {
   saveHistory(blob, name, document.title.split(' –')[0]);
 }
 
+
+// ---------- Word (.docx) to PDF ----------
+const DOCX_OPTS = { className: 'docx', inWrapper: false, breakPages: true, ignoreLastRenderedPageBreak: false,
+  experimental: true, useBase64URL: true, renderHeaders: true, renderFooters: true, renderFootnotes: true, renderEndnotes: true };
+
+// Find a row close to `y` (searching upwards) that is blank, so a page cut does not slice through a line of text.
+function blankRowNear(ctx, width, y, maxUp) {
+  const top = Math.max(0, y - maxUp), h = y - top;
+  if (h <= 0) return y;
+  const d = ctx.getImageData(0, top, width, h).data;
+  for (let r = h - 1; r >= 0; r--) {
+    let blank = true;
+    for (let x = 0; x < width; x += 2) { const i = (r * width + x) * 4; if (d[i] < 245 || d[i + 1] < 245 || d[i + 2] < 245) { blank = false; break; } }
+    if (blank) return top + r;
+  }
+  return y;
+}
+
+async function docxToPdf(buf, onProgress) {
+  const [{ renderAsync }, h2c, PDFLib] = await Promise.all([import(DOCX_PREVIEW), import(HTML2CANVAS), getPdfLib()]);
+  const html2canvas = h2c.default || h2c;
+  const stage = document.createElement('div'); stage.className = 'docx-stage';
+  const styles = document.createElement('div');
+  document.body.append(styles, stage);
+  try {
+    await renderAsync(buf, stage, styles, DOCX_OPTS);
+    await document.fonts.ready;
+    await Promise.all([...stage.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
+    const secs = [...stage.querySelectorAll('section.docx')];
+    if (!secs.length) throw new Error('No pages found in this document');
+    const out = await PDFLib.PDFDocument.create();
+    const pages = [];
+    const SCALE = 2;
+    for (const [si, sec] of secs.entries()) {
+      onProgress?.(si / secs.length, si + 1, secs.length);
+      const cs = getComputedStyle(sec);
+      const pw = sec.offsetWidth, ph = parseFloat(cs.minHeight) || pw * 1.4142;
+      const padT = parseFloat(cs.paddingTop) || 0, padB = parseFloat(cs.paddingBottom) || 0;
+      const full = await html2canvas(sec, { scale: SCALE, backgroundColor: '#ffffff', useCORS: true, logging: false });
+      const W = full.width, PH = Math.round(ph * SCALE), fctx = full.getContext('2d', { willReadFrequently: true });
+      // Sections taller than one page (documents saved without page-break markers) are cut into pages.
+      let y = 0, first = true;
+      while (y < full.height - 4) {
+        const page = document.createElement('canvas'); page.width = W; page.height = PH;
+        const pctx = page.getContext('2d'); pctx.fillStyle = '#fff'; pctx.fillRect(0, 0, W, PH);
+        const destY = first ? 0 : Math.round(padT * SCALE);
+        const room = PH - destY - (full.height - y > PH - destY ? Math.round(padB * SCALE) : 0);
+        let cut = Math.min(full.height, y + room);
+        if (cut < full.height) cut = blankRowNear(fctx, W, cut, Math.round(PH * 0.15));
+        pctx.drawImage(full, 0, y, W, cut - y, 0, destY, W, cut - y);
+        pages.push({ canvas: page, w: pw * 0.75, h: ph * 0.75 });
+        y = cut; first = false;
+        if (full.height <= PH) break;
+      }
+    }
+    for (const [i, p] of pages.entries()) {
+      onProgress?.(0.9 + 0.1 * i / pages.length);
+      const blob = await new Promise(r => p.canvas.toBlob(r, 'image/jpeg', 0.92));
+      const img = await out.embedJpg(await blob.arrayBuffer());
+      out.addPage([p.w, p.h]).drawImage(img, { x: 0, y: 0, width: p.w, height: p.h });
+    }
+    return { blob: new Blob([await out.save()], { type: 'application/pdf' }), pages };
+  } finally { stage.remove(); styles.remove(); }
+}
+
+// Print route: the browser's own "Save as PDF" keeps text selectable and searchable.
+async function printDocx(buf) {
+  const { renderAsync } = await import(DOCX_PREVIEW);
+  const fr = document.createElement('iframe');
+  fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+  document.body.appendChild(fr);
+  const d = fr.contentDocument;
+  d.open(); d.write('<!DOCTYPE html><html><head></head><body></body></html>'); d.close();
+  await renderAsync(buf, d.body, d.head, DOCX_OPTS);
+  const sec = d.querySelector('section.docx');
+  const w = sec?.offsetWidth || 794, h = parseFloat(fr.contentWindow.getComputedStyle(sec).minHeight) || 1123;
+  const st = d.createElement('style');
+  st.textContent = `@page{size:${w * 0.75}pt ${h * 0.75}pt;margin:0}html,body{margin:0;padding:0;background:#fff}
+    section.docx{margin:0!important;box-shadow:none!important;break-after:page}section.docx:last-of-type{break-after:auto}`;
+  d.head.appendChild(st);
+  await d.fonts?.ready;
+  fr.contentWindow.focus(); fr.contentWindow.print();
+  setTimeout(() => fr.remove(), 60000);
+}
+
+function initWordTool() {
+  let last = null;
+  setupDrop($('drop'), $('file'), async files => {
+    const f = files[0];
+    if (!f) return;
+    if (/\.doc$/i.test(f.name) || f.type === 'application/msword') return alert('This is an old .doc file. Open it in Word, Google Docs or LibreOffice, choose “Save as .docx”, then convert it here.');
+    if (!/\.docx$/i.test(f.name) && !/officedocument\.wordprocessingml/.test(f.type)) return alert('Please choose a Word file (.docx).');
+    $('work').hidden = false; $('list').innerHTML = ''; $('preview').innerHTML = ''; $('printbox').hidden = true; progress(0.03);
+    status('Loading Word reader…');
+    try {
+      const buf = await f.arrayBuffer(); last = buf;
+      const { blob, pages } = await docxToPdf(buf, (p, i, n) => { progress(p); if (i) status(`Rendering page ${i} of ${n}…`); });
+      pages.slice(0, 30).forEach(p => { const c = p.canvas; c.style.width = Math.min(560, c.width / 2) + 'px'; $('preview').appendChild(c); });
+      const name = baseName(f.name) + '.pdf';
+      result(blob, name);
+      download(blob, name);
+      $('printbox').hidden = false;
+      status(`<span class="ok">Done!</span> ${pages.length} page(s) · ${fmtSize(blob.size)}. Check the preview below.`);
+      progress(1);
+      track('word2pdf', { pages: pages.length });
+    } catch (e) {
+      console.error(e);
+      status('Could not convert this file: ' + (e.message || e) + '. If it is password-protected, remove the password first.');
+    }
+  });
+  $('print').onclick = () => last && printDocx(last).catch(e => alert('Print failed: ' + e.message));
+}
+
 export function initPdfTool(kind) {
+  if (kind === 'word2pdf') return initWordTool();
   setupDrop($('drop'), $('file'), async files => {
     const f = files.find(x => x.type === 'application/pdf' || /\.pdf$/i.test(x.name));
     if (!f) return alert('Please choose a PDF file.');

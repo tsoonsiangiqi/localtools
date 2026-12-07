@@ -54,6 +54,8 @@ page = f'''<!DOCTYPE html>
     <a class="card" href="id-photo.html" style="border-color:var(--brand)"><div class="ic">🪪</div><h3>Passport &amp; ID Photo</h3><p>103 countries, 276 documents. Official size, background and print sheet set automatically.</p></a>
     <a class="card" href="image-converter.html"><div class="ic">🔄</div><h3>Image Converter</h3><p>HEIC (iPhone), WebP, AVIF, PNG, JPG, TIFF, GIF, BMP, SVG, ICO, PDF.</p></a>
     <a class="card" href="remove-background.html"><div class="ic">✂️</div><h3>Remove Background</h3><p>AI cut-out to transparent PNG or white / blue / red background.</p></a>
+    <a class="card" href="jpg-to-pdf.html"><div class="ic">📄</div><h3>JPG to PDF</h3><p>Photos, scans and iPhone HEIC to one PDF. Reorder, rotate, A4 or Letter.</p></a>
+    <a class="card" href="word-to-pdf.html"><div class="ic">📝</div><h3>Word to PDF</h3><p>Convert DOCX to PDF in your browser. Nothing uploaded.</p></a>
     <a class="card" href="compress-image.html"><div class="ic">🗜️</div><h3>Compress Image</h3><p>Shrink JPG, PNG and WebP up to 90%, in bulk.</p></a>
     <a class="card" href="merge-pdf.html"><div class="ic">📎</div><h3>Merge PDF</h3><p>Combine PDFs in any order.</p></a>
     <a class="card" href="pdf-to-jpg.html"><div class="ic">🖼️</div><h3>PDF to JPG</h3><p>Turn every PDF page into a JPG or PNG image.</p></a>
@@ -89,7 +91,7 @@ page = f'''<!DOCTYPE html>
 {FOOT}
 <script type="module">
 import './assets/common.js';
-const names = {{'remove-background.html':'✂️ Remove Background','compress-image.html':'🗜️ Compress','merge-pdf.html':'📎 Merge PDF','jpg-to-pdf.html':'🖼️ JPG to PDF','id-photo.html':'🪪 ID Photo','image-converter.html':'🔄 Converter'}};
+const names = {{'remove-background.html':'✂️ Remove Background','compress-image.html':'🗜️ Compress','merge-pdf.html':'📎 Merge PDF','jpg-to-pdf.html':'📄 JPG to PDF','word-to-pdf.html':'📝 Word to PDF','pdf-to-jpg.html':'🖼️ PDF to JPG','compress-pdf.html':'📉 Compress PDF','split-pdf.html':'✂️ Split PDF','id-photo.html':'🪪 ID Photo','image-converter.html':'🔄 Converter'}};
 try {{
   const r = JSON.parse(localStorage.getItem('recent_tools') || '[]').filter(p => names[p]);
   if (r.length) {{ const el = document.getElementById('recent'); el.hidden = false;

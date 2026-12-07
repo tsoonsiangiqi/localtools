@@ -36,7 +36,7 @@ function isHeicFile(f) { return /^image\/hei[cf]/.test(f.type) || ['heic', 'heif
 function isTiffFile(f) { return f.type === 'image/tiff' || ['tif', 'tiff'].includes(ext(f)); }
 
 // Decode any supported file to a canvas.
-async function decode(file) {
+export async function decode(file) {
   let bmp;
   if (isHeicFile(file)) {
     const { heicTo } = await getHeic();

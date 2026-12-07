@@ -43,9 +43,8 @@
   <a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
   <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
   <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a></div></details>
-  <details class="menu"><summary>PDF tools</summary><div><a href="merge-pdf.html">Merge PDF</a><a href="split-pdf.html">Split PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a></div></details>
+  <details class="menu"><summary>PDF tools</summary><div><a href="jpg-to-pdf.html">JPG to PDF</a><a href="word-to-pdf.html">Word to PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a><a href="merge-pdf.html">Merge PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="split-pdf.html">Split PDF</a></div></details>
   <a class="link" href="my-files.html">My Files</a>
-    <details class="menu langs"><summary>🌐 EN</summary><div><a href="./" hreflang="en" class="on">English</a><a href="zh/" hreflang="zh-Hans">中文</a><a href="ms/" hreflang="ms">Bahasa Melayu</a><a href="th/" hreflang="th">ไทย</a><a href="ko/" hreflang="ko">한국어</a></div></details>
   <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install app</button>
 </nav></header>
 <main>
@@ -58,6 +57,8 @@
     <a class="card" href="id-photo.html" style="border-color:var(--brand)"><div class="ic">🪪</div><h3>Passport &amp; ID Photo</h3><p>103 countries, 276 documents. Official size, background and print sheet set automatically.</p></a>
     <a class="card" href="image-converter.html"><div class="ic">🔄</div><h3>Image Converter</h3><p>HEIC (iPhone), WebP, AVIF, PNG, JPG, TIFF, GIF, BMP, SVG, ICO, PDF.</p></a>
     <a class="card" href="remove-background.html"><div class="ic">✂️</div><h3>Remove Background</h3><p>AI cut-out to transparent PNG or white / blue / red background.</p></a>
+    <a class="card" href="jpg-to-pdf.html"><div class="ic">📄</div><h3>JPG to PDF</h3><p>Photos, scans and iPhone HEIC to one PDF. Reorder, rotate, A4 or Letter.</p></a>
+    <a class="card" href="word-to-pdf.html"><div class="ic">📝</div><h3>Word to PDF</h3><p>Convert DOCX to PDF in your browser. Nothing uploaded.</p></a>
     <a class="card" href="compress-image.html"><div class="ic">🗜️</div><h3>Compress Image</h3><p>Shrink JPG, PNG and WebP up to 90%, in bulk.</p></a>
     <a class="card" href="merge-pdf.html"><div class="ic">📎</div><h3>Merge PDF</h3><p>Combine PDFs in any order.</p></a>
     <a class="card" href="pdf-to-jpg.html"><div class="ic">🖼️</div><h3>PDF to JPG</h3><p>Turn every PDF page into a JPG or PNG image.</p></a>
@@ -94,7 +95,7 @@
 Photo specs based on <a href="https://github.com/BlondDev-Art/passport-photo-specs">passport-photo-specs</a> (MIT) with our corrections</footer>
 <script type="module">
 import './assets/common.js';
-const names = {'remove-background.html':'✂️ Remove Background','compress-image.html':'🗜️ Compress','merge-pdf.html':'📎 Merge PDF','jpg-to-pdf.html':'🖼️ JPG to PDF','id-photo.html':'🪪 ID Photo','image-converter.html':'🔄 Converter'};
+const names = {'remove-background.html':'✂️ Remove Background','compress-image.html':'🗜️ Compress','merge-pdf.html':'📎 Merge PDF','jpg-to-pdf.html':'📄 JPG to PDF','word-to-pdf.html':'📝 Word to PDF','pdf-to-jpg.html':'🖼️ PDF to JPG','compress-pdf.html':'📉 Compress PDF','split-pdf.html':'✂️ Split PDF','id-photo.html':'🪪 ID Photo','image-converter.html':'🔄 Converter'};
 try {
   const r = JSON.parse(localStorage.getItem('recent_tools') || '[]').filter(p => names[p]);
   if (r.length) { const el = document.getElementById('recent'); el.hidden = false;

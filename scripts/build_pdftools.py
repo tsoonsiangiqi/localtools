@@ -41,6 +41,23 @@ TOOLS = {
         ('Is my PDF uploaded?', 'No. Compression runs in your browser, so contracts and IDs stay on your device.'),
         ('What if the file gets bigger?', 'Some PDFs are already optimized. In that case we keep your original and suggest a stronger level.')],
    kind='compress', key='compress pdf'),
+ 'word-to-pdf': dict(
+   title='Word to PDF Converter – Free DOCX to PDF Online, No Upload | PDFfoto',
+   desc='Convert Word documents (DOCX) to PDF online for free. Pages, images, tables, headers and footers are kept. Runs in your browser - no upload, no sign-up, no watermark.',
+   h1='Word to PDF', sub='Convert a Word document (.docx) to PDF in seconds. Free, private, no sign-up.', badge='🔒 Converted on your device · nothing uploaded',
+   drop='Drop a Word file (.docx) here or click to choose', dropsub='DOCX from Word, Google Docs, WPS or LibreOffice',
+   accept='.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.doc,application/msword',
+   opts='',
+   extra='''<div id="printbox" class="center" hidden style="margin-top:12px"><button class="btn small" id="print" type="button">🖨 Need selectable text? Print → Save as PDF</button>
+      <p class="hint">Opens your browser's print window. Choose “Save as PDF” as the printer to get a PDF with selectable, searchable text.</p></div>
+    <div class="preview-pages" id="preview"></div>''',
+   steps=['Drop your .docx file into the box above.', 'Wait a few seconds while each page is rendered, then the PDF downloads automatically.', 'Check the preview. If you need selectable text, use “Print → Save as PDF”.'],
+   faq=[('How do I convert Word to PDF for free?', 'Drop your .docx file on this page. The PDF is created in your browser and downloads automatically, with no sign-up or watermark.'),
+        ('Is my document uploaded?', 'No. The conversion runs on your device, so contracts, CVs and other private documents never leave your computer or phone.'),
+        ('Will the layout stay the same?', 'Text, images, tables, headers, footers and page breaks are kept. Very complex layouts (text boxes, SmartArt, unusual fonts) may look slightly different, so check the preview before sending.'),
+        ('Can I convert an old .doc file?', 'Not directly. Open it in Word, Google Docs or LibreOffice, save it as .docx, then convert it here.'),
+        ('Can I select or copy text in the PDF?', 'The standard download keeps the exact look of every page as an image. If you need selectable, searchable text, click “Print → Save as PDF” after converting.')],
+   kind='word2pdf', key='convert Word to PDF'),
 }
 
 
@@ -73,15 +90,16 @@ def page(slug, T):
   <h1>{T['h1']}</h1>
   <p class="sub">{T['sub']}</p>
   <div class="drop" id="drop">
-    <strong>Drop a PDF here or click to choose</strong>
-    <span style="color:var(--muted)">Works offline after the first visit</span>
+    <strong>{T.get('drop', 'Drop a PDF here or click to choose')}</strong>
+    <span style="color:var(--muted)">{T.get('dropsub', 'Works offline after the first visit')}</span>
   </div>
-  <input type="file" id="file" accept="application/pdf,.pdf" hidden>
-  <div class="panel row" style="justify-content:center;margin-top:16px">{T['opts']}</div>
+  <input type="file" id="file" accept="{T.get('accept', 'application/pdf,.pdf')}" hidden>
+  {f'<div class="panel row" style="justify-content:center;margin-top:16px">{T["opts"]}</div>' if T['opts'] else ''}
   <div class="panel" id="work" hidden>
     <div class="status" id="status"></div>
     <div class="bar"><i id="bar"></i></div>
     <ul class="filelist" id="list" style="margin-top:14px"></ul>
+    {T.get('extra', '')}
   </div>
   <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
   <section class="content">

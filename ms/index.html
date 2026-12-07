@@ -41,12 +41,11 @@
 </head>
 <body>
 <header><nav class="nav">
-  <a class="logo" href="ms/"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="logo" href="ms/">PDF<span>foto</span></a>
   <a class="link" href="ms/id-photo.html">Gambar Pasport &amp; ID ✨</a>
   <details class="menu"><summary>Alat foto</summary><div><a href="ms/image-converter.html">Penukar Imej</a><a href="ms/remove-background.html">Buang Latar Belakang</a><a href="ms/compress-image.html">Mampatkan Imej</a></div></details>
-  <details class="menu"><summary>Alat PDF</summary><div><a href="ms/merge-pdf.html">Gabung PDF</a><a href="split-pdf.html">Pisah PDF</a><a href="compress-pdf.html">Mampatkan PDF</a><a href="pdf-to-jpg.html">PDF ke JPG</a></div></details>
+  <details class="menu"><summary>Alat PDF</summary><div><a href="ms/jpg-to-pdf.html">JPG ke PDF</a><a href="word-to-pdf.html">Word ke PDF</a><a href="pdf-to-jpg.html">PDF ke JPG</a><a href="ms/merge-pdf.html">Gabung PDF</a><a href="compress-pdf.html">Mampatkan PDF</a><a href="split-pdf.html">Pisah PDF</a></div></details>
   <a class="link" href="my-files.html">Fail Saya</a>
-    <details class="menu langs"><summary>🌐 BM</summary><div><a href="./" hreflang="en">English</a><a href="zh/" hreflang="zh-Hans">中文</a><a href="ms/" hreflang="ms" class="on">Bahasa Melayu</a><a href="th/" hreflang="th">ไทย</a><a href="ko/" hreflang="ko">한국어</a></div></details>
   <button class="btn small" data-install hidden style="margin-left:auto">⬇ Pasang apl</button>
 </nav></header>
 <main>
@@ -55,7 +54,7 @@
   <p class="sub">Saiz gambar rasmi untuk 103 negara, semua format imej, dan alat PDF yang paling kerap digunakan. Tanpa daftar, tanpa tera air.</p>
   <div class="recent" id="recent" hidden></div>
 
-  <div class="grid"><a class="card" href="ms/id-photo.html" style="border-color:var(--brand)"><div class="ic">🪪</div><h3>Gambar Pasport &amp; ID</h3><p>103 negara, 276 dokumen. Saiz, latar belakang dan helaian cetak rasmi ditetapkan secara automatik.</p></a><a class="card" href="ms/image-converter.html"><div class="ic">🔄</div><h3>Penukar Imej</h3><p>HEIC (iPhone), WebP, AVIF, PNG, JPG, TIFF, GIF dan lain-lain.</p></a><a class="card" href="ms/remove-background.html"><div class="ic">✂️</div><h3>Buang Latar Belakang</h3><p>Potong gambar dengan AI kepada PNG lutsinar atau latar putih, biru, merah.</p></a><a class="card" href="ms/compress-image.html"><div class="ic">🗜️</div><h3>Mampatkan Imej</h3><p>Kecilkan JPG, PNG dan WebP sehingga 90%, secara pukal.</p></a><a class="card" href="ms/merge-pdf.html"><div class="ic">📎</div><h3>Gabung PDF</h3><p>Gabungkan beberapa PDF ikut susunan anda.</p></a><a class="card" href="my-files.html"><div class="ic">🗂️</div><h3>Fail Saya</h3><p>Hasil terkini anda, disimpan dalam peranti ini sahaja.</p></a></div>
+  <div class="grid"><a class="card" href="ms/id-photo.html" style="border-color:var(--brand)"><div class="ic">🪪</div><h3>Gambar Pasport &amp; ID</h3><p>103 negara, 276 dokumen. Saiz, latar belakang dan helaian cetak rasmi ditetapkan secara automatik.</p></a><a class="card" href="ms/image-converter.html"><div class="ic">🔄</div><h3>Penukar Imej</h3><p>HEIC (iPhone), WebP, AVIF, PNG, JPG, TIFF, GIF dan lain-lain.</p></a><a class="card" href="ms/remove-background.html"><div class="ic">✂️</div><h3>Buang Latar Belakang</h3><p>Potong gambar dengan AI kepada PNG lutsinar atau latar putih, biru, merah.</p></a><a class="card" href="ms/compress-image.html"><div class="ic">🗜️</div><h3>Mampatkan Imej</h3><p>Kecilkan JPG, PNG dan WebP sehingga 90%, secara pukal.</p></a><a class="card" href="ms/merge-pdf.html"><div class="ic">📎</div><h3>Gabung PDF</h3><p>Gabungkan beberapa PDF ikut susunan anda.</p></a><a class="card" href="ms/jpg-to-pdf.html"><div class="ic">🖼️</div><h3>JPG ke PDF</h3><p>Jadikan foto dan imbasan satu PDF.</p></a><a class="card" href="my-files.html"><div class="ic">🗂️</div><h3>Fail Saya</h3><p>Hasil terkini anda, disimpan dalam peranti ini sahaja.</p></a></div>
 
   <p class="center" style="margin-top:20px"><button class="btn" data-install hidden>⬇ Install PDFfoto — works offline</button></p>
   <p class="stat" id="stat"></p>
@@ -66,7 +65,7 @@
 Spesifikasi foto berdasarkan <a href="https://github.com/BlondDev-Art/passport-photo-specs">passport-photo-specs</a> (MIT) dengan pembetulan kami</footer>
 <script type="module">
 import './assets/i18n/ms/common.js';
-const names = {'ms/remove-background.html':'✂️ Remove Background','ms/compress-image.html':'🗜️ Mampatkan','ms/merge-pdf.html':'📎 Merge PDF','ms/jpg-to-pdf.html':'🖼️ JPG to PDF','ms/id-photo.html':'🪪 ID Photo','ms/image-converter.html':'🔄 Converter'};
+const names = {'ms/remove-background.html':'✂️ Remove Background','ms/compress-image.html':'🗜️ Mampatkan','ms/merge-pdf.html':'📎 Merge PDF','ms/jpg-to-pdf.html':'📄 JPG to PDF','word-to-pdf.html':'📝 Word to PDF','pdf-to-jpg.html':'🖼️ PDF to JPG','compress-pdf.html':'📉 Compress PDF','split-pdf.html':'✂️ Split PDF','ms/id-photo.html':'🪪 ID Photo','ms/image-converter.html':'🔄 Converter'};
 try {
   const r = JSON.parse(localStorage.getItem('recent_tools') || '[]').filter(p => names[p]);
   if (r.length) { const el = document.getElementById('recent'); el.hidden = false;
