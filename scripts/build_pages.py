@@ -20,7 +20,7 @@ NAV = '''<header><nav class="nav">
   <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install app</button>
 </nav></header>'''
 
-FOOT = f'''<footer>© {BRAND} · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> ·
+FOOT = f'''<footer>© {BRAND} · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> ·
 Photo specs based on <a href="https://github.com/BlondDev-Art/passport-photo-specs">passport-photo-specs</a> (MIT) with our corrections</footer>'''
 
 TOOL = '''

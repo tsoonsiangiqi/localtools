@@ -19,7 +19,7 @@ conv = ''.join(f'<a href="convert/{a}-to-{b}.html">{NAMES[a]} → {NAMES[b]}</a>
 ld = [
     {'@context': 'https://schema.org', '@type': 'WebSite', 'name': BRAND, 'url': SITE + '/',
      'description': 'Free passport & ID photo maker for 103 countries, image converter, background remover and PDF tools that run in your browser.'},
-    {'@context': 'https://schema.org', '@type': 'Organization', 'name': BRAND, 'url': SITE + '/', 'logo': SITE + '/icon-512.png'},
+    {'@context': 'https://schema.org', '@type': 'Organization', 'name': BRAND, 'url': SITE + '/', 'logo': SITE + '/icon-512.png', 'email': 'support@pdffoto.com', 'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer support', 'email': 'support@pdffoto.com'}},
     {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': BRAND, 'url': SITE + '/', 'applicationCategory': 'MultimediaApplication',
      'operatingSystem': 'Any (web browser)', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
      'featureList': ['Passport, visa and ID photo maker for 103 countries', 'HEIC to JPG and image format converter',

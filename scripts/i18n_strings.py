@@ -15,6 +15,8 @@ UI = [
     ('>My Files<', '>我的文件<', '>Fail Saya<', '>ไฟล์ของฉัน<', '>내 파일<'),
     ('⬇ Install app', '⬇ 安装应用', '⬇ Pasang apl', '⬇ ติดตั้งแอป', '⬇ 앱 설치'),
     ('All processing happens in your browser', '所有处理都在你的浏览器中完成', 'Semua pemprosesan berlaku dalam pelayar anda', 'ประมวลผลทั้งหมดในเบราว์เซอร์ของคุณ', '모든 처리는 브라우저에서 이루어집니다'),
+    ('>About<', '>关于我们<', '>Tentang Kami<', '>เกี่ยวกับเรา<', '>소개<'),
+    ('>Contact<', '>联系我们<', '>Hubungi Kami<', '>ติดต่อเรา<', '>문의<'),
     ('>Privacy<', '>隐私政策<', '>Privasi<', '>ความเป็นส่วนตัว<', '>개인정보<'),
     ('>Terms &amp; Copyright<', '>条款与版权<', '>Terma &amp; Hak Cipta<', '>ข้อกำหนดและลิขสิทธิ์<', '>이용약관·저작권<'),
     ('Photo specs based on', '证件照规格基于', 'Spesifikasi foto berdasarkan', 'ข้อมูลขนาดรูปอ้างอิงจาก', '사진 규격 출처:'),
