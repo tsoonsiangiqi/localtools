@@ -55,6 +55,8 @@ page = f'''<!DOCTYPE html>
     <a class="card" href="image-converter.html"><div class="ic">🔄</div><h3>Image Converter</h3><p>HEIC (iPhone), WebP, AVIF, PNG, JPG, TIFF, GIF, BMP, SVG, ICO, PDF.</p></a>
     <a class="card" href="remove-background.html"><div class="ic">✂️</div><h3>Remove Background</h3><p>AI cut-out to transparent PNG or white / blue / red background.</p></a>
     <a class="card" href="remove-objects.html"><div class="ic">🪄</div><h3>Remove Objects</h3><p>Paint over people, wires or spots in your photo — AI erases them.</p></a>
+    <a class="card" href="resize-image.html"><div class="ic">📐</div><h3>Resize Image</h3><p>Pixels, cm, inches or a file size like 50 KB.</p></a>
+    <a class="card" href="add-watermark-to-photo.html"><div class="ic">©️</div><h3>Watermark Photos</h3><p>Add your name or © to many photos at once.</p></a>
     <a class="card" href="jpg-to-pdf.html"><div class="ic">📄</div><h3>JPG to PDF</h3><p>Photos, scans and iPhone HEIC to one PDF. Reorder, rotate, A4 or Letter.</p></a>
     <a class="card" href="word-to-pdf.html"><div class="ic">📝</div><h3>Word to PDF</h3><p>Convert DOCX to PDF in your browser. Nothing uploaded.</p></a>
     <a class="card" href="compress-image.html"><div class="ic">🗜️</div><h3>Compress Image</h3><p>Shrink JPG, PNG and WebP up to 90%, in bulk.</p></a>
@@ -70,6 +72,9 @@ page = f'''<!DOCTYPE html>
     <a class="card" href="pdf-to-text.html"><div class="ic">🔤</div><h3>PDF to Text</h3><p>Extract the text to copy or save as .txt.</p></a>
     <a class="card" href="my-files.html"><div class="ic">🗂️</div><h3>My Files</h3><p>Your recent results, kept only on this device.</p></a>
   </div>
+
+  <h2 style="margin-top:34px">🔥 Popular right now</h2>
+  <div class="pills"><a href="compress-pdf-to-100kb.html">Compress PDF to 100 KB</a><a href="compress-pdf-to-200kb.html">Compress PDF to 200 KB</a><a href="compress-pdf-to-1mb.html">Compress PDF to 1 MB</a><a href="compress-image-to-20kb.html">Image to 20 KB</a><a href="compress-image-to-50kb.html">Image to 50 KB</a><a href="compress-image-to-100kb.html">Image to 100 KB</a><a href="2x2-photo-maker.html">2x2 photo</a><a href="passport-size-photo-maker.html">Passport size photo</a><a href="35x45-photo-maker.html">35×45 photo</a><a href="3x4-photo-maker.html">3×4 photo</a><a href="4x6-photo-maker.html">4×6 cm photo</a><a href="passport-photo-background-change.html">Passport photo background change</a><a href="change-background-to-white.html">White background</a><a href="change-background-to-blue.html">Blue background</a><a href="change-background-to-red.html">Red background</a><a href="image-to-pdf.html">Image to PDF</a><a href="png-to-pdf.html">PNG to PDF</a><a href="convert/heic-to-jpg.html">HEIC to JPG</a><a href="convert/webp-to-jpg.html">WebP to JPG</a><a href="convert/png-to-jpg.html">PNG to JPG</a></div>
 
   <h2 style="margin-top:34px">🧮 Free calculators — install any of them as an app</h2>
   <div class="pills"><a href="calc/percentage-calculator.html">Percentage</a><a href="calc/age-calculator.html">Age</a><a href="calc/days-between-dates.html">Days between dates</a><a href="calc/bmi-calculator.html">BMI</a><a href="calc/loan-calculator.html">Loan &amp; mortgage</a><a href="calc/compound-interest-calculator.html">Compound interest</a><a href="calc/discount-calculator.html">Discount</a><a href="calc/tip-calculator.html">Tip &amp; split bill</a><a href="calc/hours-calculator.html">Work hours</a></div>

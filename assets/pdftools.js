@@ -243,24 +243,39 @@ export function initPdfTool(kind) {
       } else if (kind === 'compress') {
         const lib = await getPdfjs(), PDFLib = await getPdfLib();
         const doc = await lib.getDocument({ data: data.slice() }).promise;
-        const [dpi, q] = $('level').value.split(':').map(Number);
-        const outDoc = await PDFLib.PDFDocument.create();
-        for (let i = 1; i <= doc.numPages; i++) {
-          status(`Compressing page ${i} of ${doc.numPages}…`); progress(i / doc.numPages);
-          const r = await renderPage(await doc.getPage(i), dpi / 72, 'image/jpeg', q);
-          const img = await outDoc.embedJpg(await r.blob.arrayBuffer());
-          const w = r.w * 72 / dpi, h = r.h * 72 / dpi;
-          outDoc.addPage([w, h]).drawImage(img, { x: 0, y: 0, width: w, height: h });
-        }
-        let blob = new Blob([await outDoc.save()], { type: 'application/pdf' });
-        const saved = 1 - blob.size / f.size;
-        if (blob.size >= f.size) {
-          status(`This PDF is already well compressed (${fmtSize(f.size)}). Try a stronger level.`);
+        const target = +($('target')?.value || 0);
+        const chosen = $('level').value.split(':').map(Number);
+        // With a size limit, step down through stronger settings until the file fits.
+        const LADDER = [[150, 0.75], [130, 0.68], [110, 0.6], [96, 0.52], [84, 0.46], [72, 0.42], [62, 0.36], [50, 0.3], [40, 0.25]];
+        const tries = target ? LADDER.filter(([d]) => d <= chosen[0]) : [chosen];
+        const build = async ([dpi, q], ti) => {
+          const outDoc = await PDFLib.PDFDocument.create();
+          for (let i = 1; i <= doc.numPages; i++) {
+            status(target ? `Trying to reach ${fmtSize(target)} · step ${ti + 1} · page ${i} of ${doc.numPages}…` : `Compressing page ${i} of ${doc.numPages}…`);
+            progress(((ti + i / doc.numPages) / tries.length));
+            const r = await renderPage(await doc.getPage(i), dpi / 72, 'image/jpeg', q);
+            const img = await outDoc.embedJpg(await r.blob.arrayBuffer());
+            const w = r.w * 72 / dpi, h = r.h * 72 / dpi;
+            outDoc.addPage([w, h]).drawImage(img, { x: 0, y: 0, width: w, height: h });
+          }
+          return new Blob([await outDoc.save()], { type: 'application/pdf' });
+        };
+        let blob = null;
+        if (target && f.size <= target) {
+          blob = new Blob([data], { type: 'application/pdf' });
+          status(`Your PDF is already ${fmtSize(f.size)}, under ${fmtSize(target)}. No compression needed.`);
         } else {
-          result(blob, `${baseName(f.name)}-compressed.pdf`);
-          status(`<span class="ok">Done!</span> ${fmtSize(f.size)} → <b>${fmtSize(blob.size)}</b> (−${Math.round(saved * 100)}%).`);
+          for (const [ti, t] of tries.entries()) { blob = await build(t, ti); if (!target || blob.size <= target) break; }
+          const saved = 1 - blob.size / f.size;
+          if (blob.size >= f.size) {
+            status(`This PDF is already well compressed (${fmtSize(f.size)}). Try a stronger level.`); blob = null;
+          } else {
+            result(blob, `${baseName(f.name)}-compressed.pdf`);
+            const miss = target && blob.size > target ? ` <b>Could not reach ${fmtSize(target)}</b> — this is the smallest possible; try splitting the PDF.` : '';
+            status(`<span class="ok">Done!</span> ${fmtSize(f.size)} → <b>${fmtSize(blob.size)}</b> (−${Math.round(saved * 100)}%).${miss}`);
+          }
         }
-        track('compress_pdf', { level: $('level').selectedIndex });
+        track('compress_pdf', { level: $('level').selectedIndex, target: +($('target')?.value || 0) });
       }
       progress(1);
     } catch (e) {

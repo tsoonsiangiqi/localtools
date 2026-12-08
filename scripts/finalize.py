@@ -11,9 +11,9 @@ OG_IMG = SITE + '/og-image.png'
 NEEDS_CDN = ('initIdPhoto', 'initConverter', 'background-removal')
 
 import json
-HL = {'en': 'en', 'zh': 'zh-Hans', 'ms': 'ms', 'th': 'th', 'ko': 'ko'}
-LN = {'en': 'EN', 'zh': '中文', 'ms': 'BM', 'th': 'ไทย', 'ko': '한국어'}
-LFULL = {'en': 'English', 'zh': '中文', 'ms': 'Bahasa Melayu', 'th': 'ไทย', 'ko': '한국어'}
+HL = {'en': 'en', 'zh': 'zh-Hans', 'ms': 'ms', 'th': 'th', 'ko': 'ko', 'es': 'es', 'pt': 'pt', 'id': 'id', 'fr': 'fr', 'de': 'de'}
+LN = {'en': 'EN', 'zh': '中文', 'ms': 'BM', 'th': 'ไทย', 'ko': '한국어', 'es': 'ES', 'pt': 'PT', 'id': 'ID', 'fr': 'FR', 'de': 'DE'}
+LFULL = {'en': 'English', 'zh': '中文', 'ms': 'Bahasa Melayu', 'th': 'ไทย', 'ko': '한국어', 'es': 'Español', 'pt': 'Português', 'id': 'Bahasa Indonesia', 'fr': 'Français', 'de': 'Deutsch'}
 _h = json.loads((ROOT / 'data/hreflang.json').read_text()) if (ROOT / 'data/hreflang.json').exists() else {}
 GROUPS = {}
 for en, langs in _h.items():

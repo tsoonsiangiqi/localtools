@@ -20,14 +20,15 @@ WMOPTS = ('<label class="opt">Text <input id="wtext" value="CONFIDENTIAL" style=
           '<label class="opt">Transparency <select id="wop"><option value="0.15">Light</option><option value="0.3" selected>Medium</option><option value="0.55">Strong</option></select></label>'
           '<label class="opt">Angle <select id="wangle"><option value="diag">Diagonal</option><option value="flat">Horizontal</option></select></label>')
 SIGNUI = '''<div id="signer" hidden>
-      <div class="row" style="align-items:flex-start;gap:16px;margin-top:12px">
-        <div><b>1. Your signature</b><canvas id="pad" class="sig-pad"></canvas>
-          <div class="row" style="gap:8px;margin-top:6px"><input id="typed" placeholder="…or type your name" style="font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:180px">
-          <input id="ink" type="color" value="#1d2b8f" title="Ink colour"><button class="btn small" id="clear" type="button" style="background:#fff;color:var(--text);border:1px solid var(--line)">Clear</button></div>
-          <label class="opt" style="margin-top:8px">Signature size <select id="sigsize"><option value="0.18">Small</option><option value="0.26" selected>Medium</option><option value="0.36">Large</option></select></label></div>
+      <div style="margin-top:12px"><b>1. Your signature</b><canvas id="pad" class="sig-pad"></canvas>
+        <div class="row" style="gap:8px;margin-top:8px"><input id="typed" placeholder="…or type your name" style="font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:200px">
+        <input id="ink" type="color" value="#1d2b8f" title="Ink colour"><button class="btn small ghost" id="clear" type="button">Clear</button></div></div>
+      <p style="margin:18px 0 8px"><b>2. Click on the page to place it</b> <span class="hint">— drag to move, drag the corner ◢ to resize, ✕ to delete</span></p>
+      <div class="sig-tools">
+        <div class="sizer"><span>Signature size</span><button type="button" id="sigsmaller" title="Smaller">−</button><input type="range" id="sigsize" min="6" max="70" value="26" aria-label="Signature size"><button type="button" id="sigbigger" title="Bigger">+</button></div>
+        <button class="btn small ghost" type="button" id="undo">↶ Undo last</button>
+        <span class="pager"><button class="btn small ghost" type="button" id="prev">◀ Prev</button><span id="pageno"></span><button class="btn small ghost" type="button" id="next">Next ▶</button></span>
       </div>
-      <p style="margin:14px 0 6px"><b>2. Click on the page to place it</b> <span class="hint">(click again to add more · </span><button type="button" id="undo" class="linkbtn">undo last</button><span class="hint">)</span></p>
-      <div class="center" style="margin-bottom:8px"><button type="button" id="prev" class="linkbtn">◀ Prev</button> <span id="pageno"></span> <button type="button" id="next" class="linkbtn">Next ▶</button></div>
       <div class="sig-wrap"><div id="sheet" class="sig-sheet"></div></div>
       <p class="center"><button class="btn" id="save" type="button" hidden>Save signed PDF</button></p>
     </div>'''
@@ -57,12 +58,14 @@ TOOLS = {
         ('Is my PDF uploaded?', 'No. Splitting happens in your browser.'), ('Can I split a password-protected PDF?', 'Remove the password first; encrypted PDFs cannot be split.')],
    kind='split', key='split pdf'),
  'compress-pdf': dict(
-   title='Compress PDF – Reduce PDF File Size Online Free, No Upload | PDFfoto',
+   title='Compress PDF – Reduce PDF Size to 100KB, 200KB, 1MB Free, No Upload | PDFfoto',
    desc='Compress PDF files online for free and make them small enough for email and upload forms. Three compression levels. Runs in your browser - no upload, no watermark.',
    h1='Compress PDF', sub='Shrink large PDFs for email and online forms. Choose how strong the compression should be.', badge='🔒 Compressed on your device · nothing uploaded',
-   opts='''<label class="opt">Compression <select id="level"><option value="150:0.75">Recommended (good quality)</option><option value="110:0.6" selected>Strong (smaller file)</option><option value="72:0.45">Extreme (smallest file)</option></select></label>''',
+   opts='''<label class="opt">Compression <select id="level"><option value="150:0.75">Recommended (good quality)</option><option value="110:0.6" selected>Strong (smaller file)</option><option value="72:0.45">Extreme (smallest file)</option></select></label>
+    <label class="opt">Max file size <select id="target"><option value="0">No limit</option><option value="102400">100 KB</option><option value="204800">200 KB</option><option value="307200">300 KB</option><option value="512000">500 KB</option><option value="1048576">1 MB</option><option value="2097152">2 MB</option><option value="5242880">5 MB</option><option value="10485760">10 MB</option></select></label>''',
    steps=['Drop your PDF into the box above.', 'Pick a compression level. Strong works for most email and upload limits.', 'Download the smaller PDF.'],
    faq=[('How do I reduce the size of a PDF?', 'Drop the PDF on this page, choose a compression level and download the result.'),
+        ('How do I compress a PDF to 100 KB, 200 KB or 1 MB?', 'Choose the size in “Max file size” before dropping your PDF. The tool tries stronger settings until the file fits, and tells you if a PDF cannot get that small.'),
         ('Will the text still be selectable?', 'No. To get large savings, each page is turned into an optimized image, so text cannot be selected or searched afterwards. Keep your original if you need editable text.'),
         ('Is my PDF uploaded?', 'No. Compression runs in your browser, so contracts and IDs stay on your device.'),
         ('What if the file gets bigger?', 'Some PDFs are already optimized. In that case we keep your original and suggest a stronger level.')],
@@ -126,12 +129,13 @@ TOOLS = {
         ('Can this remove a watermark?', 'No. This tool only adds watermarks.')],
    kind='watermark', key='add a watermark to a PDF'),
  'sign-pdf': dict(
-   title='Sign PDF – Add Your Signature to a PDF Online Free, No Upload | PDFfoto',
+   title='Sign PDF Online Free – Add Signature to PDF, E-Sign Without Upload | PDFfoto',
    desc='Sign a PDF for free: draw or type your signature and click to place it on any page. Your document never leaves your device. No sign-up, no watermark.',
    h1='Sign PDF', sub='Draw or type your signature and place it anywhere on your PDF.', badge='🔒 Signed on your device · nothing uploaded',
    opts='', extra=SIGNUI,
    steps=['Drop your PDF into the box.', 'Draw your signature, or type your name.', 'Click on the page where the signature goes, then click Save PDF.'],
-   faq=[('How do I sign a PDF online for free?', 'Drop the PDF, draw or type your signature, click where it should appear and save. No account is needed.'),
+   faq=[('How do I add a signature to a PDF?', 'Drop the PDF, draw your signature with a mouse or finger (or type your name), click where it should go and save. It works in Chrome, Edge, Safari and on iPhone and Android.'),
+        ('How do I sign a PDF online for free?', 'Drop the PDF, draw or type your signature, click where it should appear and save. No account is needed.'),
         ('Is this a legally binding e-signature?', 'It adds a picture of your signature, which many everyday forms accept. Some contracts require a certified digital signature service; check what the recipient needs.'),
         ('Is my document uploaded?', 'No. The PDF and your signature stay on your device.')],
    kind='sign', key='sign a PDF'),

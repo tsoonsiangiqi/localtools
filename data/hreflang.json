@@ -9,7 +9,12 @@
   "zh": "zh/remove-background.html",
   "ms": "ms/remove-background.html",
   "th": "th/remove-background.html",
-  "ko": "ko/remove-background.html"
+  "ko": "ko/remove-background.html",
+  "es": "es/quitar-fondo.html",
+  "pt": "pt/remover-fundo.html",
+  "id": "id/hapus-background.html",
+  "fr": "fr/supprimer-arriere-plan.html",
+  "de": "de/hintergrund-entfernen.html"
  },
  "compress-image.html": {
   "zh": "zh/compress-image.html",
@@ -21,13 +26,23 @@
   "zh": "zh/merge-pdf.html",
   "ms": "ms/merge-pdf.html",
   "th": "th/merge-pdf.html",
-  "ko": "ko/merge-pdf.html"
+  "ko": "ko/merge-pdf.html",
+  "es": "es/unir-pdf.html",
+  "pt": "pt/juntar-pdf.html",
+  "id": "id/gabung-pdf.html",
+  "fr": "fr/fusionner-pdf.html",
+  "de": "de/pdf-zusammenfuegen.html"
  },
  "jpg-to-pdf.html": {
   "zh": "zh/jpg-to-pdf.html",
   "ms": "ms/jpg-to-pdf.html",
   "th": "th/jpg-to-pdf.html",
-  "ko": "ko/jpg-to-pdf.html"
+  "ko": "ko/jpg-to-pdf.html",
+  "es": "es/jpg-a-pdf.html",
+  "pt": "pt/jpg-para-pdf.html",
+  "id": "id/jpg-ke-pdf.html",
+  "fr": "fr/jpg-en-pdf.html",
+  "de": "de/jpg-in-pdf.html"
  },
  "image-converter.html": {
   "zh": "zh/image-converter.html",
@@ -159,5 +174,19 @@
  },
  "passport-photo/south-korea-arc-photo.html": {
   "ko": "ko/passport-photo/south-korea-arc-photo.html"
+ },
+ "compress-pdf.html": {
+  "es": "es/comprimir-pdf.html",
+  "pt": "pt/comprimir-pdf.html",
+  "id": "id/kompres-pdf.html",
+  "fr": "fr/compresser-pdf.html",
+  "de": "de/pdf-verkleinern.html"
+ },
+ "sign-pdf.html": {
+  "es": "es/firmar-pdf.html",
+  "pt": "pt/assinar-pdf.html",
+  "id": "id/tanda-tangan-pdf.html",
+  "fr": "fr/signer-pdf.html",
+  "de": "de/pdf-unterschreiben.html"
  }
 }
