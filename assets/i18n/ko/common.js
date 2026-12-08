@@ -51,10 +51,21 @@ export function track(tool, params = {}) {
 }
 
 // ---------- remembered settings ----------
+// Landing pages (e.g. "compress PDF to 200 KB") set window.PF_PRESET = {elementId: value}; those win over saved settings.
+const PRESET = (typeof window !== 'undefined' && window.PF_PRESET) || {};
+function applyPreset() {
+  for (const [id, v] of Object.entries(PRESET)) {
+    const el = document.getElementById(id); if (!el) continue;
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
+    el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change'));
+  }
+}
+if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyPreset); else applyPreset(); }
+
 export function rememberInputs(page, ids) {
   ids.forEach(id => {
     const el = document.getElementById(id);
-    if (!el) return;
+    if (!el || id in PRESET) return;
     try {
       const v = localStorage.getItem('set_' + page + '_' + id);
       if (v !== null) { el.value = v; el.dispatchEvent(new Event('input')); }

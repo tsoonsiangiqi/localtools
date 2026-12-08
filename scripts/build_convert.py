@@ -98,7 +98,7 @@ main_content = f'''<section class="content">
   <h3>Are my images uploaded?</h3><p>No. Everything runs in your browser.</p>
   <p style="color:var(--muted);font-size:13px">HEIC decoding uses <a href="https://github.com/hoppergee/heic-to">heic-to</a> (libheif, LGPL-3.0); TIFF uses <a href="https://github.com/photopea/UTIF.js">UTIF.js</a> (MIT).</p>
 </section>'''
-out.append(('image-converter.html', page('image-converter.html', f'Image Converter – HEIC, WebP, PNG, JPG, AVIF, TIFF & More, Free | {BRAND}',
+out.append(('image-converter.html', page('image-converter.html', f'Image Converter – Convert HEIC, WebP, PNG to JPG & More, Free Online | {BRAND}',
     'Convert images between HEIC, JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, SVG, ICO and PDF for free. Batch convert in your browser - no upload, no sign-up.',
     'Image Converter', 'Convert any photo format — including iPhone HEIC — in bulk. Free, private, instant.', main_content, {},
     [('What image formats can I convert?', 'HEIC, HEIF, JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, SVG and ICO to JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, ICO or PDF.')] + COMMON_FAQ)))
