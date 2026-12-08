@@ -96,6 +96,13 @@ function blankRowNear(ctx, width, y, maxUp) {
   return y;
 }
 
+function isBlank(ctx, width, y0, y1) {
+  if (y1 - y0 <= 0) return true;
+  const d = ctx.getImageData(0, y0, width, y1 - y0).data;
+  for (let i = 0; i < d.length; i += 8) if (d[i] < 245 || d[i + 1] < 245 || d[i + 2] < 245) return false;
+  return true;
+}
+
 async function docxToPdf(buf, onProgress) {
   const [{ renderAsync }, h2c, PDFLib] = await Promise.all([import(DOCX_PREVIEW), import(HTML2CANVAS), getPdfLib()]);
   const html2canvas = h2c.default || h2c;
@@ -127,6 +134,7 @@ async function docxToPdf(buf, onProgress) {
         const room = PH - destY - (full.height - y > PH - destY ? Math.round(padB * SCALE) : 0);
         let cut = Math.min(full.height, y + room);
         if (cut < full.height) cut = blankRowNear(fctx, W, cut, Math.round(PH * 0.15));
+        if (!first && isBlank(fctx, W, y, full.height)) break;
         pctx.drawImage(full, 0, y, W, cut - y, 0, destY, W, cut - y);
         pages.push({ canvas: page, w: pw * 0.75, h: ph * 0.75 });
         y = cut; first = false;
