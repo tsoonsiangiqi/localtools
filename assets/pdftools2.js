@@ -334,7 +334,7 @@ export function init(kind) {
       await TOOLS[kind](f, data);
     } catch (e) {
       console.error(e);
-      status('Could not process this PDF: ' + (e.message || e) + (/encrypt|password/i.test(e.message || '') ? ' (password-protected PDFs are not supported)' : ''));
+      status(/^type the page/.test(e.message || '') ? '⚠️ Please ' + e.message : 'Could not process this PDF: ' + (e.message || e) + (/encrypt|password/i.test(e.message || '') ? ' (password-protected PDFs are not supported)' : ''));
     }
     if (['rotate', 'numbers', 'watermark'].includes(kind)) $('rerunbox').hidden = false;
   };
