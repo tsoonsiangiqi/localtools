@@ -143,16 +143,17 @@ export function initObjects() {
     m.beginPath(); m.moveTo(...a); m.lineTo(...b); m.stroke();
   };
   view.onpointerdown = e => { if (!img) return; $('hint').hidden = true; painting = true; last = pos(e); dab(last, last); redraw(); view.setPointerCapture(e.pointerId); };
-  view.onpointermove = e => {
-    if (!img) return;
-    const r = view.getBoundingClientRect(), c = $('cursor');
-    c.style.width = c.style.height = $('brush').value + 'px';
-    c.style.left = (e.clientX - r.left) + 'px'; c.style.top = (e.clientY - r.top) + 'px'; c.hidden = false;
-    if (!painting) return; const p = pos(e); dab(last, p); last = p; redraw();
+  // The mouse pointer itself becomes a red dot the size of the brush (a real cursor image, so no arrow is shown).
+  const setCursor = () => {
+    const d = Math.max(10, Math.min(120, +$('brush').value)), r = d / 2, h = Math.round(r);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${d + 4}" height="${d + 4}"><circle cx="${r + 2}" cy="${r + 2}" r="${r}" fill="rgba(255,45,85,0.45)" stroke="white" stroke-width="2"/><circle cx="${r + 2}" cy="${r + 2}" r="${r + 1}" fill="none" stroke="rgba(255,45,85,0.95)" stroke-width="1"/><circle cx="${r + 2}" cy="${r + 2}" r="2" fill="white"/></svg>`;
+    view.style.cursor = `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${h + 2} ${h + 2}, crosshair`;
   };
-  view.onpointerenter = e => view.onpointermove(e);
-  view.onpointerleave = () => { $('cursor').hidden = true; };
-  $('brush').oninput = () => { const c = $('cursor'); c.style.width = c.style.height = $('brush').value + 'px'; };
+  setCursor();
+  view.onpointermove = e => {
+    if (!img || !painting) return;
+    const p = pos(e); dab(last, p); last = p; redraw();
+  };
   view.onpointerup = () => { painting = false; };
 
   const status = t => { $('status').innerHTML = t; };

@@ -128,7 +128,7 @@ details.menu > div{max-height:75vh;overflow:auto}
 .btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--brand);color:var(--brand);background:#fff}
 .paint-wrap{position:relative;margin:12px auto 0;max-width:100%;width:fit-content;overflow:hidden;border-radius:10px;background:#eef0f4}
-.paint-wrap canvas{display:block;max-width:100%;max-height:72vh;cursor:none;touch-action:none}
+.paint-wrap canvas{display:block;max-width:100%;max-height:72vh;cursor:crosshair;touch-action:none}
 .brush-cursor{position:absolute;background:rgba(255,45,85,.45);border:2px solid #fff;box-shadow:0 0 0 1px rgba(255,45,85,.9),0 1px 6px rgba(0,0,0,.35);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
 .paint-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;background:rgba(17,24,39,.78);color:#fff;padding:10px 16px;border-radius:99px;font-size:15px;pointer-events:none;white-space:nowrap}
 .paint-hint i{width:18px;height:18px;border-radius:50%;background:#ff2d55;box-shadow:0 0 0 0 rgba(255,45,85,.7);animation:pf-pulse 1.4s infinite}
