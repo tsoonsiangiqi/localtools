@@ -196,6 +196,24 @@ export function initObjects() {
         const n = d.length / 4; rep.push(`HOLE=${h}: rgb(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b / n)})`);
       }
       $('status').textContent = 'SELFTEST ' + rep.join(' | ') + ` expect≈(32,96,208) ms=${Math.round(performance.now() - t0)}`;
+      HOLE = 0;
+      // Visual check: a sky with a power line and a pole; remove the line, show before/after.
+      const W = 900, H = 500, sc = document.createElement('canvas'); sc.width = W; sc.height = H; const sx = sc.getContext('2d');
+      const gr = sx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#5b8fd9'); gr.addColorStop(0.7, '#c9dcf2'); gr.addColorStop(0.7, '#5f8a3a'); gr.addColorStop(1, '#3d6125');
+      sx.fillStyle = gr; sx.fillRect(0, 0, W, H);
+      for (let i = 0; i < 9000; i++) { sx.fillStyle = `rgba(255,255,255,${Math.random() * 0.06})`; sx.fillRect(Math.random() * W, Math.random() * H, 3, 3); }
+      sx.fillStyle = 'rgba(255,255,255,.85)'; [[200, 90, 60], [260, 80, 50], [600, 130, 70], [660, 120, 45]].forEach(([x, y, r]) => { sx.beginPath(); sx.arc(x, y, r, 0, 7); sx.fill(); });
+      sx.strokeStyle = '#222'; sx.lineWidth = 5; sx.beginPath(); sx.moveTo(0, 150); sx.quadraticCurveTo(450, 260, 900, 140); sx.stroke();
+      const before = document.createElement('canvas'); before.width = W; before.height = H; before.getContext('2d').drawImage(sc, 0, 0);
+      const mk = document.createElement('canvas'); mk.width = W; mk.height = H; const mx2 = mk.getContext('2d');
+      mx2.strokeStyle = '#f00'; mx2.lineWidth = 16; mx2.beginPath(); mx2.moveTo(0, 150); mx2.quadraticCurveTo(450, 260, 900, 140); mx2.stroke();
+      // Long thin masks: process in vertical strips so each crop stays small.
+      for (let x = 0; x < W; x += 300) {
+        const part = document.createElement('canvas'); part.width = W; part.height = H; const pc = part.getContext('2d');
+        pc.drawImage(mk, x, 0, 300, H, x, 0, 300, H); await inpaintCanvas(sc, part);
+      }
+      const v = $('view'); v.width = W; v.height = H * 2 + 10; const vx2 = v.getContext('2d');
+      vx2.drawImage(before, 0, 0); vx2.drawImage(sc, 0, H + 10);
     } catch (e) { $('status').textContent = 'SELFTEST ERROR ' + rep.join(' | ') + ' ' + (e.stack || e); }
     $('editor').hidden = false;
   })();
