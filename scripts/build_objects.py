@@ -46,15 +46,16 @@ html = f'''<!DOCTYPE html>
 
   <div class="panel" id="editor" hidden>
     <div class="row" style="justify-content:center;gap:12px">
-      <label class="opt">Brush <input type="range" id="brush" min="8" max="90" value="36"></label>
+      <div class="sizer"><span>Dot size</span><button type="button" id="smaller" title="Smaller ( [ )">−</button><input type="range" id="brush" min="6" max="120" value="36" aria-label="Dot size"><button type="button" id="bigger" title="Bigger ( ] )">+</button><span class="dot-preview"><i id="dotprev"></i></span></div>
       <button class="btn" id="remove" type="button">✨ Remove</button>
       <button class="btn small ghost" id="clearmask" type="button">Clear brush</button>
       <button class="btn small ghost" id="undo" type="button">↶ Undo</button>
       <button class="btn small ghost" id="save" type="button">⬇ Download</button>
       <button class="btn small ghost" id="another" type="button">New photo</button>
     </div>
+    <p id="hint" class="paint-hint"><i></i>Click or drag the red dot over what you want to remove</p>
     <div class="status" id="status" style="text-align:center"></div>
-    <div class="paint-wrap"><canvas id="view"></canvas><div id="hint" class="paint-hint"><i></i>Click or drag over what you want to remove</div></div>
+    <div class="paint-wrap"><canvas id="view"></canvas></div>
   </div>
 
   <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>

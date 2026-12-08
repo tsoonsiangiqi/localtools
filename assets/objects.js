@@ -147,9 +147,18 @@ export function initObjects() {
   const setCursor = () => {
     const d = Math.max(10, Math.min(120, +$('brush').value)), r = d / 2, h = Math.round(r);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${d + 4}" height="${d + 4}"><circle cx="${r + 2}" cy="${r + 2}" r="${r}" fill="rgba(255,45,85,0.45)" stroke="white" stroke-width="2"/><circle cx="${r + 2}" cy="${r + 2}" r="${r + 1}" fill="none" stroke="rgba(255,45,85,0.95)" stroke-width="1"/><circle cx="${r + 2}" cy="${r + 2}" r="2" fill="white"/></svg>`;
+    const pv = $('dotprev'), ps = Math.min(42, d); pv.style.width = pv.style.height = ps + 'px';
     view.style.cursor = `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${h + 2} ${h + 2}, crosshair`;
   };
+  const setSize = v => { $('brush').value = Math.max(6, Math.min(120, v)); setCursor(); };
   setCursor();
+  $('smaller').onclick = () => setSize(+$('brush').value - 8);
+  $('bigger').onclick = () => setSize(+$('brush').value + 8);
+  document.addEventListener('keydown', e => {
+    if (!img || /input|textarea/i.test(e.target.tagName) && e.target.type !== 'range') return;
+    if (e.key === '[') setSize(+$('brush').value - 6);
+    if (e.key === ']') setSize(+$('brush').value + 6);
+  });
   view.onpointermove = e => {
     if (!img || !painting) return;
     const p = pos(e); dab(last, p); last = p; redraw();
