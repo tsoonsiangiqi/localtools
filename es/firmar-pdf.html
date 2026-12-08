@@ -64,14 +64,15 @@
     <div class="bar"><i id="bar"></i></div>
     <ul class="filelist" id="list" style="margin-top:14px"></ul>
     <div id="signer" hidden>
-      <div class="row" style="align-items:flex-start;gap:16px;margin-top:12px">
-        <div><b>1. Tu firma</b><canvas id="pad" class="sig-pad"></canvas>
-          <div class="row" style="gap:8px;margin-top:6px"><input id="typed" placeholder="…o escribe tu nombre" style="font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:180px">
-          <input id="ink" type="color" value="#1d2b8f" title="Ink colour"><button class="btn small" id="clear" type="button" style="background:#fff;color:var(--text);border:1px solid var(--line)">Borrar</button></div>
-          <label class="opt" style="margin-top:8px">Signature size <select id="sigsize"><option value="0.18">Small</option><option value="0.26" selected>Medium</option><option value="0.36">Large</option></select></label></div>
+      <div style="margin-top:12px"><b>1. Tu firma</b><canvas id="pad" class="sig-pad"></canvas>
+        <div class="row" style="gap:8px;margin-top:8px"><input id="typed" placeholder="…o escribe tu nombre" style="font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:200px">
+        <input id="ink" type="color" value="#1d2b8f" title="Ink colour"><button class="btn small ghost" id="clear" type="button">Borrar</button></div></div>
+      <p style="margin:18px 0 8px"><b>2. Haz clic en la página para colocarla</b> <span class="hint">— arrastra para mover, arrastra la esquina ◢ para cambiar el tamaño, ✕ para borrar</span></p>
+      <div class="sig-tools">
+        <div class="sizer"><span>Tamaño de la firma</span><button type="button" id="sigsmaller" title="Smaller">−</button><input type="range" id="sigsize" min="6" max="70" value="26" aria-label="Tamaño de la firma"><button type="button" id="sigbigger" title="Bigger">+</button></div>
+        <button class="btn small ghost" type="button" id="undo">↶ Deshacer</button>
+        <span class="pager"><button class="btn small ghost" type="button" id="prev">◀ Anterior</button><span id="pageno"></span><button class="btn small ghost" type="button" id="next">Siguiente ▶</button></span>
       </div>
-      <p style="margin:14px 0 6px"><b>2. Haz clic en la página para colocarla</b> <span class="hint">(click again to add more · </span><button type="button" id="undo" class="linkbtn">deshacer</button><span class="hint">)</span></p>
-      <div class="center" style="margin-bottom:8px"><button type="button" id="prev" class="linkbtn">◀ Anterior</button> <span id="pageno"></span> <button type="button" id="next" class="linkbtn">Siguiente ▶</button></div>
       <div class="sig-wrap"><div id="sheet" class="sig-sheet"></div></div>
       <p class="center"><button class="btn" id="save" type="button" hidden>Guardar PDF firmado</button></p>
     </div>

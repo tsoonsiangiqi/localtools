@@ -230,34 +230,63 @@ async function sign(f, data) {
   const doc = await lib.getDocument({ data: data.slice() }).promise;
   $('signer').hidden = false;
   const pad = signaturePad();
-  const marks = [];   // {page, x, y, w (fractions of page width/height), img}
-  let cur = 1;
-  const show = async () => {
-    const holder = $('sheet'); holder.innerHTML = '';
+  const marks = [];   // {page, x, y, w, h (fractions of page width/height), img}
+  let cur = 1, sel = null, ratio = 1.414, justDragged = false;
+  const sheet = $('sheet');
+  const sizeFrac = () => +$('sigsize').value / 100;
+  const showPage = async () => {
+    sheet.innerHTML = '';
     const page = await doc.getPage(cur);
-    const c = await thumb(page, Math.min(700, holder.parentElement.clientWidth - 20));
-    holder.style.width = c.width + 'px'; holder.style.height = c.height + 'px';
-    holder.appendChild(c);
-    marks.filter(m => m.page === cur).forEach(m => {
-      const im = new Image(); im.src = m.img.url; im.className = 'sig-mark';
-      im.style.cssText = `left:${m.x * 100}%;top:${m.y * 100}%;width:${m.w * 100}%`;
-      holder.appendChild(im);
-    });
+    const c = await thumb(page, Math.min(760, sheet.parentElement.clientWidth - 20));
+    sheet.style.width = c.width + 'px'; sheet.style.height = c.height + 'px'; ratio = c.height / c.width;
+    sheet.appendChild(c);
     $('pageno').textContent = `Page ${cur} of ${doc.numPages}`;
+    drawMarks();
   };
-  $('prev').onclick = () => { if (cur > 1) { cur--; show(); } };
-  $('next').onclick = () => { if (cur < doc.numPages) { cur++; show(); } };
-  $('undo').onclick = () => { marks.pop(); show(); };
-  $('sheet').onclick = async e => {
+  const drawMarks = () => {
+    sheet.querySelectorAll('.sig-box').forEach(n => n.remove());
+    marks.filter(m => m.page === cur).forEach(m => {
+      const box = document.createElement('div'); box.className = 'sig-box' + (m === sel ? ' on' : '');
+      box.style.cssText = `left:${m.x * 100}%;top:${m.y * 100}%;width:${m.w * 100}%;height:${m.h * 100}%`;
+      box.innerHTML = `<img alt="Signature" src="${m.img.url}"><i class="sig-handle" title="Drag to resize"></i><b class="sig-del" title="Delete">✕</b>`;
+      box.onpointerdown = e => startDrag(e, m, e.target.classList.contains('sig-handle') ? 'resize' : 'move');
+      box.querySelector('.sig-del').onpointerdown = e => { e.stopPropagation(); marks.splice(marks.indexOf(m), 1); sel = null; drawMarks(); };
+      sheet.appendChild(box);
+    });
+  };
+  const clamp = m => { m.w = Math.max(0.04, Math.min(0.95, m.w)); m.h = m.w / ratio * (m.img.h / m.img.w); m.x = Math.max(0, Math.min(1 - m.w, m.x)); m.y = Math.max(0, Math.min(1 - m.h, m.y)); };
+  const startDrag = (e, m, mode) => {
+    e.preventDefault(); e.stopPropagation();
+    sel = m; $('sigsize').value = Math.round(m.w * 100); drawMarks();
+    const r = sheet.getBoundingClientRect(), sx = e.clientX, sy = e.clientY, o = { ...m };
+    let moved = false;
+    const mv = ev => {
+      const dx = (ev.clientX - sx) / r.width, dy = (ev.clientY - sy) / r.height;
+      if (Math.abs(dx) + Math.abs(dy) > 0.003) moved = true;
+      if (mode === 'move') { m.x = o.x + dx; m.y = o.y + dy; } else { m.w = o.w + dx; }
+      clamp(m); drawMarks(); $('sigsize').value = Math.round(m.w * 100);
+    };
+    const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); if (moved) { justDragged = true; setTimeout(() => justDragged = false, 50); } };
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+  };
+  const resizeSel = () => { if (sel) { const cx = sel.x + sel.w / 2, cy = sel.y + sel.h / 2; sel.w = sizeFrac(); clamp(sel); sel.x = cx - sel.w / 2; sel.y = cy - sel.h / 2; clamp(sel); drawMarks(); } };
+  $('sigsize').oninput = resizeSel;
+  $('sigsmaller').onclick = () => { $('sigsize').value = +$('sigsize').value - 4; resizeSel(); };
+  $('sigbigger').onclick = () => { $('sigsize').value = +$('sigsize').value + 4; resizeSel(); };
+  $('prev').onclick = () => { if (cur > 1) { cur--; sel = null; showPage(); } };
+  $('next').onclick = () => { if (cur < doc.numPages) { cur++; sel = null; showPage(); } };
+  $('undo').onclick = () => { marks.pop(); sel = null; drawMarks(); };
+  sheet.onclick = async e => {
+    if (justDragged || e.target.closest('.sig-box')) return;
     const img = await pad.image();
     if (!img) return alert('Draw your signature or type your name first.');
-    const r = $('sheet').getBoundingClientRect();
-    const w = +$('sigsize').value, h = w * (r.width / r.height) * (img.h / img.w);
-    const x = (e.clientX - r.left) / r.width - w / 2, y = (e.clientY - r.top) / r.height - h / 2;
-    marks.push({ page: cur, x: Math.max(0, Math.min(1 - w, x)), y: Math.max(0, Math.min(1 - h, y)), w, h, img });
-    show();
+    const r = sheet.getBoundingClientRect();
+    const m = { page: cur, w: sizeFrac(), img };
+    m.h = m.w / ratio * (img.h / img.w);
+    m.x = (e.clientX - r.left) / r.width - m.w / 2; m.y = (e.clientY - r.top) / r.height - m.h / 2;
+    clamp(m); marks.push(m); sel = m; drawMarks();
   };
-  await show();
+  await showPage();
   status('Draw or type your signature, then click on the page where it should go.');
   $('save').hidden = false;
   $('save').onclick = async () => {
