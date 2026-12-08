@@ -155,3 +155,12 @@ details.menu > div{max-height:75vh;overflow:auto}
 .sig-handle{position:absolute;right:-11px;bottom:-11px;width:22px;height:22px;background:var(--brand);border:2px solid #fff;border-radius:5px;cursor:nwse-resize;box-shadow:0 1px 4px rgba(0,0,0,.3);touch-action:none}
 .sig-del{position:absolute;right:-12px;top:-12px;width:24px;height:24px;line-height:22px;text-align:center;font-size:13px;background:#fff;color:#d92d20;border:1px solid #fecdca;border-radius:50%;cursor:pointer}
 input.need{border-color:#d92d20!important;box-shadow:0 0 0 3px rgba(217,45,32,.15)}
+/* Bigger, clearer option controls everywhere */
+.opt{font-size:17px;font-weight:600;color:var(--text);display:inline-flex;align-items:center;gap:8px}
+.panel select,.panel input[type=text],.panel input[type=number],.panel input:not([type]),.opt select,.opt input:not([type=range]):not([type=checkbox]):not([type=color]){font-size:17px!important;font-weight:500;padding:9px 34px 9px 12px;border:1.5px solid #c9cedb;border-radius:10px;background-color:#fff;color:var(--text);min-height:44px}
+.panel select,.opt select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234f46e5' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer}
+.opt input:not([type=range]):not([type=checkbox]):not([type=color]),.panel input[type=text],.panel input[type=number],.panel input:not([type]){padding-right:12px}
+.panel select:hover,.opt select:hover,.panel select:focus,.opt select:focus,.opt input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+.opt input[type=color]{width:52px;height:44px;padding:3px;border:1.5px solid #c9cedb;border-radius:10px;cursor:pointer;background:#fff}
+.opt input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand)}
+.panel.row,.panel .row{gap:14px 20px}
