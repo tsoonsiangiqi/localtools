@@ -142,7 +142,7 @@ export function initObjects() {
     const m = maskCv.getContext('2d'); m.strokeStyle = m.fillStyle = '#ff2d55'; m.lineWidth = brush(); m.lineCap = m.lineJoin = 'round';
     m.beginPath(); m.moveTo(...a); m.lineTo(...b); m.stroke();
   };
-  view.onpointerdown = e => { if (!img) return; painting = true; last = pos(e); dab(last, last); redraw(); view.setPointerCapture(e.pointerId); };
+  view.onpointerdown = e => { if (!img) return; $('hint').hidden = true; painting = true; last = pos(e); dab(last, last); redraw(); view.setPointerCapture(e.pointerId); };
   view.onpointermove = e => {
     if (!img) return;
     const r = view.getBoundingClientRect(), c = $('cursor');
@@ -150,7 +150,9 @@ export function initObjects() {
     c.style.left = (e.clientX - r.left) + 'px'; c.style.top = (e.clientY - r.top) + 'px'; c.hidden = false;
     if (!painting) return; const p = pos(e); dab(last, p); last = p; redraw();
   };
+  view.onpointerenter = e => view.onpointermove(e);
   view.onpointerleave = () => { $('cursor').hidden = true; };
+  $('brush').oninput = () => { const c = $('cursor'); c.style.width = c.style.height = $('brush').value + 'px'; };
   view.onpointerup = () => { painting = false; };
 
   const status = t => { $('status').innerHTML = t; };
@@ -162,7 +164,7 @@ export function initObjects() {
     img.getContext('2d').drawImage(bmp, 0, 0, img.width, img.height);
     maskCv = document.createElement('canvas'); maskCv.width = img.width; maskCv.height = img.height;
     view.width = img.width; view.height = img.height; history = []; name = baseName(file.name);
-    $('editor').hidden = false; $('drop').hidden = true; redraw();
+    $('editor').hidden = false; $('drop').hidden = true; $('hint').hidden = false; redraw();
     status('Paint over what you want to remove, then click <b>Remove</b>. Loading the AI model in the background…');
     getSession(p => status(`Paint over what you want to remove. Downloading the AI model (first time only)… ${Math.round(p * 100)}%`))
       .then(() => status('Ready. Paint over what you want to remove, then click <b>Remove</b>.'))
