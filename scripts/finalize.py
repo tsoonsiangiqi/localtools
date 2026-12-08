@@ -8,6 +8,7 @@ SITE = 'https://pdffoto.com'
 BRAND = 'PDFfoto'
 OLD = 'https://tsoonsiangiqi.github.io/localtools'
 OG_IMG = SITE + '/og-image.png'
+ADS_TAG = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8168350672069697" crossorigin="anonymous"></script>'
 NEEDS_CDN = ('initIdPhoto', 'initConverter', 'background-removal')
 
 import json
@@ -70,6 +71,10 @@ for p in ROOT.rglob('*.html'):
     block.append('<script type="module" src="assets/analytics.js"></script>')
     block.append('<!-- /social -->')
     s = s.replace('</head>', '\n'.join(block) + '\n</head>', 1)
+    # Google AdSense (site verification + ads once approved)
+    s = s.replace('<!-- ADSENSE: paste your AdSense <script> here after approval -->\n', '').replace('<!-- ADSENSE: paste your AdSense <script> here after approval -->', '')
+    if ADS_TAG not in s and rel != '404.html':
+        s = s.replace('</head>', ADS_TAG + '\n</head>', 1)
     if s != o:
         p.write_text(s); count += 1
 print('finalized', count, 'pages')
