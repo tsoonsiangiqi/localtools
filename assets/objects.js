@@ -162,6 +162,7 @@ export function initObjects() {
   };
   const setSize = v => { $('brush').value = Math.max(6, Math.min(120, v)); setCursor(); };
   setCursor(); dot.hidden = true;
+  $('brush').oninput = setCursor;
   $('smaller').onclick = () => setSize(size() - 8);
   $('bigger').onclick = () => setSize(size() + 8);
   document.addEventListener('keydown', e => {
