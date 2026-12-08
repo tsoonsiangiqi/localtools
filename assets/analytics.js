@@ -21,7 +21,12 @@ if (GA_ID) {
     analytics_storage: granted ? 'granted' : 'denied', wait_for_update: 500,
   });
   gtag('js', new Date());
-  gtag('config', GA_ID, { anonymize_ip: true });
+  // Owner's own visits: open any page once with ?pf_internal=1 on each device/browser (?pf_internal=0 to undo).
+  // They are tagged traffic_type=internal and removed by the "Internal Traffic" data filter in GA.
+  const q = new URLSearchParams(location.search).get('pf_internal');
+  try { if (q === '1') localStorage.setItem('pf_internal', '1'); if (q === '0') localStorage.removeItem('pf_internal'); } catch {}
+  const internal = (() => { try { return localStorage.getItem('pf_internal') === '1'; } catch { return false; } })();
+  gtag('config', GA_ID, internal ? { anonymize_ip: true, traffic_type: 'internal' } : { anonymize_ip: true });
   const s = document.createElement('script'); s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
   document.head.appendChild(s);
