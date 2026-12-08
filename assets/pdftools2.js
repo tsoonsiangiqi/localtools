@@ -47,6 +47,16 @@ function pagesFor(spec, n) {
   return [...out].sort((x, y) => x - y);
 }
 const pageSpec = () => $('which').value === 'custom' ? $('custom').value : $('which').value;
+// Throws a friendly message when "Choose pages…" is selected but no valid page number was typed.
+function pickPages(n) {
+  const idx = pagesFor(pageSpec(), n);
+  if (!idx.length) {
+    const c = $('custom'); c?.focus(); c?.classList.add('need');
+    throw new Error($('which').value === 'custom' ? `type the page numbers first (this PDF has ${n} pages), e.g. 1, 3-5 — then click “Apply again”` : 'no pages match');
+  }
+  $('custom')?.classList.remove('need');
+  return idx;
+}
 
 // Text drawn as an image, so any language (Chinese, Thai, Korean…) works in the PDF.
 function textImage(text, px, color) {
@@ -71,8 +81,7 @@ const TOOLS = {
   async rotate(f, data) {
     const PDFLib = await getPdfLib();
     const doc = await PDFLib.PDFDocument.load(data);
-    const idx = pagesFor(pageSpec(), doc.getPageCount()), by = +$('angle').value;
-    if (!idx.length) return status('No pages match. Check the page numbers.');
+    const idx = pickPages(doc.getPageCount()), by = +$('angle').value;
     idx.forEach(i => { const p = doc.getPage(i); p.setRotation(PDFLib.degrees((p.getRotation().angle + by + 360) % 360)); });
     await finish(doc, `${baseName(f.name)}-rotated.pdf`, 'rotate_pdf', { pages: idx.length });
   },
@@ -81,7 +90,7 @@ const TOOLS = {
     const PDFLib = await getPdfLib();
     const doc = await PDFLib.PDFDocument.load(data);
     const font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
-    const n = doc.getPageCount(), idx = pagesFor(pageSpec(), n), start = parseInt($('start').value) || 1;
+    const n = doc.getPageCount(), idx = pickPages(n), start = parseInt($('start').value) || 1;
     const pos = $('pos').value, size = +$('fsize').value, fmtv = $('fmt').value;
     idx.forEach((i, k) => {
       const p = doc.getPage(i), { width, height } = p.getSize(), num = start + k, total = start + idx.length - 1;
@@ -100,7 +109,7 @@ const TOOLS = {
     const doc = await PDFLib.PDFDocument.load(data);
     const im = await textImage(text, 160, $('wcolor').value);
     const png = await doc.embedPng(await im.blob.arrayBuffer());
-    const idx = pagesFor(pageSpec(), doc.getPageCount()), op = +$('wop').value, diag = $('wangle').value === 'diag';
+    const idx = pickPages(doc.getPageCount()), op = +$('wop').value, diag = $('wangle').value === 'diag';
     idx.forEach(i => {
       const p = doc.getPage(i), { width, height } = p.getSize();
       const target = (diag ? Math.hypot(width, height) : width) * (+$('wsize').value);
@@ -314,10 +323,9 @@ async function sign(f, data) {
 
 export function init(kind) {
   const w = $('which');
-  if (w) w.onchange = () => { $('cwrap').hidden = w.value !== 'custom'; };
-  setupDrop($('drop'), $('file'), async files => {
-    const f = files.find(x => x.type === 'application/pdf' || /\.pdf$/i.test(x.name));
-    if (!f) return alert('Please choose a PDF file.');
+  if (w) w.onchange = () => { $('cwrap').hidden = w.value !== 'custom'; if (w.value === 'custom') $('custom').focus(); };
+  let last = null;          // keep the PDF so new settings can be applied without dropping it again
+  const run = async f => {
     $('work').hidden = false; $('list').innerHTML = ''; progress(0.03); status('Working…');
     try {
       const data = new Uint8Array(await f.arrayBuffer());
@@ -328,6 +336,18 @@ export function init(kind) {
       console.error(e);
       status('Could not process this PDF: ' + (e.message || e) + (/encrypt|password/i.test(e.message || '') ? ' (password-protected PDFs are not supported)' : ''));
     }
+    if (['rotate', 'numbers', 'watermark'].includes(kind)) $('rerunbox').hidden = false;
+  };
+  if (['rotate', 'numbers', 'watermark'].includes(kind)) {
+    const box = document.createElement('p'); box.id = 'rerunbox'; box.className = 'center'; box.hidden = true;
+    box.innerHTML = '<button class="btn" type="button" id="rerun">↻ Apply again with these settings</button>';
+    $('work').insertBefore(box, $('list'));
+    $('rerun').onclick = () => last && run(last);
+  }
+  setupDrop($('drop'), $('file'), async files => {
+    const f = files.find(x => x.type === 'application/pdf' || /\.pdf$/i.test(x.name));
+    if (!f) return alert('Please choose a PDF file.');
+    last = f; run(f);
   });
   const copy = $('copy');
   if (copy) copy.onclick = () => { navigator.clipboard.writeText($('txt').value); copy.textContent = 'Copied ✓'; };
