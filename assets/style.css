@@ -164,3 +164,4 @@ input.need{border-color:#d92d20!important;box-shadow:0 0 0 3px rgba(217,45,32,.1
 .opt input[type=color]{width:52px;height:44px;padding:3px;border:1.5px solid #c9cedb;border-radius:10px;cursor:pointer;background:#fff}
 .opt input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand)}
 .panel.row,.panel .row{gap:14px 20px}
+[hidden]{display:none!important}
