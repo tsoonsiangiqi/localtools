@@ -1,7 +1,8 @@
 // Google Analytics 4 with Consent Mode v2.
 // Visitors in the EEA / UK / Switzerland are asked first; elsewhere analytics runs by default.
 // Set GA_ID to your Measurement ID (G-XXXXXXXXXX). While empty, nothing is loaded.
-const GA_ID = 'G-JM39ERBK8D';
+// Only the live site reports to GA, so previews and local copies don't pollute the data.
+const GA_ID = /(^|\.)pdffoto\.com$/.test(location.hostname) ? 'G-JM39ERBK8D' : '';
 
 const EEA = /^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/;
 const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } })();

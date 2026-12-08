@@ -131,12 +131,23 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 let installEvt = null;
-const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-function showInstallButtons(show) { document.querySelectorAll('[data-install]').forEach(b => b.hidden = !show); }
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; showInstallButtons(true); });
-window.addEventListener('appinstalled', () => { installEvt = null; showInstallButtons(false); });
-document.addEventListener('DOMContentLoaded', () => showInstallButtons(!standalone()));
-if (document.readyState !== 'loading') showInstallButtons(!standalone());
+// Hide "Install" inside the installed app (any app display mode), and in the browser once installed.
+const APP_MODES = ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'];
+const inApp = () => APP_MODES.some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true ||
+  document.referrer.startsWith('android-app://') || /[?&]source=pwa\b/.test(location.search);
+const appKey = () => 'pf-installed:' + (document.querySelector('link[rel=manifest]')?.getAttribute('href') || 'manifest.json');
+if (inApp()) { try { sessionStorage.setItem('pf-app', '1'); localStorage.setItem(appKey(), '1'); } catch {} }
+const isInstalled = () => { try { return inApp() || sessionStorage.getItem('pf-app') === '1' || localStorage.getItem(appKey()) === '1'; } catch { return inApp(); } };
+function showInstallButtons(show) { document.querySelectorAll('[data-install]').forEach(b => b.hidden = !show || isInstalled()); }
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); installEvt = e;
+  try { localStorage.removeItem(appKey()); } catch {}  // the browser offers install again, so it was uninstalled
+  showInstallButtons(true);
+});
+window.addEventListener('appinstalled', () => { installEvt = null; try { localStorage.setItem(appKey(), '1'); } catch {} showInstallButtons(false); window.pfTrack?.('app_installed', { page: location.pathname }); });
+APP_MODES.forEach(m => matchMedia(`(display-mode: ${m})`).addEventListener?.('change', () => showInstallButtons(!inApp())));
+document.addEventListener('DOMContentLoaded', () => showInstallButtons(true));
+if (document.readyState !== 'loading') showInstallButtons(true);
 
 function installHelp() {
   const ua = navigator.userAgent;
@@ -156,6 +167,7 @@ function installHelp() {
 }
 document.addEventListener('click', async e => {
   if (!e.target.closest('[data-install]')) return;
+  window.pfTrack?.('install_click', { page: location.pathname });
   if (installEvt) {
     const ev = installEvt; installEvt = null;
     ev.prompt();

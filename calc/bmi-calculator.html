@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMI Calculator – Body Mass Index for Adults, kg/cm or lb/ft | PDFfoto</title>
+<meta name="description" content="Free BMI calculator for adults. Enter height and weight in metric or imperial units to see your body mass index and WHO weight category.">
+<link rel="canonical" href="https://pdffoto.com/calc/bmi-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="calc/bmi-calculator.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is BMI calculated?", "acceptedAnswer": {"@type": "Answer", "text": "BMI = weight in kilograms ÷ (height in metres)². For example, 65 kg and 1.70 m gives 65 ÷ 2.89 = 22.5."}}, {"@type": "Question", "name": "What is a healthy BMI?", "acceptedAnswer": {"@type": "Answer", "text": "For adults, the WHO classes 18.5 to 24.9 as a healthy weight. BMI is a screening number, not a diagnosis."}}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "BMI Calculator", "url": "https://pdffoto.com/calc/bmi-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser); installable on Windows, macOS, ChromeOS, Android and iOS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/calc/bmi-calculator.html">
+<meta property="og:title" content="BMI Calculator – Body Mass Index for Adults, kg/cm or lb/ft | PDFfoto">
+<meta property="og:description" content="Free BMI calculator for adults. Enter height and weight in metric or imperial units to see your body mass index and WHO weight category.">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BMI Calculator – Body Mass Index for Adults, kg/cm or lb/ft | PDFfoto">
+<meta name="twitter:description" content="Free BMI calculator for adults. Enter height and weight in metric or imperial units to see your body mass index and WHO weight category.">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
+  <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a><a href="remove-objects.html">Remove Objects</a></div></details>
+  <details class="menu"><summary>PDF tools</summary><div><a href="jpg-to-pdf.html">JPG to PDF</a><a href="word-to-pdf.html">Word to PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a><a href="merge-pdf.html">Merge PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="split-pdf.html">Split PDF</a><a href="sign-pdf.html">Sign PDF</a><a href="organize-pdf.html">Organize PDF</a><a href="rotate-pdf.html">Rotate PDF</a><a href="add-page-numbers-pdf.html">Add Page Numbers</a><a href="watermark-pdf.html">Add Watermark</a><a href="pdf-to-text.html">PDF to Text</a></div></details>
+  <details class="menu"><summary>Calculators</summary><div><a href="calc/percentage-calculator.html">Percentage</a><a href="calc/age-calculator.html">Age</a><a href="calc/days-between-dates.html">Days Between Dates</a><a href="calc/bmi-calculator.html">BMI</a><a href="calc/loan-calculator.html">Loan &amp; Mortgage</a><a href="calc/compound-interest-calculator.html">Compound Interest</a><a href="calc/discount-calculator.html">Discount</a><a href="calc/tip-calculator.html">Tip &amp; Split Bill</a><a href="calc/hours-calculator.html">Work Hours</a><a href="calc/">All calculators</a></div></details>
+  <a class="link" href="my-files.html">My Files</a>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install calculator</button>
+</nav></header>
+<main>
+  <p class="center"><span class="badge">🧮 Free · works offline · install it as an app</span></p>
+  <h1>BMI Calculator</h1>
+  <p class="sub">Body mass index for adults, in metric or imperial units.</p>
+  <div class="panel calc" id="calc">
+    <div class="row"><label class="opt">Units<select id="unit" style="font-size:16px;padding:9px;border-radius:9px"><option value="m">Metric (cm, kg)</option><option value="i">Imperial (ft, in, lb)</option></select></label></div>
+  <div class="row" id="metric"><label class="opt">Height (cm)<input type="number" inputmode="decimal" id="cm" value="170" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label><label class="opt">Weight (kg)<input type="number" inputmode="decimal" id="kg" value="65" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label></div>
+  <div class="row" id="imp" hidden><label class="opt">Height (ft)<input type="number" inputmode="decimal" id="ft" value="5" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label><label class="opt">(in)<input type="number" inputmode="decimal" id="inch" value="7" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label><label class="opt">Weight (lb)<input type="number" inputmode="decimal" id="lb" value="145" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label></div>
+  <div class="result" id="out"></div>
+  </div>
+  <div class="install-card" data-install hidden>
+    <div><b>💻 Put this calculator on your computer or phone</b><br><span>Opens in its own window like an app, works offline, free.</span></div>
+    <button class="btn small" type="button">⬇ Install BMI calculator</button>
+  </div>
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+  <section class="content">
+    <h2>How to use the bmi calculator</h2>
+    <ol><li>Choose metric or imperial units.</li><li>Enter your height and weight.</li><li>Read your BMI, its WHO category and the healthy weight range for your height.</li></ol>
+    <h2>FAQ</h2><h3>How is BMI calculated?</h3><p>BMI = weight in kilograms ÷ (height in metres)². For example, 65 kg and 1.70 m gives 65 ÷ 2.89 = 22.5.</p><h3>What is a healthy BMI?</h3><p>For adults, the WHO classes 18.5 to 24.9 as a healthy weight. BMI is a screening number, not a diagnosis.</p>
+    <h2>More free calculators</h2><p><a href="calc/percentage-calculator.html">Percentage Calculator</a> · <a href="calc/age-calculator.html">Age Calculator</a> · <a href="calc/days-between-dates.html">Days Between Dates Calculator</a> · <a href="calc/loan-calculator.html">Loan & Mortgage Calculator</a> · <a href="calc/compound-interest-calculator.html">Compound Interest Calculator</a> · <a href="calc/discount-calculator.html">Discount Calculator</a> · <a href="calc/tip-calculator.html">Tip & Split Bill Calculator</a> · <a href="calc/hours-calculator.html">Work Hours Calculator</a></p>
+  </section>
+</main>
+<footer>© PDFfoto · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> ·
+Photo specs based on <a href="https://github.com/BlondDev-Art/passport-photo-specs">passport-photo-specs</a> (MIT) with our corrections</footer>
+<script type="module">
+import { track } from './assets/common.js';
+const $ = id => document.getElementById(id);
+const fmt = x => (Math.round(x * 100) / 100).toLocaleString(undefined, { maximumFractionDigits: 2 });
+const KEY = 'calc:bmi-calculator';
+function calc(){
+  const imp=$('unit').value==='i'; $('metric').hidden=imp; $('imp').hidden=!imp;
+  const m=imp?((+$('ft').value||0)*12+(+$('inch').value||0))*0.0254:(+$('cm').value)/100;
+  const kg=imp?(+$('lb').value)*0.45359237:+$('kg').value;
+  const bmi=kg/(m*m); if(!isFinite(bmi)||bmi<=0){$('out').innerHTML='';return;}
+  const cat=bmi<18.5?['Underweight','#2e90fa']:bmi<25?['Healthy weight','#12b76a']:bmi<30?['Overweight','#f79009']:['Obesity','#f04438'];
+  const lo=18.5*m*m, hi=24.9*m*m, f=x=>imp?fmt(x/0.45359237)+' lb':fmt(x)+' kg';
+  $('out').innerHTML=`<p class="big">BMI ${bmi.toFixed(1)} · <span style="color:${cat[1]}">${cat[0]}</span></p>
+   <div class="kv"><span>Healthy weight range for your height</span><b>${f(lo)} – ${f(hi)}</b></div>
+   <p class="hint">WHO adult categories: under 18.5 underweight · 18.5–24.9 healthy · 25–29.9 overweight · 30+ obesity. BMI does not account for muscle, age or sex and is not a diagnosis; for children and teens, ask a doctor about BMI-for-age charts.</p>`;
+}
+try { const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const [k, v] of Object.entries(saved)) { const el = $(k); if (el) el.type === 'checkbox' ? el.checked = v : el.value = v; } } catch {}
+let used = false;
+function run() {
+  calc();
+  try { const s = {}; document.querySelectorAll('#calc input, #calc select').forEach(el => { if (el.id) s[el.id] = el.type === 'checkbox' ? el.checked : el.value; }); localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
+}
+$('calc').addEventListener('input', () => { run(); if (!used) { used = true; track('calculator', { name: 'bmi-calculator' }); } });
+$('calc').addEventListener('change', run);
+run();
+</script>
+</body>
+</html>

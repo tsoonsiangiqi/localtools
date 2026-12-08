@@ -35,8 +35,9 @@
 <header><nav class="nav">
   <a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
   <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
-  <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a></div></details>
-  <details class="menu"><summary>PDF tools</summary><div><a href="jpg-to-pdf.html">JPG to PDF</a><a href="word-to-pdf.html">Word to PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a><a href="merge-pdf.html">Merge PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="split-pdf.html">Split PDF</a></div></details>
+  <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a><a href="remove-objects.html">Remove Objects</a></div></details>
+  <details class="menu"><summary>PDF tools</summary><div><a href="jpg-to-pdf.html">JPG to PDF</a><a href="word-to-pdf.html">Word to PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a><a href="merge-pdf.html">Merge PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="split-pdf.html">Split PDF</a><a href="sign-pdf.html">Sign PDF</a><a href="organize-pdf.html">Organize PDF</a><a href="rotate-pdf.html">Rotate PDF</a><a href="add-page-numbers-pdf.html">Add Page Numbers</a><a href="watermark-pdf.html">Add Watermark</a><a href="pdf-to-text.html">PDF to Text</a></div></details>
+  <details class="menu"><summary>Calculators</summary><div><a href="calc/percentage-calculator.html">Percentage</a><a href="calc/age-calculator.html">Age</a><a href="calc/days-between-dates.html">Days Between Dates</a><a href="calc/bmi-calculator.html">BMI</a><a href="calc/loan-calculator.html">Loan &amp; Mortgage</a><a href="calc/compound-interest-calculator.html">Compound Interest</a><a href="calc/discount-calculator.html">Discount</a><a href="calc/tip-calculator.html">Tip &amp; Split Bill</a><a href="calc/hours-calculator.html">Work Hours</a><a href="calc/">All calculators</a></div></details>
   <a class="link" href="my-files.html">My Files</a>
   <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install app</button>
 </nav></header>
@@ -44,13 +45,13 @@
   <p class="center"><span class="badge">🔒 Converted on your device · nothing uploaded</span></p>
   <h1>PDF to JPG</h1>
   <p class="sub">Turn every PDF page into a high-quality JPG or PNG image. Free and private.</p>
+  <div class="panel row" style="justify-content:center;margin-bottom:16px"><label class="opt">Format <select id="fmt"><option value="jpg">JPG</option><option value="png">PNG</option></select></label>
+    <label class="opt">Quality <select id="dpi"><option value="96">Standard (96 DPI)</option><option value="150" selected>High (150 DPI)</option><option value="300">Print (300 DPI)</option></select></label></div>
   <div class="drop" id="drop">
     <strong>Drop a PDF here or click to choose</strong>
     <span style="color:var(--muted)">Works offline after the first visit</span>
   </div>
   <input type="file" id="file" accept="application/pdf,.pdf" hidden>
-  <div class="panel row" style="justify-content:center;margin-top:16px"><label class="opt">Format <select id="fmt"><option value="jpg">JPG</option><option value="png">PNG</option></select></label>
-    <label class="opt">Quality <select id="dpi"><option value="96">Standard (96 DPI)</option><option value="150" selected>High (150 DPI)</option><option value="300">Print (300 DPI)</option></select></label></div>
   <div class="panel" id="work" hidden>
     <div class="status" id="status"></div>
     <div class="bar"><i id="bar"></i></div>
@@ -62,7 +63,7 @@
     <h2>How to pdf to jpg online</h2>
     <ol><li>Drop your PDF into the box above.</li><li>Choose JPG or PNG and the image quality (150 DPI suits most uses; 300 DPI for printing).</li><li>Download each page, or all pages at once as a ZIP.</li></ol>
     <h2>FAQ</h2><h3>How do I convert a PDF to JPG?</h3><p>Drop the PDF on this page, choose JPG and quality, then download the images. Each page becomes one image.</p><h3>Is it free and private?</h3><p>Yes. The conversion runs inside your browser, so your PDF is never uploaded, and there is no sign-up or watermark.</p><h3>Can I convert PDF to PNG?</h3><p>Yes, choose PNG as the format. PNG is lossless and best for text and diagrams.</p><h3>Does it work with scanned PDFs?</h3><p>Yes. Scanned pages are rendered as images just like any other page.</p>
-    <h2>More PDF tools</h2><p><a href="split-pdf.html">Split PDF</a> · <a href="compress-pdf.html">Compress PDF</a> · <a href="word-to-pdf.html">Word to PDF</a> · <a href="merge-pdf.html">Merge PDF</a> · <a href="jpg-to-pdf.html">JPG to PDF</a></p>
+    <h2>More PDF tools</h2><p><a href="split-pdf.html">Split PDF</a> · <a href="compress-pdf.html">Compress PDF</a> · <a href="word-to-pdf.html">Word to PDF</a> · <a href="rotate-pdf.html">Rotate PDF</a> · <a href="organize-pdf.html">Organize PDF</a> · <a href="add-page-numbers-pdf.html">Add Page Numbers to PDF</a> · <a href="watermark-pdf.html">Add Watermark to PDF</a> · <a href="sign-pdf.html">Sign PDF</a> · <a href="pdf-to-text.html">PDF to Text</a> · <a href="merge-pdf.html">Merge PDF</a> · <a href="jpg-to-pdf.html">JPG to PDF</a></p>
   </section>
 </main>
 <footer>© PDFfoto · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> ·

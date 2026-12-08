@@ -54,6 +54,7 @@ page = f'''<!DOCTYPE html>
     <a class="card" href="id-photo.html" style="border-color:var(--brand)"><div class="ic">🪪</div><h3>Passport &amp; ID Photo</h3><p>103 countries, 276 documents. Official size, background and print sheet set automatically.</p></a>
     <a class="card" href="image-converter.html"><div class="ic">🔄</div><h3>Image Converter</h3><p>HEIC (iPhone), WebP, AVIF, PNG, JPG, TIFF, GIF, BMP, SVG, ICO, PDF.</p></a>
     <a class="card" href="remove-background.html"><div class="ic">✂️</div><h3>Remove Background</h3><p>AI cut-out to transparent PNG or white / blue / red background.</p></a>
+    <a class="card" href="remove-objects.html"><div class="ic">🪄</div><h3>Remove Objects</h3><p>Paint over people, wires or spots in your photo — AI erases them.</p></a>
     <a class="card" href="jpg-to-pdf.html"><div class="ic">📄</div><h3>JPG to PDF</h3><p>Photos, scans and iPhone HEIC to one PDF. Reorder, rotate, A4 or Letter.</p></a>
     <a class="card" href="word-to-pdf.html"><div class="ic">📝</div><h3>Word to PDF</h3><p>Convert DOCX to PDF in your browser. Nothing uploaded.</p></a>
     <a class="card" href="compress-image.html"><div class="ic">🗜️</div><h3>Compress Image</h3><p>Shrink JPG, PNG and WebP up to 90%, in bulk.</p></a>
@@ -61,8 +62,17 @@ page = f'''<!DOCTYPE html>
     <a class="card" href="pdf-to-jpg.html"><div class="ic">🖼️</div><h3>PDF to JPG</h3><p>Turn every PDF page into a JPG or PNG image.</p></a>
     <a class="card" href="compress-pdf.html"><div class="ic">📉</div><h3>Compress PDF</h3><p>Shrink large PDFs for email and upload forms.</p></a>
     <a class="card" href="split-pdf.html"><div class="ic">✂️</div><h3>Split PDF</h3><p>Split into pages or extract page ranges.</p></a>
+    <a class="card" href="sign-pdf.html"><div class="ic">✍️</div><h3>Sign PDF</h3><p>Draw or type your signature and place it on any page.</p></a>
+    <a class="card" href="organize-pdf.html"><div class="ic">🗂️</div><h3>Organize PDF</h3><p>Reorder, delete and rotate pages by drag and drop.</p></a>
+    <a class="card" href="watermark-pdf.html"><div class="ic">💧</div><h3>Add Watermark</h3><p>Stamp CONFIDENTIAL, DRAFT or your text on every page.</p></a>
+    <a class="card" href="add-page-numbers-pdf.html"><div class="ic">🔢</div><h3>Add Page Numbers</h3><p>1, Page 1, Page 1 of 10 — top or bottom.</p></a>
+    <a class="card" href="rotate-pdf.html"><div class="ic">🔃</div><h3>Rotate PDF</h3><p>Fix sideways pages and save permanently.</p></a>
+    <a class="card" href="pdf-to-text.html"><div class="ic">🔤</div><h3>PDF to Text</h3><p>Extract the text to copy or save as .txt.</p></a>
     <a class="card" href="my-files.html"><div class="ic">🗂️</div><h3>My Files</h3><p>Your recent results, kept only on this device.</p></a>
   </div>
+
+  <h2 style="margin-top:34px">🧮 Free calculators — install any of them as an app</h2>
+  <div class="pills"><a href="calc/percentage-calculator.html">Percentage</a><a href="calc/age-calculator.html">Age</a><a href="calc/days-between-dates.html">Days between dates</a><a href="calc/bmi-calculator.html">BMI</a><a href="calc/loan-calculator.html">Loan &amp; mortgage</a><a href="calc/compound-interest-calculator.html">Compound interest</a><a href="calc/discount-calculator.html">Discount</a><a href="calc/tip-calculator.html">Tip &amp; split bill</a><a href="calc/hours-calculator.html">Work hours</a></div>
 
   <p class="center" style="margin-top:20px"><button class="btn" data-install hidden>⬇ Install {BRAND} — works offline</button></p>
   <p class="stat" id="stat"></p>

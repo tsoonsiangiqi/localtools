@@ -35,8 +35,9 @@
 <header><nav class="nav">
   <a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
   <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
-  <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a></div></details>
-  <details class="menu"><summary>PDF tools</summary><div><a href="jpg-to-pdf.html">JPG to PDF</a><a href="word-to-pdf.html">Word to PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a><a href="merge-pdf.html">Merge PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="split-pdf.html">Split PDF</a></div></details>
+  <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a><a href="remove-objects.html">Remove Objects</a></div></details>
+  <details class="menu"><summary>PDF tools</summary><div><a href="jpg-to-pdf.html">JPG to PDF</a><a href="word-to-pdf.html">Word to PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a><a href="merge-pdf.html">Merge PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="split-pdf.html">Split PDF</a><a href="sign-pdf.html">Sign PDF</a><a href="organize-pdf.html">Organize PDF</a><a href="rotate-pdf.html">Rotate PDF</a><a href="add-page-numbers-pdf.html">Add Page Numbers</a><a href="watermark-pdf.html">Add Watermark</a><a href="pdf-to-text.html">PDF to Text</a></div></details>
+  <details class="menu"><summary>Calculators</summary><div><a href="calc/percentage-calculator.html">Percentage</a><a href="calc/age-calculator.html">Age</a><a href="calc/days-between-dates.html">Days Between Dates</a><a href="calc/bmi-calculator.html">BMI</a><a href="calc/loan-calculator.html">Loan &amp; Mortgage</a><a href="calc/compound-interest-calculator.html">Compound Interest</a><a href="calc/discount-calculator.html">Discount</a><a href="calc/tip-calculator.html">Tip &amp; Split Bill</a><a href="calc/hours-calculator.html">Work Hours</a><a href="calc/">All calculators</a></div></details>
   <a class="link" href="my-files.html">My Files</a>
   <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install app</button>
 </nav></header>
@@ -44,12 +45,12 @@
   <p class="center"><span class="badge">🔒 Compressed on your device · nothing uploaded</span></p>
   <h1>Compress PDF</h1>
   <p class="sub">Shrink large PDFs for email and online forms. Choose how strong the compression should be.</p>
+  <div class="panel row" style="justify-content:center;margin-bottom:16px"><label class="opt">Compression <select id="level"><option value="150:0.75">Recommended (good quality)</option><option value="110:0.6" selected>Strong (smaller file)</option><option value="72:0.45">Extreme (smallest file)</option></select></label></div>
   <div class="drop" id="drop">
     <strong>Drop a PDF here or click to choose</strong>
     <span style="color:var(--muted)">Works offline after the first visit</span>
   </div>
   <input type="file" id="file" accept="application/pdf,.pdf" hidden>
-  <div class="panel row" style="justify-content:center;margin-top:16px"><label class="opt">Compression <select id="level"><option value="150:0.75">Recommended (good quality)</option><option value="110:0.6" selected>Strong (smaller file)</option><option value="72:0.45">Extreme (smallest file)</option></select></label></div>
   <div class="panel" id="work" hidden>
     <div class="status" id="status"></div>
     <div class="bar"><i id="bar"></i></div>
@@ -61,7 +62,7 @@
     <h2>How to compress pdf online</h2>
     <ol><li>Drop your PDF into the box above.</li><li>Pick a compression level. Strong works for most email and upload limits.</li><li>Download the smaller PDF.</li></ol>
     <h2>FAQ</h2><h3>How do I reduce the size of a PDF?</h3><p>Drop the PDF on this page, choose a compression level and download the result.</p><h3>Will the text still be selectable?</h3><p>No. To get large savings, each page is turned into an optimized image, so text cannot be selected or searched afterwards. Keep your original if you need editable text.</p><h3>Is my PDF uploaded?</h3><p>No. Compression runs in your browser, so contracts and IDs stay on your device.</p><h3>What if the file gets bigger?</h3><p>Some PDFs are already optimized. In that case we keep your original and suggest a stronger level.</p>
-    <h2>More PDF tools</h2><p><a href="pdf-to-jpg.html">PDF to JPG</a> · <a href="split-pdf.html">Split PDF</a> · <a href="word-to-pdf.html">Word to PDF</a> · <a href="merge-pdf.html">Merge PDF</a> · <a href="jpg-to-pdf.html">JPG to PDF</a></p>
+    <h2>More PDF tools</h2><p><a href="pdf-to-jpg.html">PDF to JPG</a> · <a href="split-pdf.html">Split PDF</a> · <a href="word-to-pdf.html">Word to PDF</a> · <a href="rotate-pdf.html">Rotate PDF</a> · <a href="organize-pdf.html">Organize PDF</a> · <a href="add-page-numbers-pdf.html">Add Page Numbers to PDF</a> · <a href="watermark-pdf.html">Add Watermark to PDF</a> · <a href="sign-pdf.html">Sign PDF</a> · <a href="pdf-to-text.html">PDF to Text</a> · <a href="merge-pdf.html">Merge PDF</a> · <a href="jpg-to-pdf.html">JPG to PDF</a></p>
   </section>
 </main>
 <footer>© PDFfoto · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> ·

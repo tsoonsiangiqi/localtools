@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan Calculator – Monthly Payment, Mortgage &amp; Car Loan, Free | PDFfoto</title>
+<meta name="description" content="Free loan and mortgage calculator: monthly payment, total interest and a year-by-year amortization schedule for home, car and personal loans.">
+<link rel="canonical" href="https://pdffoto.com/calc/loan-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="calc/loan-calculator.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is a monthly loan payment calculated?", "acceptedAnswer": {"@type": "Answer", "text": "For a fixed-rate loan, payment = P × r ÷ (1 − (1 + r)^−n), where P is the amount, r the monthly rate and n the number of months."}}, {"@type": "Question", "name": "Does it work for mortgages and car loans?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for any fixed-rate loan repaid in equal monthly instalments. Fees, insurance and taxes are not included."}}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Loan & Mortgage Calculator", "url": "https://pdffoto.com/calc/loan-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser); installable on Windows, macOS, ChromeOS, Android and iOS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/calc/loan-calculator.html">
+<meta property="og:title" content="Loan Calculator – Monthly Payment, Mortgage &amp; Car Loan, Free | PDFfoto">
+<meta property="og:description" content="Free loan and mortgage calculator: monthly payment, total interest and a year-by-year amortization schedule for home, car and personal loans.">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Loan Calculator – Monthly Payment, Mortgage &amp; Car Loan, Free | PDFfoto">
+<meta name="twitter:description" content="Free loan and mortgage calculator: monthly payment, total interest and a year-by-year amortization schedule for home, car and personal loans.">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
+  <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a><a href="remove-objects.html">Remove Objects</a></div></details>
+  <details class="menu"><summary>PDF tools</summary><div><a href="jpg-to-pdf.html">JPG to PDF</a><a href="word-to-pdf.html">Word to PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a><a href="merge-pdf.html">Merge PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="split-pdf.html">Split PDF</a><a href="sign-pdf.html">Sign PDF</a><a href="organize-pdf.html">Organize PDF</a><a href="rotate-pdf.html">Rotate PDF</a><a href="add-page-numbers-pdf.html">Add Page Numbers</a><a href="watermark-pdf.html">Add Watermark</a><a href="pdf-to-text.html">PDF to Text</a></div></details>
+  <details class="menu"><summary>Calculators</summary><div><a href="calc/percentage-calculator.html">Percentage</a><a href="calc/age-calculator.html">Age</a><a href="calc/days-between-dates.html">Days Between Dates</a><a href="calc/bmi-calculator.html">BMI</a><a href="calc/loan-calculator.html">Loan &amp; Mortgage</a><a href="calc/compound-interest-calculator.html">Compound Interest</a><a href="calc/discount-calculator.html">Discount</a><a href="calc/tip-calculator.html">Tip &amp; Split Bill</a><a href="calc/hours-calculator.html">Work Hours</a><a href="calc/">All calculators</a></div></details>
+  <a class="link" href="my-files.html">My Files</a>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install calculator</button>
+</nav></header>
+<main>
+  <p class="center"><span class="badge">🧮 Free · works offline · install it as an app</span></p>
+  <h1>Loan & Mortgage Calculator</h1>
+  <p class="sub">Monthly payment, total interest and a yearly schedule for any loan.</p>
+  <div class="panel calc" id="calc">
+    <div class="row"><label class="opt">Loan amount<input type="number" inputmode="decimal" id="amt" value="300000" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label><label class="opt">Interest rate (% per year)<input type="number" inputmode="decimal" id="rate" value="4.5" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label><label class="opt">Term (years)<input type="number" inputmode="decimal" id="yrs" value="30" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label></div>
+  <div class="result" id="out"></div>
+  </div>
+  <div class="install-card" data-install hidden>
+    <div><b>💻 Put this calculator on your computer or phone</b><br><span>Opens in its own window like an app, works offline, free.</span></div>
+    <button class="btn small" type="button">⬇ Install Loan calculator</button>
+  </div>
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+  <section class="content">
+    <h2>How to use the loan & mortgage calculator</h2>
+    <ol><li>Enter the loan amount, yearly interest rate and term.</li><li>See the monthly payment and the total interest.</li><li>Open the schedule to see how the balance falls each year.</li></ol>
+    <h2>FAQ</h2><h3>How is a monthly loan payment calculated?</h3><p>For a fixed-rate loan, payment = P × r ÷ (1 − (1 + r)^−n), where P is the amount, r the monthly rate and n the number of months.</p><h3>Does it work for mortgages and car loans?</h3><p>Yes, for any fixed-rate loan repaid in equal monthly instalments. Fees, insurance and taxes are not included.</p>
+    <h2>More free calculators</h2><p><a href="calc/percentage-calculator.html">Percentage Calculator</a> · <a href="calc/age-calculator.html">Age Calculator</a> · <a href="calc/days-between-dates.html">Days Between Dates Calculator</a> · <a href="calc/bmi-calculator.html">BMI Calculator</a> · <a href="calc/compound-interest-calculator.html">Compound Interest Calculator</a> · <a href="calc/discount-calculator.html">Discount Calculator</a> · <a href="calc/tip-calculator.html">Tip & Split Bill Calculator</a> · <a href="calc/hours-calculator.html">Work Hours Calculator</a></p>
+  </section>
+</main>
+<footer>© PDFfoto · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> ·
+Photo specs based on <a href="https://github.com/BlondDev-Art/passport-photo-specs">passport-photo-specs</a> (MIT) with our corrections</footer>
+<script type="module">
+import { track } from './assets/common.js';
+const $ = id => document.getElementById(id);
+const fmt = x => (Math.round(x * 100) / 100).toLocaleString(undefined, { maximumFractionDigits: 2 });
+const KEY = 'calc:loan-calculator';
+function calc(){
+  const P=+$('amt').value, r=(+$('rate').value)/1200, n=Math.round((+$('yrs').value)*12);
+  if(!(P>0&&n>0)){$('out').innerHTML='';return;}
+  const pay=r?P*r/(1-Math.pow(1+r,-n)):P/n; let bal=P, rows='', yi=0, yp=0;
+  for(let k=1;k<=n;k++){const i=bal*r, p=pay-i; bal=Math.max(0,bal-p); yi+=i; yp+=p;
+    if(k%12===0||k===n){rows+=`<tr><td>${Math.ceil(k/12)}</td><td>${fmt(yp)}</td><td>${fmt(yi)}</td><td>${fmt(bal)}</td></tr>`; yi=yp=0;}}
+  $('out').innerHTML=`<p class="big">${fmt(pay)} per month</p><div class="kv"><span>Total paid</span><b>${fmt(pay*n)}</b><span>Total interest</span><b>${fmt(pay*n-P)}</b></div>
+   <details style="margin-top:10px"><summary>Year-by-year schedule</summary><table class="tbl"><tr><th>Year</th><th>Principal</th><th>Interest</th><th>Balance</th></tr>${rows}</table></details>
+   <p class="hint">Estimate only, for a fixed-rate loan with equal monthly payments. Fees, insurance and taxes are not included; your lender's figures are final.</p>`;
+}
+try { const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const [k, v] of Object.entries(saved)) { const el = $(k); if (el) el.type === 'checkbox' ? el.checked = v : el.value = v; } } catch {}
+let used = false;
+function run() {
+  calc();
+  try { const s = {}; document.querySelectorAll('#calc input, #calc select').forEach(el => { if (el.id) s[el.id] = el.type === 'checkbox' ? el.checked : el.value; }); localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
+}
+$('calc').addEventListener('input', () => { run(); if (!used) { used = true; track('calculator', { name: 'loan-calculator' }); } });
+$('calc').addEventListener('change', run);
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discount Calculator – Sale Price, % Off and Tax, Free | PDFfoto</title>
+<meta name="description" content="Free discount calculator: find the sale price after a percentage off, how much you save, with an optional second discount and sales tax/GST.">
+<link rel="canonical" href="https://pdffoto.com/calc/discount-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="calc/discount-calculator.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate a discount?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the price by (1 − discount ÷ 100). 25% off 120 is 120 × 0.75 = 90."}}, {"@type": "Question", "name": "Are two discounts added together?", "acceptedAnswer": {"@type": "Answer", "text": "No. Stacked discounts apply one after another: 25% then 10% off is 32.5% off in total."}}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Discount Calculator", "url": "https://pdffoto.com/calc/discount-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser); installable on Windows, macOS, ChromeOS, Android and iOS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/calc/discount-calculator.html">
+<meta property="og:title" content="Discount Calculator – Sale Price, % Off and Tax, Free | PDFfoto">
+<meta property="og:description" content="Free discount calculator: find the sale price after a percentage off, how much you save, with an optional second discount and sales tax/GST.">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Discount Calculator – Sale Price, % Off and Tax, Free | PDFfoto">
+<meta name="twitter:description" content="Free discount calculator: find the sale price after a percentage off, how much you save, with an optional second discount and sales tax/GST.">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
+  <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a><a href="remove-objects.html">Remove Objects</a></div></details>
+  <details class="menu"><summary>PDF tools</summary><div><a href="jpg-to-pdf.html">JPG to PDF</a><a href="word-to-pdf.html">Word to PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a><a href="merge-pdf.html">Merge PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="split-pdf.html">Split PDF</a><a href="sign-pdf.html">Sign PDF</a><a href="organize-pdf.html">Organize PDF</a><a href="rotate-pdf.html">Rotate PDF</a><a href="add-page-numbers-pdf.html">Add Page Numbers</a><a href="watermark-pdf.html">Add Watermark</a><a href="pdf-to-text.html">PDF to Text</a></div></details>
+  <details class="menu"><summary>Calculators</summary><div><a href="calc/percentage-calculator.html">Percentage</a><a href="calc/age-calculator.html">Age</a><a href="calc/days-between-dates.html">Days Between Dates</a><a href="calc/bmi-calculator.html">BMI</a><a href="calc/loan-calculator.html">Loan &amp; Mortgage</a><a href="calc/compound-interest-calculator.html">Compound Interest</a><a href="calc/discount-calculator.html">Discount</a><a href="calc/tip-calculator.html">Tip &amp; Split Bill</a><a href="calc/hours-calculator.html">Work Hours</a><a href="calc/">All calculators</a></div></details>
+  <a class="link" href="my-files.html">My Files</a>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install calculator</button>
+</nav></header>
+<main>
+  <p class="center"><span class="badge">🧮 Free · works offline · install it as an app</span></p>
+  <h1>Discount Calculator</h1>
+  <p class="sub">Sale price after % off, with an optional extra discount and tax.</p>
+  <div class="panel calc" id="calc">
+    <div class="row"><label class="opt">Original price<input type="number" inputmode="decimal" id="pr" value="120" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label><label class="opt">Discount (%)<input type="number" inputmode="decimal" id="d1" value="25" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label><label class="opt">Extra discount (%)<input type="number" inputmode="decimal" id="d2" value="" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label><label class="opt">Tax / GST (%)<input type="number" inputmode="decimal" id="tx" value="" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label></div><div class="result" id="out"></div>
+  </div>
+  <div class="install-card" data-install hidden>
+    <div><b>💻 Put this calculator on your computer or phone</b><br><span>Opens in its own window like an app, works offline, free.</span></div>
+    <button class="btn small" type="button">⬇ Install Discount calculator</button>
+  </div>
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+  <section class="content">
+    <h2>How to use the discount calculator</h2>
+    <ol><li>Enter the original price and the discount.</li><li>Add an extra discount or tax if needed.</li><li>See the final price and how much you save.</li></ol>
+    <h2>FAQ</h2><h3>How do I calculate a discount?</h3><p>Multiply the price by (1 − discount ÷ 100). 25% off 120 is 120 × 0.75 = 90.</p><h3>Are two discounts added together?</h3><p>No. Stacked discounts apply one after another: 25% then 10% off is 32.5% off in total.</p>
+    <h2>More free calculators</h2><p><a href="calc/percentage-calculator.html">Percentage Calculator</a> · <a href="calc/age-calculator.html">Age Calculator</a> · <a href="calc/days-between-dates.html">Days Between Dates Calculator</a> · <a href="calc/bmi-calculator.html">BMI Calculator</a> · <a href="calc/loan-calculator.html">Loan & Mortgage Calculator</a> · <a href="calc/compound-interest-calculator.html">Compound Interest Calculator</a> · <a href="calc/tip-calculator.html">Tip & Split Bill Calculator</a> · <a href="calc/hours-calculator.html">Work Hours Calculator</a></p>
+  </section>
+</main>
+<footer>© PDFfoto · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> ·
+Photo specs based on <a href="https://github.com/BlondDev-Art/passport-photo-specs">passport-photo-specs</a> (MIT) with our corrections</footer>
+<script type="module">
+import { track } from './assets/common.js';
+const $ = id => document.getElementById(id);
+const fmt = x => (Math.round(x * 100) / 100).toLocaleString(undefined, { maximumFractionDigits: 2 });
+const KEY = 'calc:discount-calculator';
+function calc(){
+  const p=+$('pr').value, a=+$('d1').value||0, b=+$('d2').value||0, t=+$('tx').value||0; if(!(p>0)){$('out').innerHTML='';return;}
+  const sale=p*(1-a/100)*(1-b/100), fin=sale*(1+t/100);
+  $('out').innerHTML=`<p class="big">${fmt(fin)}</p><div class="kv"><span>Price after discount</span><b>${fmt(sale)}</b><span>You save</span><b>${fmt(p-sale)} (${fmt((1-sale/p)*100)}%)</b>${t?`<span>Tax added</span><b>${fmt(fin-sale)}</b>`:''}</div>
+   ${b?'<p class="hint">Two discounts are applied one after the other, so 25% + 10% off is 32.5% off, not 35%.</p>':''}`;
+}
+try { const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const [k, v] of Object.entries(saved)) { const el = $(k); if (el) el.type === 'checkbox' ? el.checked = v : el.value = v; } } catch {}
+let used = false;
+function run() {
+  calc();
+  try { const s = {}; document.querySelectorAll('#calc input, #calc select').forEach(el => { if (el.id) s[el.id] = el.type === 'checkbox' ? el.checked : el.value; }); localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
+}
+$('calc').addEventListener('input', () => { run(); if (!used) { used = true; track('calculator', { name: 'discount-calculator' }); } });
+$('calc').addEventListener('change', run);
+run();
+</script>
+</body>
+</html>

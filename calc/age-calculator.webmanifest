@@ -1,0 +1,23 @@
+{
+ "id": "/calc/age-calculator",
+ "name": "Age Calculator – PDFfoto",
+ "short_name": "Age",
+ "start_url": "age-calculator.html?source=pwa",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f7f8fb",
+ "theme_color": "#4f46e5",
+ "icons": [
+  {
+   "src": "../icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "../icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
