@@ -35,10 +35,26 @@ async function getSession(onProgress) {
   try { return await loading; } finally { loading = null; }
 }
 
-// MI-GAN generator: input [1,4,512,512] = [mask − 0.5, image × mask], image in [−1, 1], mask 1 = keep, 0 = fill.
+// Two export styles exist: the bare generator (one float input [1,4,512,512] = [mask − 0.5, image × mask], values in
+// [−1, 1], mask 1 = keep) and the "pipeline" export (uint8 inputs `image` [1,3,H,W] and `mask` [1,1,H,W], uint8 output).
+export let HOLE = 0;          // pipeline mask value meaning "fill this pixel" (the other value, 255 − HOLE, means keep)
+export const setHole = v => { HOLE = v; };
 async function inpaint512(rgba, mask) {         // rgba: Uint8ClampedArray S*S*4, mask: Uint8Array S*S (1 = fill)
   const s = await getSession();
-  const x = new Float32Array(4 * S * S), N = S * S;
+  const N = S * S, res = new Uint8ClampedArray(N * 4);
+  if (s.inputNames.includes('mask')) {
+    const im = new Uint8Array(3 * N), mk = new Uint8Array(N);
+    for (let i = 0; i < N; i++) { im[i] = rgba[i * 4]; im[N + i] = rgba[i * 4 + 1]; im[2 * N + i] = rgba[i * 4 + 2]; mk[i] = mask[i] ? HOLE : 255 - HOLE; }
+    const imgName = s.inputNames.find(n => n !== 'mask');
+    const outT = (await s.run({ [imgName]: new ort.Tensor('uint8', im, [1, 3, S, S]), mask: new ort.Tensor('uint8', mk, [1, 1, S, S]) }))[s.outputNames[0]];
+    const o = outT.data, f = outT.type === 'float32';
+    for (let i = 0; i < N; i++) {
+      const g = v => f ? (v <= 1.001 && v >= -1.001 ? (v + 1) * 127.5 : v) : v;
+      res[i * 4] = g(o[i]); res[i * 4 + 1] = g(o[N + i]); res[i * 4 + 2] = g(o[2 * N + i]); res[i * 4 + 3] = 255;
+    }
+    return res;
+  }
+  const x = new Float32Array(4 * N);
   for (let i = 0; i < N; i++) {
     const keep = mask[i] ? 0 : 1;
     x[i] = keep - 0.5;
@@ -46,9 +62,7 @@ async function inpaint512(rgba, mask) {         // rgba: Uint8ClampedArray S*S*4
     x[2 * N + i] = (rgba[i * 4 + 1] / 127.5 - 1) * keep;
     x[3 * N + i] = (rgba[i * 4 + 2] / 127.5 - 1) * keep;
   }
-  const feeds = { [s.inputNames[0]]: new ort.Tensor('float32', x, [1, 4, S, S]) };
-  const out = (await s.run(feeds))[s.outputNames[0]].data;
-  const res = new Uint8ClampedArray(N * 4);
+  const out = (await s.run({ [s.inputNames[0]]: new ort.Tensor('float32', x, [1, 4, S, S]) }))[s.outputNames[0]].data;
   for (let i = 0; i < N; i++) {
     res[i * 4] = (out[i] + 1) * 127.5; res[i * 4 + 1] = (out[N + i] + 1) * 127.5; res[i * 4 + 2] = (out[2 * N + i] + 1) * 127.5; res[i * 4 + 3] = 255;
   }
@@ -169,14 +183,20 @@ export function initObjects() {
     x.fillStyle = '#2060d0'; x.fillRect(0, 0, 400, 600); x.fillStyle = '#30b040'; x.fillRect(400, 0, 400, 600);
     x.fillStyle = '#000'; x.fillRect(150, 250, 100, 100);
     const m = document.createElement('canvas'); m.width = 800; m.height = 600; const mx = m.getContext('2d'); mx.fillStyle = '#f00'; mx.fillRect(150, 250, 100, 100);
-    const t0 = performance.now();
+    const t0 = performance.now(), rep = [];
     try {
-      await getSession(); await inpaintCanvas(c, m);
-      const d = x.getImageData(170, 270, 60, 60).data; let r = 0, g = 0, b = 0;
-      for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
-      const n = d.length / 4;
-      $('status').textContent = `SELFTEST inputs=${session.inputNames} outputs=${session.outputNames} meta=${JSON.stringify(session.inputMetadata || '')} hole=rgb(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b / n)}) expect≈(32,96,208) ms=${Math.round(performance.now() - t0)}`;
-    } catch (e) { $('status').textContent = 'SELFTEST ERROR ' + (e.stack || e); }
+      await getSession();
+      rep.push(`inputs=${session.inputNames} outputs=${session.outputNames}`);
+      for (const h of [0, 255]) {
+        HOLE = h;
+        const c2 = document.createElement('canvas'); c2.width = 800; c2.height = 600; c2.getContext('2d').drawImage(c, 0, 0);
+        await inpaintCanvas(c2, m);
+        const d = c2.getContext('2d').getImageData(170, 270, 60, 60).data; let r = 0, g = 0, b = 0;
+        for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+        const n = d.length / 4; rep.push(`HOLE=${h}: rgb(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b / n)})`);
+      }
+      $('status').textContent = 'SELFTEST ' + rep.join(' | ') + ` expect≈(32,96,208) ms=${Math.round(performance.now() - t0)}`;
+    } catch (e) { $('status').textContent = 'SELFTEST ERROR ' + rep.join(' | ') + ' ' + (e.stack || e); }
     $('editor').hidden = false;
   })();
 }
