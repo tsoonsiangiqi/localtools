@@ -138,5 +138,9 @@ details.menu > div{max-height:75vh;overflow:auto}
 .sizer button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;line-height:1;cursor:pointer;color:var(--text)}
 .sizer button:hover{border-color:#ff2d55;color:#ff2d55}
 .sizer input{width:120px;accent-color:#ff2d55}
-.dot-preview{width:46px;height:46px;display:flex;align-items:center;justify-content:center}
+.dot-preview{width:64px;height:64px;display:flex;align-items:center;justify-content:center}
+.dot-num{font-size:13px;color:var(--muted);min-width:44px}
 .dot-preview i{display:block;border-radius:50%;background:rgba(255,45,85,.45);border:2px solid #fff;box-shadow:0 0 0 1px rgba(255,45,85,.95)}
+.brush-dot{position:absolute;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);background:rgba(255,45,85,.45);border:2px solid #fff;box-shadow:0 0 0 1px rgba(255,45,85,.95),0 1px 6px rgba(0,0,0,.3);z-index:2}
+.brush-dot[hidden]{display:none}
+.brush-dot::after{content:'';position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#fff}

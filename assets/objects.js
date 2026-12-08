@@ -143,24 +143,38 @@ export function initObjects() {
     m.beginPath(); m.moveTo(...a); m.lineTo(...b); m.stroke();
   };
   view.onpointerdown = e => { if (!img) return; $('hint').hidden = true; painting = true; last = pos(e); dab(last, last); redraw(); view.setPointerCapture(e.pointerId); };
-  // The mouse pointer itself becomes a red dot the size of the brush (a real cursor image, so no arrow is shown).
+  // The red dot is drawn by us on top of the photo (not a browser cursor image, which browsers cap at a small size),
+  // so it is always exactly the size of the brush. The normal mouse arrow is hidden over the photo.
+  let dot = $('dot');
+  if (!dot) { dot = document.createElement('div'); dot.id = 'dot'; dot.className = 'brush-dot'; view.parentElement.appendChild(dot); }
+  view.style.cursor = 'none';
+  let flashT = 0, over = false;
+  const size = () => +$('brush').value;
+  const placeDot = (x, y) => { const d = size(); dot.style.width = dot.style.height = d + 'px'; dot.style.left = x + 'px'; dot.style.top = y + 'px'; dot.hidden = false; };
   const setCursor = () => {
-    const d = Math.max(10, Math.min(120, +$('brush').value)), r = d / 2, h = Math.round(r);
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${d + 4}" height="${d + 4}"><circle cx="${r + 2}" cy="${r + 2}" r="${r}" fill="rgba(255,45,85,0.45)" stroke="white" stroke-width="2"/><circle cx="${r + 2}" cy="${r + 2}" r="${r + 1}" fill="none" stroke="rgba(255,45,85,0.95)" stroke-width="1"/><circle cx="${r + 2}" cy="${r + 2}" r="2" fill="white"/></svg>`;
-    const pv = $('dotprev'), ps = Math.min(42, d); pv.style.width = pv.style.height = ps + 'px';
-    view.style.cursor = `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${h + 2} ${h + 2}, crosshair`;
+    const d = size(), pv = $('dotprev');
+    pv.style.width = pv.style.height = Math.min(60, d) + 'px';
+    $('dotnum').textContent = d + ' px';
+    if (img && !over) {   // show the new size on the photo for a moment while the slider moves
+      const r = view.getBoundingClientRect(); placeDot(r.width / 2, r.height / 2);
+      clearTimeout(flashT); flashT = setTimeout(() => { if (!over) dot.hidden = true; }, 1200);
+    } else if (over) { dot.style.width = dot.style.height = d + 'px'; }
   };
   const setSize = v => { $('brush').value = Math.max(6, Math.min(120, v)); setCursor(); };
-  setCursor();
-  $('smaller').onclick = () => setSize(+$('brush').value - 8);
-  $('bigger').onclick = () => setSize(+$('brush').value + 8);
+  setCursor(); dot.hidden = true;
+  $('smaller').onclick = () => setSize(size() - 8);
+  $('bigger').onclick = () => setSize(size() + 8);
   document.addEventListener('keydown', e => {
-    if (!img || /input|textarea/i.test(e.target.tagName) && e.target.type !== 'range') return;
-    if (e.key === '[') setSize(+$('brush').value - 6);
-    if (e.key === ']') setSize(+$('brush').value + 6);
+    if (!img || (/input|textarea/i.test(e.target.tagName) && e.target.type !== 'range')) return;
+    if (e.key === '[') setSize(size() - 6);
+    if (e.key === ']') setSize(size() + 6);
   });
+  view.onpointerenter = e => { over = true; const r = view.getBoundingClientRect(); placeDot(e.clientX - r.left, e.clientY - r.top); };
+  view.onpointerleave = () => { over = false; dot.hidden = true; };
   view.onpointermove = e => {
-    if (!img || !painting) return;
+    if (!img) return;
+    const r = view.getBoundingClientRect(); over = true; placeDot(e.clientX - r.left, e.clientY - r.top);
+    if (!painting) return;
     const p = pos(e); dab(last, p); last = p; redraw();
   };
   view.onpointerup = () => { painting = false; };
