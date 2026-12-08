@@ -1,0 +1,182 @@
+// Remove Objects: paint over something in YOUR photo and AI fills the area in.
+// Model: MI-GAN (Picsart AI Research, MIT License) run with onnxruntime-web (MIT), entirely in the browser.
+import { setupDrop, download, baseName, track, saveHistory } from './common.js';
+
+const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
+const MODEL = 'https://huggingface.co/andraniksargsyan/migan/resolve/main/migan.onnx';
+const S = 512;                       // model resolution
+const $ = id => document.getElementById(id);
+
+let ort = null, session = null, loading = null;
+async function getSession(onProgress) {
+  if (session) return session;
+  if (loading) return loading;
+  loading = (async () => {
+    ort = await import(ORT + 'ort.min.mjs');
+    ort.env.wasm.wasmPaths = ORT;
+    if (self.crossOriginIsolated) ort.env.wasm.numThreads = Math.min(4, navigator.hardwareConcurrency || 1);
+    // Keep the model in Cache Storage so the second visit (and the installed app) starts instantly.
+    let buf;
+    const cache = 'caches' in self ? await caches.open('pf-models') : null;
+    const hit = cache && await cache.match(MODEL);
+    if (hit) buf = await hit.arrayBuffer();
+    else {
+      const r = await fetch(MODEL);
+      if (!r.ok) throw new Error('Could not download the AI model');
+      const total = +r.headers.get('content-length') || 29.5e6, reader = r.body.getReader(), parts = [];
+      let got = 0;
+      for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress?.(got / total); }
+      const blob = new Blob(parts); buf = await blob.arrayBuffer();
+      try { await cache?.put(MODEL, new Response(blob)); } catch {}
+    }
+    session = await ort.InferenceSession.create(buf, { executionProviders: ['wasm'] });
+    return session;
+  })();
+  try { return await loading; } finally { loading = null; }
+}
+
+// MI-GAN generator: input [1,4,512,512] = [mask − 0.5, image × mask], image in [−1, 1], mask 1 = keep, 0 = fill.
+async function inpaint512(rgba, mask) {         // rgba: Uint8ClampedArray S*S*4, mask: Uint8Array S*S (1 = fill)
+  const s = await getSession();
+  const x = new Float32Array(4 * S * S), N = S * S;
+  for (let i = 0; i < N; i++) {
+    const keep = mask[i] ? 0 : 1;
+    x[i] = keep - 0.5;
+    x[N + i] = (rgba[i * 4] / 127.5 - 1) * keep;
+    x[2 * N + i] = (rgba[i * 4 + 1] / 127.5 - 1) * keep;
+    x[3 * N + i] = (rgba[i * 4 + 2] / 127.5 - 1) * keep;
+  }
+  const feeds = { [s.inputNames[0]]: new ort.Tensor('float32', x, [1, 4, S, S]) };
+  const out = (await s.run(feeds))[s.outputNames[0]].data;
+  const res = new Uint8ClampedArray(N * 4);
+  for (let i = 0; i < N; i++) {
+    res[i * 4] = (out[i] + 1) * 127.5; res[i * 4 + 1] = (out[N + i] + 1) * 127.5; res[i * 4 + 2] = (out[2 * N + i] + 1) * 127.5; res[i * 4 + 3] = 255;
+  }
+  return res;
+}
+
+// Inpaint the masked area of a full-size canvas: crop a square around the mask, run at 512, paste back only the masked pixels.
+async function inpaintCanvas(img, maskCv) {
+  const W = img.width, H = img.height;
+  const md = maskCv.getContext('2d').getImageData(0, 0, W, H).data;
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (md[(y * W + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return false;
+  // Square crop with plenty of context around the mask.
+  let side = Math.max(x1 - x0, y1 - y0) * 2 + 64;
+  side = Math.max(side, Math.min(S, W, H)); side = Math.min(side, Math.max(W, H));
+  let cx = Math.round((x0 + x1) / 2 - side / 2), cy = Math.round((y0 + y1) / 2 - side / 2);
+  cx = Math.max(0, Math.min(W - side, cx)); cy = Math.max(0, Math.min(H - side, cy));
+  const cw = Math.min(side, W), ch = Math.min(side, H);
+  // Scale crop to 512 × 512.
+  const sc = document.createElement('canvas'); sc.width = sc.height = S;
+  const sx = sc.getContext('2d', { willReadFrequently: true });
+  sx.drawImage(img, cx, cy, cw, ch, 0, 0, S, S);
+  const rgba = sx.getImageData(0, 0, S, S).data;
+  const mc = document.createElement('canvas'); mc.width = mc.height = S;
+  const mx = mc.getContext('2d', { willReadFrequently: true });
+  mx.drawImage(maskCv, cx, cy, cw, ch, 0, 0, S, S);
+  const m = mx.getImageData(0, 0, S, S).data, mask = new Uint8Array(S * S);
+  for (let i = 0; i < S * S; i++) mask[i] = m[i * 4 + 3] > 10 ? 1 : 0;
+  // Grow the mask by a few pixels so object edges are fully covered.
+  const grown = mask.slice(), R = 4;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (mask[y * S + x])
+    for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const yy = y + dy, xx = x + dx; if (yy >= 0 && yy < S && xx >= 0 && xx < S) grown[yy * S + xx] = 1; }
+  const out = await inpaint512(rgba, grown);
+  // Paste back: AI pixels only where the (grown) mask is, with a soft edge.
+  const oc = document.createElement('canvas'); oc.width = oc.height = S;
+  const ox = oc.getContext('2d');
+  const od = new ImageData(out, S, S);
+  for (let i = 0; i < S * S; i++) od.data[i * 4 + 3] = grown[i] ? 255 : 0;
+  ox.putImageData(od, 0, 0);
+  const soft = document.createElement('canvas'); soft.width = cw; soft.height = ch;
+  const so = soft.getContext('2d');
+  so.filter = `blur(${Math.max(1, cw / S * 1.5)}px)`;
+  so.drawImage(oc, 0, 0, cw, ch);
+  img.getContext('2d').drawImage(soft, cx, cy);
+  return true;
+}
+
+export function initObjects() {
+  const view = $('view'), vx = view.getContext('2d');
+  let img = null, maskCv = null, history = [], name = 'photo', painting = false, last = null;
+
+  const redraw = () => {
+    vx.clearRect(0, 0, view.width, view.height);
+    vx.drawImage(img, 0, 0);
+    vx.globalAlpha = 0.5; vx.drawImage(maskCv, 0, 0); vx.globalAlpha = 1;
+  };
+  const brush = () => +$('brush').value * img.width / view.getBoundingClientRect().width;
+  const pos = e => { const r = view.getBoundingClientRect(); return [(e.clientX - r.left) * img.width / r.width, (e.clientY - r.top) * img.height / r.height]; };
+  const dab = (a, b) => {
+    const m = maskCv.getContext('2d'); m.strokeStyle = m.fillStyle = '#ff2d55'; m.lineWidth = brush(); m.lineCap = m.lineJoin = 'round';
+    m.beginPath(); m.moveTo(...a); m.lineTo(...b); m.stroke();
+  };
+  view.onpointerdown = e => { if (!img) return; painting = true; last = pos(e); dab(last, last); redraw(); view.setPointerCapture(e.pointerId); };
+  view.onpointermove = e => {
+    if (!img) return;
+    const r = view.getBoundingClientRect(), c = $('cursor');
+    c.style.width = c.style.height = $('brush').value + 'px';
+    c.style.left = (e.clientX - r.left) + 'px'; c.style.top = (e.clientY - r.top) + 'px'; c.hidden = false;
+    if (!painting) return; const p = pos(e); dab(last, p); last = p; redraw();
+  };
+  view.onpointerleave = () => { $('cursor').hidden = true; };
+  view.onpointerup = () => { painting = false; };
+
+  const status = t => { $('status').innerHTML = t; };
+  const load = async file => {
+    if (!file || !file.type.startsWith('image/')) return alert('Please choose a photo (JPG, PNG or WebP).');
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));    // keep big photos responsive
+    img = document.createElement('canvas'); img.width = Math.round(bmp.width * k); img.height = Math.round(bmp.height * k);
+    img.getContext('2d').drawImage(bmp, 0, 0, img.width, img.height);
+    maskCv = document.createElement('canvas'); maskCv.width = img.width; maskCv.height = img.height;
+    view.width = img.width; view.height = img.height; history = []; name = baseName(file.name);
+    $('editor').hidden = false; $('drop').hidden = true; redraw();
+    status('Paint over what you want to remove, then click <b>Remove</b>. Loading the AI model in the background…');
+    getSession(p => status(`Paint over what you want to remove. Downloading the AI model (first time only)… ${Math.round(p * 100)}%`))
+      .then(() => status('Ready. Paint over what you want to remove, then click <b>Remove</b>.'))
+      .catch(e => status('Could not load the AI model: ' + e.message));
+  };
+  setupDrop($('drop'), $('file'), fs => load(fs[0]));
+
+  $('clearmask').onclick = () => { maskCv.getContext('2d').clearRect(0, 0, maskCv.width, maskCv.height); redraw(); };
+  $('undo').onclick = () => {
+    if (!history.length) return;
+    img.getContext('2d').clearRect(0, 0, img.width, img.height); img.getContext('2d').drawImage(history.pop(), 0, 0); redraw();
+  };
+  $('remove').onclick = async () => {
+    $('remove').disabled = true;
+    try {
+      status('Removing… (this takes a few seconds)');
+      const snap = document.createElement('canvas'); snap.width = img.width; snap.height = img.height; snap.getContext('2d').drawImage(img, 0, 0);
+      const t0 = performance.now();
+      const done = await inpaintCanvas(img, maskCv);
+      if (!done) { status('Paint over something first.'); return; }
+      history.push(snap); if (history.length > 10) history.shift();
+      maskCv.getContext('2d').clearRect(0, 0, maskCv.width, maskCv.height); redraw();
+      status(`<span class="ok">Done</span> in ${((performance.now() - t0) / 1000).toFixed(1)} s. Paint more areas to keep cleaning, or download.`);
+      track('remove_objects');
+    } catch (e) { console.error(e); status('Something went wrong: ' + (e.message || e)); }
+    finally { $('remove').disabled = false; }
+  };
+  $('save').onclick = () => img.toBlob(b => { download(b, name + '-clean.jpg'); saveHistory(b, name + '-clean.jpg', 'Remove Objects'); }, 'image/jpeg', 0.95);
+  $('another').onclick = () => { $('editor').hidden = true; $('drop').hidden = false; img = null; };
+
+  // Self-test for development: ?selftest=1 fills a hole in a two-colour picture and reports the result.
+  if (/[?&]selftest=1/.test(location.search)) (async () => {
+    const c = document.createElement('canvas'); c.width = 800; c.height = 600; const x = c.getContext('2d');
+    x.fillStyle = '#2060d0'; x.fillRect(0, 0, 400, 600); x.fillStyle = '#30b040'; x.fillRect(400, 0, 400, 600);
+    x.fillStyle = '#000'; x.fillRect(150, 250, 100, 100);
+    const m = document.createElement('canvas'); m.width = 800; m.height = 600; const mx = m.getContext('2d'); mx.fillStyle = '#f00'; mx.fillRect(150, 250, 100, 100);
+    const t0 = performance.now();
+    try {
+      await getSession(); await inpaintCanvas(c, m);
+      const d = x.getImageData(170, 270, 60, 60).data; let r = 0, g = 0, b = 0;
+      for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+      const n = d.length / 4;
+      $('status').textContent = `SELFTEST inputs=${session.inputNames} outputs=${session.outputNames} meta=${JSON.stringify(session.inputMetadata || '')} hole=rgb(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b / n)}) expect≈(32,96,208) ms=${Math.round(performance.now() - t0)}`;
+    } catch (e) { $('status').textContent = 'SELFTEST ERROR ' + (e.stack || e); }
+    $('editor').hidden = false;
+  })();
+}

@@ -23,6 +23,7 @@ UI = [
     ('>PDF tools<', '>PDF 工具<', '>Alat PDF<', '>เครื่องมือ PDF<', '>PDF 도구<'),
     ('>Split PDF<', '>拆分 PDF<', '>Pisah PDF<', '>แยก PDF<', '>PDF 분할<'),
     ('>Compress PDF<', '>压缩 PDF<', '>Mampatkan PDF<', '>บีบอัด PDF<', '>PDF 압축<'),
+    ('>Remove Objects<', '>去除杂物<', '>Buang Objek<', '>ลบวัตถุในรูป<', '>사물 지우기<'),
     ('>Calculators<', '>计算器<', '>Kalkulator<', '>เครื่องคิดเลข<', '>계산기<'),
     ('>Sign PDF<', '>PDF 签名<', '>Tandatangan PDF<', '>เซ็น PDF<', '>PDF 서명<'),
     ('>Organize PDF<', '>整理 PDF 页面<', '>Susun PDF<', '>จัดเรียงหน้า PDF<', '>PDF 페이지 정리<'),

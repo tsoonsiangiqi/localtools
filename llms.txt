@@ -48,6 +48,9 @@
 - [Add watermark to PDF](https://pdffoto.com/watermark-pdf.html)
 - [PDF to Text](https://pdffoto.com/pdf-to-text.html)
 
+## Photo editing
+- [Remove objects from photo (AI eraser)](https://pdffoto.com/remove-objects.html)
+
 ## Calculators (installable)
 - [Percentage](https://pdffoto.com/calc/percentage-calculator.html)
 - [Age](https://pdffoto.com/calc/age-calculator.html)
