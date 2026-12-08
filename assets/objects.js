@@ -70,12 +70,28 @@ async function inpaint512(rgba, mask) {         // rgba: Uint8ClampedArray S*S*4
 }
 
 // Inpaint the masked area of a full-size canvas: crop a square around the mask, run at 512, paste back only the masked pixels.
-async function inpaintCanvas(img, maskCv) {
+// Inside each crop, every painted pixel is treated as a hole, so the AI never copies a part of the object that is still there.
+function maskBox(md, W, x0, y0, x1, y1) {   // bounding box of painted pixels inside [x0,x1)×[y0,y1)
+  let a = x1, b = y1, c = -1, d = -1;
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) if (md[(y * W + x) * 4 + 3] > 20) { if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; }
+  return c < 0 ? null : [a, b, c, d];
+}
+// Large or long strokes (e.g. a power line across the photo) are done tile by tile so each AI pass stays sharp.
+async function inpaintCanvas(img, maskCv, onStep) {
   const W = img.width, H = img.height;
   const md = maskCv.getContext('2d').getImageData(0, 0, W, H).data;
-  let x0 = W, y0 = H, x1 = -1, y1 = -1;
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (md[(y * W + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-  if (x1 < 0) return false;
+  const box = maskBox(md, W, 0, 0, W, H);
+  if (!box) return false;
+  const T = 360, [bx0, by0, bx1, by1] = box, tiles = [];
+  if (Math.max(bx1 - bx0, by1 - by0) <= T * 1.4) tiles.push(box);
+  else for (let ty = by0; ty <= by1; ty += T) for (let tx = bx0; tx <= bx1; tx += T) {
+    const b = maskBox(md, W, tx, ty, Math.min(W, tx + T), Math.min(H, ty + T)); if (b) tiles.push(b);
+  }
+  for (const [i, t] of tiles.entries()) { onStep?.(i + 1, tiles.length); await inpaintBox(img, maskCv, ...t); }
+  return true;
+}
+async function inpaintBox(img, maskCv, x0, y0, x1, y1) {
+  const W = img.width, H = img.height;
   // Square crop with plenty of context around the mask.
   let side = Math.max(x1 - x0, y1 - y0) * 2 + 64;
   side = Math.max(side, Math.min(S, W, H)); side = Math.min(side, Math.max(W, H));
@@ -165,7 +181,7 @@ export function initObjects() {
       status('Removing… (this takes a few seconds)');
       const snap = document.createElement('canvas'); snap.width = img.width; snap.height = img.height; snap.getContext('2d').drawImage(img, 0, 0);
       const t0 = performance.now();
-      const done = await inpaintCanvas(img, maskCv);
+      const done = await inpaintCanvas(img, maskCv, (i, n) => n > 1 && status(`Removing… part ${i} of ${n}`));
       if (!done) { status('Paint over something first.'); return; }
       history.push(snap); if (history.length > 10) history.shift();
       maskCv.getContext('2d').clearRect(0, 0, maskCv.width, maskCv.height); redraw();
@@ -207,11 +223,7 @@ export function initObjects() {
       const before = document.createElement('canvas'); before.width = W; before.height = H; before.getContext('2d').drawImage(sc, 0, 0);
       const mk = document.createElement('canvas'); mk.width = W; mk.height = H; const mx2 = mk.getContext('2d');
       mx2.strokeStyle = '#f00'; mx2.lineWidth = 16; mx2.beginPath(); mx2.moveTo(0, 150); mx2.quadraticCurveTo(450, 260, 900, 140); mx2.stroke();
-      // Long thin masks: process in vertical strips so each crop stays small.
-      for (let x = 0; x < W; x += 300) {
-        const part = document.createElement('canvas'); part.width = W; part.height = H; const pc = part.getContext('2d');
-        pc.drawImage(mk, x, 0, 300, H, x, 0, 300, H); await inpaintCanvas(sc, part);
-      }
+      await inpaintCanvas(sc, mk);
       const v = $('view'); v.width = W; v.height = H * 2 + 10; const vx2 = v.getContext('2d');
       vx2.drawImage(before, 0, 0); vx2.drawImage(sc, 0, H + 10);
     } catch (e) { $('status').textContent = 'SELFTEST ERROR ' + rep.join(' | ') + ' ' + (e.stack || e); }
