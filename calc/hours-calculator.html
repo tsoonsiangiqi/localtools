@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work Hours Calculator – Time Card with Breaks and Pay, Free | PDFfoto</title>
+<meta name="description" content="Free work hours calculator and time card: enter start and end times for each day, subtract breaks and get total hours and pay.">
+<link rel="canonical" href="https://pdffoto.com/calc/hours-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="calc/hours-calculator.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate hours worked?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract the start time from the end time, then subtract unpaid breaks. 9:00 to 17:30 with a 30-minute break is 8 hours."}}, {"@type": "Question", "name": "Does it handle night shifts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If the end time is earlier than the start time, the shift is treated as ending the next day."}}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Work Hours Calculator", "url": "https://pdffoto.com/calc/hours-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser); installable on Windows, macOS, ChromeOS, Android and iOS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/calc/hours-calculator.html">
+<meta property="og:title" content="Work Hours Calculator – Time Card with Breaks and Pay, Free | PDFfoto">
+<meta property="og:description" content="Free work hours calculator and time card: enter start and end times for each day, subtract breaks and get total hours and pay.">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Work Hours Calculator – Time Card with Breaks and Pay, Free | PDFfoto">
+<meta name="twitter:description" content="Free work hours calculator and time card: enter start and end times for each day, subtract breaks and get total hours and pay.">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
+  <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a></div></details>
+  <details class="menu"><summary>PDF tools</summary><div><a href="jpg-to-pdf.html">JPG to PDF</a><a href="word-to-pdf.html">Word to PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a><a href="merge-pdf.html">Merge PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="split-pdf.html">Split PDF</a><a href="sign-pdf.html">Sign PDF</a><a href="organize-pdf.html">Organize PDF</a><a href="rotate-pdf.html">Rotate PDF</a><a href="add-page-numbers-pdf.html">Add Page Numbers</a><a href="watermark-pdf.html">Add Watermark</a><a href="pdf-to-text.html">PDF to Text</a></div></details>
+  <details class="menu"><summary>Calculators</summary><div><a href="calc/percentage-calculator.html">Percentage</a><a href="calc/age-calculator.html">Age</a><a href="calc/days-between-dates.html">Days Between Dates</a><a href="calc/bmi-calculator.html">BMI</a><a href="calc/loan-calculator.html">Loan &amp; Mortgage</a><a href="calc/compound-interest-calculator.html">Compound Interest</a><a href="calc/discount-calculator.html">Discount</a><a href="calc/tip-calculator.html">Tip &amp; Split Bill</a><a href="calc/hours-calculator.html">Work Hours</a><a href="calc/">All calculators</a></div></details>
+  <a class="link" href="my-files.html">My Files</a>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install calculator</button>
+</nav></header>
+<main>
+  <p class="center"><span class="badge">🧮 Free · works offline · install it as an app</span></p>
+  <h1>Work Hours Calculator</h1>
+  <p class="sub">A weekly time card: hours worked, minus breaks, with optional pay.</p>
+  <div class="panel calc" id="calc">
+    <table class="tbl" id="tc"><tr><th>Day</th><th>Start</th><th>End</th><th>Break (min)</th><th>Hours</th></tr></table>
+  <div class="row" style="margin-top:12px"><label class="opt">Hourly pay (optional)<input type="number" inputmode="decimal" id="wage" value="" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label></div><div class="result" id="out"></div>
+  </div>
+  <div class="install-card" data-install hidden>
+    <div><b>💻 Put this calculator on your computer or phone</b><br><span>Opens in its own window like an app, works offline, free.</span></div>
+    <button class="btn small" type="button">⬇ Install Hours calculator</button>
+  </div>
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+  <section class="content">
+    <h2>How to use the work hours calculator</h2>
+    <ol><li>Enter start and end times for each day you worked.</li><li>Enter unpaid break minutes.</li><li>Read the weekly total in hours and minutes, decimal hours and pay.</li></ol>
+    <h2>FAQ</h2><h3>How do I calculate hours worked?</h3><p>Subtract the start time from the end time, then subtract unpaid breaks. 9:00 to 17:30 with a 30-minute break is 8 hours.</p><h3>Does it handle night shifts?</h3><p>Yes. If the end time is earlier than the start time, the shift is treated as ending the next day.</p>
+    <h2>More free calculators</h2><p><a href="calc/percentage-calculator.html">Percentage Calculator</a> · <a href="calc/age-calculator.html">Age Calculator</a> · <a href="calc/days-between-dates.html">Days Between Dates Calculator</a> · <a href="calc/bmi-calculator.html">BMI Calculator</a> · <a href="calc/loan-calculator.html">Loan & Mortgage Calculator</a> · <a href="calc/compound-interest-calculator.html">Compound Interest Calculator</a> · <a href="calc/discount-calculator.html">Discount Calculator</a> · <a href="calc/tip-calculator.html">Tip & Split Bill Calculator</a></p>
+  </section>
+</main>
+<footer>© PDFfoto · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> ·
+Photo specs based on <a href="https://github.com/BlondDev-Art/passport-photo-specs">passport-photo-specs</a> (MIT) with our corrections</footer>
+<script type="module">
+import { track } from './assets/common.js';
+const $ = id => document.getElementById(id);
+const fmt = x => (Math.round(x * 100) / 100).toLocaleString(undefined, { maximumFractionDigits: 2 });
+const KEY = 'calc:hours-calculator';
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+if(!$('d0s')) $('tc').insertAdjacentHTML('beforeend',DAYS.map((d,i)=>`<tr><td>${d}</td><td><input type="time" id="d${i}s" ${i<5?'value="09:00"':''}></td><td><input type="time" id="d${i}e" ${i<5?'value="17:30"':''}></td><td><input type="number" id="d${i}b" value="${i<5?30:0}" min="0" style="width:70px"></td><td id="d${i}h"></td></tr>`).join(''));
+function calc(){
+  let tot=0;
+  DAYS.forEach((_,i)=>{const s=$(`d${i}s`).value, e=$(`d${i}e`).value; let h=0;
+    if(s&&e){const [a,b]=s.split(':').map(Number),[c,d]=e.split(':').map(Number); let m=(c*60+d)-(a*60+b); if(m<0)m+=1440; m-=(+$(`d${i}b`).value||0); h=Math.max(0,m)/60;}
+    $(`d${i}h`).textContent=h?`${Math.floor(h)}h ${Math.round((h%1)*60)}m`:''; tot+=h;});
+  const w=+$('wage').value;
+  $('out').innerHTML=`<p class="big">${Math.floor(tot)}h ${Math.round((tot%1)*60)}m</p><div class="kv"><span>Decimal hours</span><b>${tot.toFixed(2)}</b>${w?`<span>Pay</span><b>${fmt(tot*w)}</b>`:''}</div>`;
+}
+try { const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const [k, v] of Object.entries(saved)) { const el = $(k); if (el) el.type === 'checkbox' ? el.checked = v : el.value = v; } } catch {}
+let used = false;
+function run() {
+  calc();
+  try { const s = {}; document.querySelectorAll('#calc input, #calc select').forEach(el => { if (el.id) s[el.id] = el.type === 'checkbox' ? el.checked : el.value; }); localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
+}
+$('calc').addEventListener('input', () => { run(); if (!used) { used = true; track('calculator', { name: 'hours-calculator' }); } });
+$('calc').addEventListener('change', run);
+run();
+</script>
+</body>
+</html>

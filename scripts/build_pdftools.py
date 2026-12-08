@@ -6,6 +6,32 @@ from build_pages import NAV, FOOT, SITE, BRAND  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 e = html.escape
 
+
+WHICH = '''<label class="opt">Pages <select id="which"><option value="all">All pages</option><option value="odd">Odd pages</option><option value="even">Even pages</option><option value="custom">Choose pages…</option></select></label>
+    <label class="opt" id="cwrap" hidden>Page numbers <input id="custom" placeholder="e.g. 1, 3-5" style="font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:140px"></label>'''
+ANGLE = '<label class="opt">Rotate <select id="angle"><option value="90">90° right ↻</option><option value="270">90° left ↺</option><option value="180">180°</option></select></label>'
+NUMOPTS = ('<label class="opt">Position <select id="pos"><option value="bottom-center">Bottom centre</option><option value="bottom-right">Bottom right</option><option value="bottom-left">Bottom left</option><option value="top-center">Top centre</option><option value="top-right">Top right</option><option value="top-left">Top left</option></select></label>'
+           '<label class="opt">Format <select id="fmt"><option value="{n}">1</option><option value="Page {n}">Page 1</option><option value="Page {n} of {t}">Page 1 of 10</option><option value="{n} / {t}">1 / 10</option></select></label>'
+           '<label class="opt">Start at <input id="start" type="number" value="1" min="0" style="font-size:15px;padding:7px;border:1px solid var(--line);border-radius:8px;width:70px"></label>'
+           '<label class="opt">Size <select id="fsize"><option value="9">Small</option><option value="11" selected>Medium</option><option value="14">Large</option></select></label>')
+WMOPTS = ('<label class="opt">Text <input id="wtext" value="CONFIDENTIAL" style="font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:180px"></label>'
+          '<label class="opt">Colour <input id="wcolor" type="color" value="#d92d20"></label>'
+          '<label class="opt">Size <select id="wsize"><option value="0.35">Small</option><option value="0.6" selected>Medium</option><option value="0.85">Large</option></select></label>'
+          '<label class="opt">Transparency <select id="wop"><option value="0.15">Light</option><option value="0.3" selected>Medium</option><option value="0.55">Strong</option></select></label>'
+          '<label class="opt">Angle <select id="wangle"><option value="diag">Diagonal</option><option value="flat">Horizontal</option></select></label>')
+SIGNUI = '''<div id="signer" hidden>
+      <div class="row" style="align-items:flex-start;gap:16px;margin-top:12px">
+        <div><b>1. Your signature</b><canvas id="pad" class="sig-pad"></canvas>
+          <div class="row" style="gap:8px;margin-top:6px"><input id="typed" placeholder="…or type your name" style="font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:180px">
+          <input id="ink" type="color" value="#1d2b8f" title="Ink colour"><button class="btn small" id="clear" type="button" style="background:#fff;color:var(--text);border:1px solid var(--line)">Clear</button></div>
+          <label class="opt" style="margin-top:8px">Signature size <select id="sigsize"><option value="0.18">Small</option><option value="0.26" selected>Medium</option><option value="0.36">Large</option></select></label></div>
+      </div>
+      <p style="margin:14px 0 6px"><b>2. Click on the page to place it</b> <span class="hint">(click again to add more · </span><button type="button" id="undo" class="linkbtn">undo last</button><span class="hint">)</span></p>
+      <div class="center" style="margin-bottom:8px"><button type="button" id="prev" class="linkbtn">◀ Prev</button> <span id="pageno"></span> <button type="button" id="next" class="linkbtn">Next ▶</button></div>
+      <div class="sig-wrap"><div id="sheet" class="sig-sheet"></div></div>
+      <p class="center"><button class="btn" id="save" type="button" hidden>Save signed PDF</button></p>
+    </div>'''
+
 TOOLS = {
  'pdf-to-jpg': dict(
    title='PDF to JPG Converter – Free, High Quality, No Upload | PDFfoto',
@@ -58,6 +84,67 @@ TOOLS = {
         ('Can I convert an old .doc file?', 'Not directly. Open it in Word, Google Docs or LibreOffice, save it as .docx, then convert it here.'),
         ('Can I select or copy text in the PDF?', 'The standard download keeps the exact look of every page as an image. If you need selectable, searchable text, click “Print → Save as PDF” after converting.')],
    kind='word2pdf', key='convert Word to PDF'),
+'rotate-pdf': dict(
+   title='Rotate PDF – Rotate Pages Online Free, Save Permanently, No Upload | PDFfoto',
+   desc='Rotate PDF pages online for free: all pages, odd/even pages or chosen pages, 90° or 180°, and save the PDF permanently. Runs in your browser - no upload.',
+   h1='Rotate PDF', sub='Turn sideways or upside-down pages the right way and save the PDF.', badge='🔒 Rotated on your device · nothing uploaded',
+   opts=ANGLE + WHICH,
+   steps=['Choose the rotation and which pages to turn.', 'Drop your PDF into the box.', 'The rotated PDF downloads automatically.'],
+   faq=[('How do I rotate a PDF and save it?', 'Choose 90° right, 90° left or 180°, drop the PDF, and the rotated copy downloads. The rotation is saved in the file, not just the view.'),
+        ('Can I rotate only some pages?', 'Yes. Choose odd pages, even pages, or type page numbers such as 2, 5-7.'),
+        ('Is my PDF uploaded?', 'No. Everything happens in your browser.')],
+   kind='rotate', key='rotate a PDF'),
+ 'organize-pdf': dict(
+   title='Organize PDF – Reorder, Delete and Rotate Pages Online Free | PDFfoto',
+   desc='Rearrange PDF pages by drag and drop, delete pages you do not need and rotate single pages. Free, in your browser, no upload, no watermark.',
+   h1='Organize PDF', sub='Drag pages into a new order, delete pages and rotate single pages.', badge='🔒 Edited on your device · nothing uploaded',
+   opts='', extra='<div class="thumbs" id="pages"></div><p class="center"><button class="btn" id="save" type="button" hidden>Save PDF</button></p>',
+   steps=['Drop your PDF into the box.', 'Drag thumbnails to reorder; use ⟳ to rotate and ✕ to delete a page.', 'Click Save PDF.'],
+   faq=[('How do I delete pages from a PDF?', 'Drop the PDF, click ✕ on the pages you do not want, then click Save PDF.'),
+        ('How do I change the order of PDF pages?', 'Drag a page thumbnail onto the position you want, or use the ← → buttons.'),
+        ('Is my PDF uploaded?', 'No. Pages are rearranged in your browser.')],
+   kind='organize', key='organize PDF pages'),
+ 'add-page-numbers-pdf': dict(
+   title='Add Page Numbers to PDF – Free Online, Choose Position & Format | PDFfoto',
+   desc='Add page numbers to a PDF for free. Choose position, format (1, Page 1, Page 1 of 10, 1/10), start number and size. Runs in your browser - no upload.',
+   h1='Add Page Numbers to PDF', sub='Number your PDF pages in the position and style you need.', badge='🔒 Numbered on your device · nothing uploaded',
+   opts=NUMOPTS + WHICH,
+   steps=['Choose the position, format and starting number.', 'Drop your PDF into the box.', 'The numbered PDF downloads automatically.'],
+   faq=[('How do I add page numbers to a PDF?', 'Pick a position and format, drop the PDF and download the numbered copy.'),
+        ('Can I skip the cover page?', 'Yes. Choose “Pages” → custom, type 2-999, and set the start number to 1 so the second page shows 1.'),
+        ('Is my PDF uploaded?', 'No. Numbers are added in your browser.')],
+   kind='numbers', key='add page numbers to a PDF'),
+ 'watermark-pdf': dict(
+   title='Add Watermark to PDF – Text Watermark Online Free, No Upload | PDFfoto',
+   desc='Add a text watermark such as CONFIDENTIAL, DRAFT or COPY to every page of a PDF. Any language, any colour, adjustable size and transparency. Free, no upload.',
+   h1='Add Watermark to PDF', sub='Stamp CONFIDENTIAL, DRAFT, COPY or your own text across your PDF pages.', badge='🔒 Stamped on your device · nothing uploaded',
+   opts=WMOPTS + WHICH,
+   steps=['Type the watermark text and choose colour, size and transparency.', 'Drop your PDF into the box.', 'The watermarked PDF downloads automatically.'],
+   faq=[('How do I add a watermark to a PDF?', 'Type the text, choose the style, then drop your PDF. Every selected page gets the watermark.'),
+        ('Can I watermark ID copies?', 'Yes. Stamping copies of an ID or passport with “Only for … application” makes them harder to misuse.'),
+        ('Does it support Chinese, Thai or Korean text?', 'Yes. Any language that your device can display works.'),
+        ('Can this remove a watermark?', 'No. This tool only adds watermarks.')],
+   kind='watermark', key='add a watermark to a PDF'),
+ 'sign-pdf': dict(
+   title='Sign PDF – Add Your Signature to a PDF Online Free, No Upload | PDFfoto',
+   desc='Sign a PDF for free: draw or type your signature and click to place it on any page. Your document never leaves your device. No sign-up, no watermark.',
+   h1='Sign PDF', sub='Draw or type your signature and place it anywhere on your PDF.', badge='🔒 Signed on your device · nothing uploaded',
+   opts='', extra=SIGNUI,
+   steps=['Drop your PDF into the box.', 'Draw your signature, or type your name.', 'Click on the page where the signature goes, then click Save PDF.'],
+   faq=[('How do I sign a PDF online for free?', 'Drop the PDF, draw or type your signature, click where it should appear and save. No account is needed.'),
+        ('Is this a legally binding e-signature?', 'It adds a picture of your signature, which many everyday forms accept. Some contracts require a certified digital signature service; check what the recipient needs.'),
+        ('Is my document uploaded?', 'No. The PDF and your signature stay on your device.')],
+   kind='sign', key='sign a PDF'),
+ 'pdf-to-text': dict(
+   title='PDF to Text – Extract Text from PDF Online Free, No Upload | PDFfoto',
+   desc='Extract all text from a PDF and copy it or download it as a .txt file. Free, fast and private: runs in your browser with no upload.',
+   h1='PDF to Text', sub='Pull the text out of a PDF to copy, edit or search it.', badge='🔒 Extracted on your device · nothing uploaded',
+   opts='', extra='<div id="textout" hidden><textarea id="txt" style="width:100%;height:320px;margin-top:12px;font:14px/1.5 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:10px"></textarea><p class="center"><button class="btn small" id="copy" type="button">Copy text</button></p></div>',
+   steps=['Drop your PDF into the box.', 'The text of every page appears below.', 'Copy it or download it as a .txt file.'],
+   faq=[('How do I copy text from a PDF?', 'Drop the PDF here and click Copy text, or download the .txt file.'),
+        ('Why is no text found?', 'Scanned PDFs are pictures of pages and contain no text. They need OCR, which this tool does not do.'),
+        ('Is my PDF uploaded?', 'No. Text is extracted in your browser.')],
+   kind='pdf2text', key='convert PDF to text'),
 }
 
 
@@ -67,7 +154,7 @@ def page(slug, T):
     ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in T['faq']]},
           {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': f'{BRAND} {T["h1"]}', 'url': f'{SITE}/{slug}.html',
            'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Any (web browser)', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}]
-    others = ' · '.join(f'<a href="{s}.html">{TOOLS[s]["h1"]}</a>' for s in TOOLS if s != slug) + ' · <a href="merge-pdf.html">Merge PDF</a> · <a href="jpg-to-pdf.html">JPG to PDF</a>'
+    others = ' · '.join(f'<a href="{x}.html">{TOOLS[x]["h1"]}</a>' for x in TOOLS if x != slug) + ' · <a href="merge-pdf.html">Merge PDF</a> · <a href="jpg-to-pdf.html">JPG to PDF</a>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -89,12 +176,12 @@ def page(slug, T):
   <p class="center"><span class="badge">{T['badge']}</span></p>
   <h1>{T['h1']}</h1>
   <p class="sub">{T['sub']}</p>
+  {f'<div class="panel row" style="justify-content:center;margin-bottom:16px">{T["opts"]}</div>' if T['opts'] else ''}
   <div class="drop" id="drop">
     <strong>{T.get('drop', 'Drop a PDF here or click to choose')}</strong>
     <span style="color:var(--muted)">{T.get('dropsub', 'Works offline after the first visit')}</span>
   </div>
   <input type="file" id="file" accept="{T.get('accept', 'application/pdf,.pdf')}" hidden>
-  {f'<div class="panel row" style="justify-content:center;margin-top:16px">{T["opts"]}</div>' if T['opts'] else ''}
   <div class="panel" id="work" hidden>
     <div class="status" id="status"></div>
     <div class="bar"><i id="bar"></i></div>

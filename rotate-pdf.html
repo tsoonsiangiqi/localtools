@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotate PDF – Rotate Pages Online Free, Save Permanently, No Upload | PDFfoto</title>
+<meta name="description" content="Rotate PDF pages online for free: all pages, odd/even pages or chosen pages, 90° or 180°, and save the PDF permanently. Runs in your browser - no upload.">
+<link rel="canonical" href="https://pdffoto.com/rotate-pdf.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I rotate a PDF and save it?", "acceptedAnswer": {"@type": "Answer", "text": "Choose 90° right, 90° left or 180°, drop the PDF, and the rotated copy downloads. The rotation is saved in the file, not just the view."}}, {"@type": "Question", "name": "Can I rotate only some pages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose odd pages, even pages, or type page numbers such as 2, 5-7."}}, {"@type": "Question", "name": "Is my PDF uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything happens in your browser."}}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "PDFfoto Rotate PDF", "url": "https://pdffoto.com/rotate-pdf.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/rotate-pdf.html">
+<meta property="og:title" content="Rotate PDF – Rotate Pages Online Free, Save Permanently, No Upload | PDFfoto">
+<meta property="og:description" content="Rotate PDF pages online for free: all pages, odd/even pages or chosen pages, 90° or 180°, and save the PDF permanently. Runs in your browser - no upload.">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rotate PDF – Rotate Pages Online Free, Save Permanently, No Upload | PDFfoto">
+<meta name="twitter:description" content="Rotate PDF pages online for free: all pages, odd/even pages or chosen pages, 90° or 180°, and save the PDF permanently. Runs in your browser - no upload.">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
+  <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a></div></details>
+  <details class="menu"><summary>PDF tools</summary><div><a href="jpg-to-pdf.html">JPG to PDF</a><a href="word-to-pdf.html">Word to PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a><a href="merge-pdf.html">Merge PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="split-pdf.html">Split PDF</a><a href="sign-pdf.html">Sign PDF</a><a href="organize-pdf.html">Organize PDF</a><a href="rotate-pdf.html">Rotate PDF</a><a href="add-page-numbers-pdf.html">Add Page Numbers</a><a href="watermark-pdf.html">Add Watermark</a><a href="pdf-to-text.html">PDF to Text</a></div></details>
+  <details class="menu"><summary>Calculators</summary><div><a href="calc/percentage-calculator.html">Percentage</a><a href="calc/age-calculator.html">Age</a><a href="calc/days-between-dates.html">Days Between Dates</a><a href="calc/bmi-calculator.html">BMI</a><a href="calc/loan-calculator.html">Loan &amp; Mortgage</a><a href="calc/compound-interest-calculator.html">Compound Interest</a><a href="calc/discount-calculator.html">Discount</a><a href="calc/tip-calculator.html">Tip &amp; Split Bill</a><a href="calc/hours-calculator.html">Work Hours</a><a href="calc/">All calculators</a></div></details>
+  <a class="link" href="my-files.html">My Files</a>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install app</button>
+</nav></header>
+<main>
+  <p class="center"><span class="badge">🔒 Rotated on your device · nothing uploaded</span></p>
+  <h1>Rotate PDF</h1>
+  <p class="sub">Turn sideways or upside-down pages the right way and save the PDF.</p>
+  <div class="panel row" style="justify-content:center;margin-bottom:16px"><label class="opt">Rotate <select id="angle"><option value="90">90° right ↻</option><option value="270">90° left ↺</option><option value="180">180°</option></select></label><label class="opt">Pages <select id="which"><option value="all">All pages</option><option value="odd">Odd pages</option><option value="even">Even pages</option><option value="custom">Choose pages…</option></select></label>
+    <label class="opt" id="cwrap" hidden>Page numbers <input id="custom" placeholder="e.g. 1, 3-5" style="font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:140px"></label></div>
+  <div class="drop" id="drop">
+    <strong>Drop a PDF here or click to choose</strong>
+    <span style="color:var(--muted)">Works offline after the first visit</span>
+  </div>
+  <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+  <div class="panel" id="work" hidden>
+    <div class="status" id="status"></div>
+    <div class="bar"><i id="bar"></i></div>
+    <ul class="filelist" id="list" style="margin-top:14px"></ul>
+    
+  </div>
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+  <section class="content">
+    <h2>How to rotate a PDF online</h2>
+    <ol><li>Choose the rotation and which pages to turn.</li><li>Drop your PDF into the box.</li><li>The rotated PDF downloads automatically.</li></ol>
+    <h2>FAQ</h2><h3>How do I rotate a PDF and save it?</h3><p>Choose 90° right, 90° left or 180°, drop the PDF, and the rotated copy downloads. The rotation is saved in the file, not just the view.</p><h3>Can I rotate only some pages?</h3><p>Yes. Choose odd pages, even pages, or type page numbers such as 2, 5-7.</p><h3>Is my PDF uploaded?</h3><p>No. Everything happens in your browser.</p>
+    <h2>More PDF tools</h2><p><a href="pdf-to-jpg.html">PDF to JPG</a> · <a href="split-pdf.html">Split PDF</a> · <a href="compress-pdf.html">Compress PDF</a> · <a href="word-to-pdf.html">Word to PDF</a> · <a href="organize-pdf.html">Organize PDF</a> · <a href="add-page-numbers-pdf.html">Add Page Numbers to PDF</a> · <a href="watermark-pdf.html">Add Watermark to PDF</a> · <a href="sign-pdf.html">Sign PDF</a> · <a href="pdf-to-text.html">PDF to Text</a> · <a href="merge-pdf.html">Merge PDF</a> · <a href="jpg-to-pdf.html">JPG to PDF</a></p>
+  </section>
+</main>
+<footer>© PDFfoto · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> ·
+Photo specs based on <a href="https://github.com/BlondDev-Art/passport-photo-specs">passport-photo-specs</a> (MIT) with our corrections</footer>
+<script type="module">
+import { initPdfTool } from './assets/pdftools.js';
+initPdfTool("rotate");
+</script>
+</body>
+</html>

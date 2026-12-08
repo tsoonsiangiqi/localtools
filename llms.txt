@@ -41,6 +41,23 @@
 - [Merge PDF](https://pdffoto.com/merge-pdf.html)
 - [JPG to PDF](https://pdffoto.com/jpg-to-pdf.html)
 - [Word to PDF](https://pdffoto.com/word-to-pdf.html)
+- [Sign PDF](https://pdffoto.com/sign-pdf.html)
+- [Organize PDF](https://pdffoto.com/organize-pdf.html)
+- [Rotate PDF](https://pdffoto.com/rotate-pdf.html)
+- [Add page numbers to PDF](https://pdffoto.com/add-page-numbers-pdf.html)
+- [Add watermark to PDF](https://pdffoto.com/watermark-pdf.html)
+- [PDF to Text](https://pdffoto.com/pdf-to-text.html)
+
+## Calculators (installable)
+- [Percentage](https://pdffoto.com/calc/percentage-calculator.html)
+- [Age](https://pdffoto.com/calc/age-calculator.html)
+- [Days between dates](https://pdffoto.com/calc/days-between-dates.html)
+- [BMI](https://pdffoto.com/calc/bmi-calculator.html)
+- [Loan and mortgage](https://pdffoto.com/calc/loan-calculator.html)
+- [Compound interest](https://pdffoto.com/calc/compound-interest-calculator.html)
+- [Discount](https://pdffoto.com/calc/discount-calculator.html)
+- [Tip and split bill](https://pdffoto.com/calc/tip-calculator.html)
+- [Work hours](https://pdffoto.com/calc/hours-calculator.html)
 
 ## Full data
 - [All photo specifications as text](https://pdffoto.com/llms-full.txt)

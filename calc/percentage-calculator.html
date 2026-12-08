@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Percentage Calculator – What Is X% of Y, Percent Change, Free | PDFfoto</title>
+<meta name="description" content="Free percentage calculator: find X% of a number, what percent one number is of another, and percentage increase or decrease. Instant answers with the formula shown.">
+<link rel="canonical" href="https://pdffoto.com/calc/percentage-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="calc/percentage-calculator.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate a percentage of a number?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the number by the percentage and divide by 100. For example, 15% of 80 = 80 × 15 ÷ 100 = 12."}}, {"@type": "Question", "name": "How do I work out what percent one number is of another?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the first number by the second and multiply by 100. For example, 12 is 12 ÷ 48 × 100 = 25% of 48."}}, {"@type": "Question", "name": "How do I calculate percentage increase or decrease?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract the old value from the new value, divide by the old value and multiply by 100. From 50 to 65 is a 30% increase."}}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Percentage Calculator", "url": "https://pdffoto.com/calc/percentage-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser); installable on Windows, macOS, ChromeOS, Android and iOS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/calc/percentage-calculator.html">
+<meta property="og:title" content="Percentage Calculator – What Is X% of Y, Percent Change, Free | PDFfoto">
+<meta property="og:description" content="Free percentage calculator: find X% of a number, what percent one number is of another, and percentage increase or decrease. Instant answers with the formula shown.">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Percentage Calculator – What Is X% of Y, Percent Change, Free | PDFfoto">
+<meta name="twitter:description" content="Free percentage calculator: find X% of a number, what percent one number is of another, and percentage increase or decrease. Instant answers with the formula shown.">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
+  <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a></div></details>
+  <details class="menu"><summary>PDF tools</summary><div><a href="jpg-to-pdf.html">JPG to PDF</a><a href="word-to-pdf.html">Word to PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a><a href="merge-pdf.html">Merge PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="split-pdf.html">Split PDF</a><a href="sign-pdf.html">Sign PDF</a><a href="organize-pdf.html">Organize PDF</a><a href="rotate-pdf.html">Rotate PDF</a><a href="add-page-numbers-pdf.html">Add Page Numbers</a><a href="watermark-pdf.html">Add Watermark</a><a href="pdf-to-text.html">PDF to Text</a></div></details>
+  <details class="menu"><summary>Calculators</summary><div><a href="calc/percentage-calculator.html">Percentage</a><a href="calc/age-calculator.html">Age</a><a href="calc/days-between-dates.html">Days Between Dates</a><a href="calc/bmi-calculator.html">BMI</a><a href="calc/loan-calculator.html">Loan &amp; Mortgage</a><a href="calc/compound-interest-calculator.html">Compound Interest</a><a href="calc/discount-calculator.html">Discount</a><a href="calc/tip-calculator.html">Tip &amp; Split Bill</a><a href="calc/hours-calculator.html">Work Hours</a><a href="calc/">All calculators</a></div></details>
+  <a class="link" href="my-files.html">My Files</a>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install calculator</button>
+</nav></header>
+<main>
+  <p class="center"><span class="badge">🧮 Free · works offline · install it as an app</span></p>
+  <h1>Percentage Calculator</h1>
+  <p class="sub">Three everyday percentage questions, answered as you type.</p>
+  <div class="panel calc" id="calc">
+    <div class="calc-block"><h3>What is X% of Y?</h3><div class="row"><label class="opt">X (%)<input type="number" inputmode="decimal" id="a1" value="15" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label><label class="opt">Y<input type="number" inputmode="decimal" id="b1" value="80" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label></div><p class="ans" id="r1"></p></div>
+  <div class="calc-block"><h3>X is what percent of Y?</h3><div class="row"><label class="opt">X<input type="number" inputmode="decimal" id="a2" value="12" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label><label class="opt">Y<input type="number" inputmode="decimal" id="b2" value="48" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label></div><p class="ans" id="r2"></p></div>
+  <div class="calc-block"><h3>Percentage change from X to Y</h3><div class="row"><label class="opt">From<input type="number" inputmode="decimal" id="a3" value="50" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label><label class="opt">To<input type="number" inputmode="decimal" id="b3" value="65" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label></div><p class="ans" id="r3"></p></div>
+  </div>
+  <div class="install-card" data-install hidden>
+    <div><b>💻 Put this calculator on your computer or phone</b><br><span>Opens in its own window like an app, works offline, free.</span></div>
+    <button class="btn small" type="button">⬇ Install Percentage calculator</button>
+  </div>
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+  <section class="content">
+    <h2>How to use the percentage calculator</h2>
+    <ol><li>Pick the question you want to answer.</li><li>Type the two numbers.</li><li>The answer and the formula appear instantly.</li></ol>
+    <h2>FAQ</h2><h3>How do I calculate a percentage of a number?</h3><p>Multiply the number by the percentage and divide by 100. For example, 15% of 80 = 80 × 15 ÷ 100 = 12.</p><h3>How do I work out what percent one number is of another?</h3><p>Divide the first number by the second and multiply by 100. For example, 12 is 12 ÷ 48 × 100 = 25% of 48.</p><h3>How do I calculate percentage increase or decrease?</h3><p>Subtract the old value from the new value, divide by the old value and multiply by 100. From 50 to 65 is a 30% increase.</p>
+    <h2>More free calculators</h2><p><a href="calc/age-calculator.html">Age Calculator</a> · <a href="calc/days-between-dates.html">Days Between Dates Calculator</a> · <a href="calc/bmi-calculator.html">BMI Calculator</a> · <a href="calc/loan-calculator.html">Loan & Mortgage Calculator</a> · <a href="calc/compound-interest-calculator.html">Compound Interest Calculator</a> · <a href="calc/discount-calculator.html">Discount Calculator</a> · <a href="calc/tip-calculator.html">Tip & Split Bill Calculator</a> · <a href="calc/hours-calculator.html">Work Hours Calculator</a></p>
+  </section>
+</main>
+<footer>© PDFfoto · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> ·
+Photo specs based on <a href="https://github.com/BlondDev-Art/passport-photo-specs">passport-photo-specs</a> (MIT) with our corrections</footer>
+<script type="module">
+import { track } from './assets/common.js';
+const $ = id => document.getElementById(id);
+const fmt = x => (Math.round(x * 100) / 100).toLocaleString(undefined, { maximumFractionDigits: 2 });
+const KEY = 'calc:percentage-calculator';
+const v=id=>parseFloat($(id).value);
+function calc(){
+  const a1=v('a1'),b1=v('b1'),a2=v('a2'),b2=v('b2'),a3=v('a3'),b3=v('b3');
+  $('r1').innerHTML=isFinite(a1*b1)?`${fmt(a1)}% of ${fmt(b1)} = <b>${fmt(a1*b1/100)}</b><small>Formula: ${fmt(b1)} × ${fmt(a1)} ÷ 100</small>`:'';
+  $('r2').innerHTML=isFinite(a2/b2)&&b2?`${fmt(a2)} is <b>${fmt(a2/b2*100)}%</b> of ${fmt(b2)}<small>Formula: ${fmt(a2)} ÷ ${fmt(b2)} × 100</small>`:'';
+  const ch=(b3-a3)/Math.abs(a3)*100;
+  $('r3').innerHTML=isFinite(ch)&&a3?`${ch>=0?'Increase':'Decrease'} of <b>${fmt(Math.abs(ch))}%</b> (${ch>=0?'+':'−'}${fmt(Math.abs(b3-a3))})<small>Formula: (${fmt(b3)} − ${fmt(a3)}) ÷ |${fmt(a3)}| × 100</small>`:'';
+}
+try { const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const [k, v] of Object.entries(saved)) { const el = $(k); if (el) el.type === 'checkbox' ? el.checked = v : el.value = v; } } catch {}
+let used = false;
+function run() {
+  calc();
+  try { const s = {}; document.querySelectorAll('#calc input, #calc select').forEach(el => { if (el.id) s[el.id] = el.type === 'checkbox' ? el.checked : el.value; }); localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
+}
+$('calc').addEventListener('input', () => { run(); if (!used) { used = true; track('calculator', { name: 'percentage-calculator' }); } });
+$('calc').addEventListener('change', run);
+run();
+</script>
+</body>
+</html>

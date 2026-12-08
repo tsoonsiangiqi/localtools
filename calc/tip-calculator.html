@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tip Calculator – Split the Bill Between Friends, Free | PDFfoto</title>
+<meta name="description" content="Free tip calculator and bill splitter: add a tip percentage, split between any number of people and round up per person.">
+<link rel="canonical" href="https://pdffoto.com/calc/tip-calculator.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="calc/tip-calculator.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should I tip?", "acceptedAnswer": {"@type": "Answer", "text": "Customs differ by country. In the US 15–20% is common at restaurants; in many countries a service charge is already included."}}, {"@type": "Question", "name": "How do I split a bill?", "acceptedAnswer": {"@type": "Answer", "text": "Add the tip to the bill, then divide by the number of people. Tick “Round up” to avoid coins."}}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Tip & Split Bill Calculator", "url": "https://pdffoto.com/calc/tip-calculator.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser); installable on Windows, macOS, ChromeOS, Android and iOS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/calc/tip-calculator.html">
+<meta property="og:title" content="Tip Calculator – Split the Bill Between Friends, Free | PDFfoto">
+<meta property="og:description" content="Free tip calculator and bill splitter: add a tip percentage, split between any number of people and round up per person.">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tip Calculator – Split the Bill Between Friends, Free | PDFfoto">
+<meta name="twitter:description" content="Free tip calculator and bill splitter: add a tip percentage, split between any number of people and round up per person.">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
+  <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a></div></details>
+  <details class="menu"><summary>PDF tools</summary><div><a href="jpg-to-pdf.html">JPG to PDF</a><a href="word-to-pdf.html">Word to PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a><a href="merge-pdf.html">Merge PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="split-pdf.html">Split PDF</a><a href="sign-pdf.html">Sign PDF</a><a href="organize-pdf.html">Organize PDF</a><a href="rotate-pdf.html">Rotate PDF</a><a href="add-page-numbers-pdf.html">Add Page Numbers</a><a href="watermark-pdf.html">Add Watermark</a><a href="pdf-to-text.html">PDF to Text</a></div></details>
+  <details class="menu"><summary>Calculators</summary><div><a href="calc/percentage-calculator.html">Percentage</a><a href="calc/age-calculator.html">Age</a><a href="calc/days-between-dates.html">Days Between Dates</a><a href="calc/bmi-calculator.html">BMI</a><a href="calc/loan-calculator.html">Loan &amp; Mortgage</a><a href="calc/compound-interest-calculator.html">Compound Interest</a><a href="calc/discount-calculator.html">Discount</a><a href="calc/tip-calculator.html">Tip &amp; Split Bill</a><a href="calc/hours-calculator.html">Work Hours</a><a href="calc/">All calculators</a></div></details>
+  <a class="link" href="my-files.html">My Files</a>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install calculator</button>
+</nav></header>
+<main>
+  <p class="center"><span class="badge">🧮 Free · works offline · install it as an app</span></p>
+  <h1>Tip & Split Bill Calculator</h1>
+  <p class="sub">Add a tip and split the bill evenly.</p>
+  <div class="panel calc" id="calc">
+    <div class="row"><label class="opt">Bill amount<input type="number" inputmode="decimal" id="bill" value="86.40" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label><label class="opt">Tip (%)<input type="number" inputmode="decimal" id="tip" value="15" step="any" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label><label class="opt">People<input type="number" inputmode="decimal" id="ppl" value="3" step="1" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label><label class="opt"><input type="checkbox" id="round"> Round up per person</label></div><div class="result" id="out"></div>
+  </div>
+  <div class="install-card" data-install hidden>
+    <div><b>💻 Put this calculator on your computer or phone</b><br><span>Opens in its own window like an app, works offline, free.</span></div>
+    <button class="btn small" type="button">⬇ Install Tip calculator</button>
+  </div>
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+  <section class="content">
+    <h2>How to use the tip & split bill calculator</h2>
+    <ol><li>Enter the bill and tip percentage.</li><li>Enter how many people are paying.</li><li>Each person’s share appears instantly.</li></ol>
+    <h2>FAQ</h2><h3>How much should I tip?</h3><p>Customs differ by country. In the US 15–20% is common at restaurants; in many countries a service charge is already included.</p><h3>How do I split a bill?</h3><p>Add the tip to the bill, then divide by the number of people. Tick “Round up” to avoid coins.</p>
+    <h2>More free calculators</h2><p><a href="calc/percentage-calculator.html">Percentage Calculator</a> · <a href="calc/age-calculator.html">Age Calculator</a> · <a href="calc/days-between-dates.html">Days Between Dates Calculator</a> · <a href="calc/bmi-calculator.html">BMI Calculator</a> · <a href="calc/loan-calculator.html">Loan & Mortgage Calculator</a> · <a href="calc/compound-interest-calculator.html">Compound Interest Calculator</a> · <a href="calc/discount-calculator.html">Discount Calculator</a> · <a href="calc/hours-calculator.html">Work Hours Calculator</a></p>
+  </section>
+</main>
+<footer>© PDFfoto · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> ·
+Photo specs based on <a href="https://github.com/BlondDev-Art/passport-photo-specs">passport-photo-specs</a> (MIT) with our corrections</footer>
+<script type="module">
+import { track } from './assets/common.js';
+const $ = id => document.getElementById(id);
+const fmt = x => (Math.round(x * 100) / 100).toLocaleString(undefined, { maximumFractionDigits: 2 });
+const KEY = 'calc:tip-calculator';
+function calc(){
+  const b=+$('bill').value, t=+$('tip').value||0, n=Math.max(1,parseInt($('ppl').value)||1); if(!(b>0)){$('out').innerHTML='';return;}
+  let each=b*(1+t/100)/n; if($('round').checked) each=Math.ceil(each);
+  $('out').innerHTML=`<p class="big">${fmt(each)} per person</p><div class="kv"><span>Tip</span><b>${fmt(b*t/100)}</b><span>Total with tip</span><b>${fmt(b*(1+t/100))}</b>${$('round').checked?`<span>Collected after rounding</span><b>${fmt(each*n)}</b>`:''}</div>`;
+}
+try { const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const [k, v] of Object.entries(saved)) { const el = $(k); if (el) el.type === 'checkbox' ? el.checked = v : el.value = v; } } catch {}
+let used = false;
+function run() {
+  calc();
+  try { const s = {}; document.querySelectorAll('#calc input, #calc select').forEach(el => { if (el.id) s[el.id] = el.type === 'checkbox' ? el.checked : el.value; }); localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
+}
+$('calc').addEventListener('input', () => { run(); if (!used) { used = true; track('calculator', { name: 'tip-calculator' }); } });
+$('calc').addEventListener('change', run);
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Days Between Dates Calculator – Count Days, Weeks, Workdays | PDFfoto</title>
+<meta name="description" content="Free date calculator: count the days between two dates, including weekdays (business days) and weeks, or add and subtract days from a date.">
+<link rel="canonical" href="https://pdffoto.com/calc/days-between-dates.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="calc/days-between-dates.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many days are between two dates?", "acceptedAnswer": {"@type": "Answer", "text": "Pick both dates and the calculator counts the days. By default the start day is counted and the end day is not, like most deadline calculations."}}, {"@type": "Question", "name": "Does it count business days?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Weekdays (Monday to Friday) are shown separately. Public holidays are not removed because they differ by country."}}]}, {"@context": "https://schema.org", "@type": "WebApplication", "name": "Days Between Dates Calculator", "url": "https://pdffoto.com/calc/days-between-dates.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser); installable on Windows, macOS, ChromeOS, Android and iOS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
+<!-- social -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDFfoto">
+<meta property="og:url" content="https://pdffoto.com/calc/days-between-dates.html">
+<meta property="og:title" content="Days Between Dates Calculator – Count Days, Weeks, Workdays | PDFfoto">
+<meta property="og:description" content="Free date calculator: count the days between two dates, including weekdays (business days) and weeks, or add and subtract days from a date.">
+<meta property="og:image" content="https://pdffoto.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Days Between Dates Calculator – Count Days, Weeks, Workdays | PDFfoto">
+<meta name="twitter:description" content="Free date calculator: count the days between two dates, including weekdays (business days) and weeks, or add and subtract days from a date.">
+<meta name="twitter:image" content="https://pdffoto.com/og-image.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<script type="module" src="assets/analytics.js"></script>
+<!-- /social -->
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="index.html"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>
+  <a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>
+  <details class="menu"><summary>Photo tools</summary><div><a href="image-converter.html">Image Converter</a><a href="remove-background.html">Remove Background</a><a href="compress-image.html">Compress Image</a></div></details>
+  <details class="menu"><summary>PDF tools</summary><div><a href="jpg-to-pdf.html">JPG to PDF</a><a href="word-to-pdf.html">Word to PDF</a><a href="pdf-to-jpg.html">PDF to JPG</a><a href="merge-pdf.html">Merge PDF</a><a href="compress-pdf.html">Compress PDF</a><a href="split-pdf.html">Split PDF</a><a href="sign-pdf.html">Sign PDF</a><a href="organize-pdf.html">Organize PDF</a><a href="rotate-pdf.html">Rotate PDF</a><a href="add-page-numbers-pdf.html">Add Page Numbers</a><a href="watermark-pdf.html">Add Watermark</a><a href="pdf-to-text.html">PDF to Text</a></div></details>
+  <details class="menu"><summary>Calculators</summary><div><a href="calc/percentage-calculator.html">Percentage</a><a href="calc/age-calculator.html">Age</a><a href="calc/days-between-dates.html">Days Between Dates</a><a href="calc/bmi-calculator.html">BMI</a><a href="calc/loan-calculator.html">Loan &amp; Mortgage</a><a href="calc/compound-interest-calculator.html">Compound Interest</a><a href="calc/discount-calculator.html">Discount</a><a href="calc/tip-calculator.html">Tip &amp; Split Bill</a><a href="calc/hours-calculator.html">Work Hours</a><a href="calc/">All calculators</a></div></details>
+  <a class="link" href="my-files.html">My Files</a>
+  <button class="btn small" data-install hidden style="margin-left:auto">⬇ Install calculator</button>
+</nav></header>
+<main>
+  <p class="center"><span class="badge">🧮 Free · works offline · install it as an app</span></p>
+  <h1>Days Between Dates Calculator</h1>
+  <p class="sub">Count days, weeks and working days between two dates, or add days to a date.</p>
+  <div class="panel calc" id="calc">
+    <div class="calc-block"><h3>Days between two dates</h3><div class="row"><label class="opt">Start date<input type="date" id="d1" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px"></label><label class="opt">End date<input type="date" id="d2" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px"></label><label class="opt"><input type="checkbox" id="incl"> Include end date</label></div><div class="result" id="out"></div></div>
+  <div class="calc-block"><h3>Add or subtract days</h3><div class="row"><label class="opt">Date<input type="date" id="d3" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px"></label><label class="opt"><select id="op" style="font-size:16px;padding:9px;border-radius:9px"><option value="1">+ Add</option><option value="-1">− Subtract</option></select></label><label class="opt">Days<input type="number" inputmode="decimal" id="n" value="30" step="1" style="font-size:16px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;width:150px" ></label></div><p class="ans" id="r2"></p></div>
+  </div>
+  <div class="install-card" data-install hidden>
+    <div><b>💻 Put this calculator on your computer or phone</b><br><span>Opens in its own window like an app, works offline, free.</span></div>
+    <button class="btn small" type="button">⬇ Install Date calculator</button>
+  </div>
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+  <section class="content">
+    <h2>How to use the days between dates calculator</h2>
+    <ol><li>Pick a start and end date.</li><li>Tick “Include end date” if both days count.</li><li>See days, weeks and working days. Use the second box to add or subtract days.</li></ol>
+    <h2>FAQ</h2><h3>How many days are between two dates?</h3><p>Pick both dates and the calculator counts the days. By default the start day is counted and the end day is not, like most deadline calculations.</p><h3>Does it count business days?</h3><p>Yes. Weekdays (Monday to Friday) are shown separately. Public holidays are not removed because they differ by country.</p>
+    <h2>More free calculators</h2><p><a href="calc/percentage-calculator.html">Percentage Calculator</a> · <a href="calc/age-calculator.html">Age Calculator</a> · <a href="calc/bmi-calculator.html">BMI Calculator</a> · <a href="calc/loan-calculator.html">Loan & Mortgage Calculator</a> · <a href="calc/compound-interest-calculator.html">Compound Interest Calculator</a> · <a href="calc/discount-calculator.html">Discount Calculator</a> · <a href="calc/tip-calculator.html">Tip & Split Bill Calculator</a> · <a href="calc/hours-calculator.html">Work Hours Calculator</a></p>
+  </section>
+</main>
+<footer>© PDFfoto · All processing happens in your browser · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Copyright</a> ·
+Photo specs based on <a href="https://github.com/BlondDev-Art/passport-photo-specs">passport-photo-specs</a> (MIT) with our corrections</footer>
+<script type="module">
+import { track } from './assets/common.js';
+const $ = id => document.getElementById(id);
+const fmt = x => (Math.round(x * 100) / 100).toLocaleString(undefined, { maximumFractionDigits: 2 });
+const KEY = 'calc:days-between-dates';
+const today=new Date().toISOString().slice(0,10); $('d1').value ||= today; $('d3').value ||= today;
+if(!$('d2').value){const x=new Date(); x.setMonth(x.getMonth()+1); $('d2').value=x.toISOString().slice(0,10);}
+function calc(){
+  const a=new Date($('d1').value+'T00:00'), b=new Date($('d2').value+'T00:00');
+  if(isFinite(a)&&isFinite(b)){
+    let [s,e]=a<=b?[a,b]:[b,a]; let days=Math.round((e-s)/864e5)+($('incl').checked?1:0);
+    let work=0; const c=new Date(s); for(let i=0;i<days;i++){const w=c.getDay(); if(w&&w<6) work++; c.setDate(c.getDate()+1);}
+    $('out').innerHTML=`<p class="big">${fmt(days)} days</p><div class="kv"><span>Weeks</span><b>${Math.floor(days/7)} weeks ${days%7} days</b><span>Weekdays (Mon–Fri)</span><b>${fmt(work)}</b><span>Weekend days</span><b>${fmt(days-work)}</b><span>Approx. months</span><b>${fmt(days/30.4375)}</b></div>`;
+  }
+  const d=new Date($('d3').value+'T00:00'), n=parseInt($('n').value)||0;
+  if(isFinite(d)){ d.setDate(d.getDate()+n*(+$('op').value)); $('r2').innerHTML=`<b>${d.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</b>`; }
+}
+try { const saved = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const [k, v] of Object.entries(saved)) { const el = $(k); if (el) el.type === 'checkbox' ? el.checked = v : el.value = v; } } catch {}
+let used = false;
+function run() {
+  calc();
+  try { const s = {}; document.querySelectorAll('#calc input, #calc select').forEach(el => { if (el.id) s[el.id] = el.type === 'checkbox' ? el.checked : el.value; }); localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
+}
+$('calc').addEventListener('input', () => { run(); if (!used) { used = true; track('calculator', { name: 'days-between-dates' }); } });
+$('calc').addEventListener('change', run);
+run();
+</script>
+</body>
+</html>

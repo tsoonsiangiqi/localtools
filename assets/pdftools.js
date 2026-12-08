@@ -201,6 +201,7 @@ function initWordTool() {
 
 export function initPdfTool(kind) {
   if (kind === 'word2pdf') return initWordTool();
+  if (['rotate', 'organize', 'numbers', 'watermark', 'sign', 'pdf2text'].includes(kind)) return import('./pdftools2.js').then(m => m.init(kind));
   setupDrop($('drop'), $('file'), async files => {
     const f = files.find(x => x.type === 'application/pdf' || /\.pdf$/i.test(x.name));
     if (!f) return alert('Please choose a PDF file.');
