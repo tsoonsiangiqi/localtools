@@ -166,3 +166,6 @@ input.need{border-color:#d92d20!important;box-shadow:0 0 0 3px rgba(217,45,32,.1
 .panel.row,.panel .row{gap:14px 20px}
 [hidden]{display:none!important}
 label.opt{flex-wrap:wrap;max-width:100%}.opt select,.opt input{max-width:100%}
+
+.listed-on{margin-top:12px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.listed-on img{display:block;height:43px;width:auto}
