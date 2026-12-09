@@ -2,6 +2,8 @@
 import json, pathlib, html, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from build_pages import NAV, FOOT, SITE, BRAND, C, label  # noqa: E402
+
+BADGE = '''<div class="listed-on"><a href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&amp;theme=light" alt="Fazier badge" width="182" height="43" loading="lazy"></a></div>'''
 from build_convert import PAIRS, NAMES  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -103,7 +105,7 @@ page = f'''<!DOCTYPE html>
     <h3>Are my files uploaded?</h3><p>No. Every tool runs locally in your web browser.</p>
   </section>
 </main>
-{FOOT}
+{FOOT.replace('</footer>', BADGE + '</footer>')}
 <script type="module">
 import './assets/common.js';
 const names = {{'remove-background.html':'✂️ Remove Background','compress-image.html':'🗜️ Compress','merge-pdf.html':'📎 Merge PDF','jpg-to-pdf.html':'📄 JPG to PDF','word-to-pdf.html':'📝 Word to PDF','pdf-to-jpg.html':'🖼️ PDF to JPG','compress-pdf.html':'📉 Compress PDF','split-pdf.html':'✂️ Split PDF','id-photo.html':'🪪 ID Photo','image-converter.html':'🔄 Converter'}};
