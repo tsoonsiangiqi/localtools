@@ -333,3 +333,41 @@ FORMS_L = {
  'id': {'indonesia': [dict(title='Pas foto & berkas CPNS / SSCASN', desc='Pas foto latar merah JPG maksimal 200 KB; KTP JPG maksimal 200 KB; ijazah PDF maksimal 800 KB; transkrip PDF maksimal 500 KB.',
         slots=[dict(label='Scan KTP', btn='Pilih foto KTP', note='JPG maksimal 200 KB.')])]},
 }
+
+# ---- every other country in its own language (compact definitions in ci_a … ci_e)
+from ci_a import DATA as _A, FORMS as _FA  # noqa: E402
+from ci_b import DATA as _B  # noqa: E402
+from ci_c import DATA as _C  # noqa: E402
+from ci_d import DATA as _D  # noqa: E402
+from ci_e import DATA as _E, FORMS as _FE  # noqa: E402
+
+TARGETS['fr']['canada'] = 'Canada'
+_TK = ['Schengen Visa', 'Residence Permit', 'Residence Card', 'International Passport', 'Internal Passport', 'Smart ID Card', 'National ID', 'ID Card',
+       'Driving License', 'Visa On Arrival', 'Passport', 'Visa', 'Citizenship', 'for foreigners']
+_BGK = ['white', 'light grey', 'red', 'cream', 'blue', 'light blue']
+SW = {}
+
+
+def _mk(x):
+    ev = x['ev']
+    t = list(zip(_TK, x['terms']))
+    t.insert(9, ("Driver's Licence", x['terms'][8]))
+    return dict(
+        title=x['title'], desc=x['desc'], desc_visa=x['visa'], desc_forms='', badge='🌏 ' + x['P'], h1=x['h1'], sub=x['sub'],
+        qa=x['qa'], answer=x['answer'], make=x['make'], top=x['top'], sizes=x['sizes'], th=tuple(x['th']), official=x['official'], forms=x['forms'],
+        open=x['open'], source=x['source'], faqh=x['faqh'], checked=x['checked'], other=x['other'], all=x['P'] + ' →',
+        doctask=x['doctask'], docdesc=x['docdesc'], kb=x['kb'], schengen=x['sch'], schengen_d=x['schd'],
+        everyday=[(ev[i], ev[i + 1]) for i in range(0, 12, 2)],
+        faq_size=(x['fs'], '{answer} ' + x['fsa']), faq_visa=(x['fv'], x['docdesc'].replace('{kb}', '')),
+        faq_home=(x['fh'], x['fha']), faq_shrink=(x['fk'], x['fka']), faq_up=(x['fu'], x['fua']),
+        bg=dict(zip(_BGK, x['bg'])), terms=list(x.get('xt', [])) + t)
+
+
+for _part in (_A, _B, _C, _D, _E):
+    for _lang, _x in _part.items():
+        TARGETS[_lang] = dict(_x['names'])
+        L[_lang] = _mk(_x)
+        SW[_lang] = _x['sw']
+for _f in (_FA, _FE):
+    for _lang, _v in _f.items():
+        FORMS_L.setdefault(_lang, {}).update(_v)

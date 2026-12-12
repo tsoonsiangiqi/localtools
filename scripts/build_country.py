@@ -7,7 +7,9 @@ from html import escape as e
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from build_pages import NAV, FOOT, SITE, BRAND  # noqa: E402
 from country_forms import FORMS  # noqa: E402
-from country_i18n import TARGETS, EN, L as LANGS, FORMS_L  # noqa: E402
+from country_i18n import TARGETS, EN, L as LANGS, FORMS_L, SW  # noqa: E402
+from lang_meta import HTML_LANG, NATIVE as LANG_NATIVE, SWITCH as LANG_SWITCH, RTL  # noqa: E402
+LANG_SWITCH.update(SW)
 from i18n_strings import LANGS as UI_LANGS, UI  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -17,7 +19,6 @@ SCHENGEN = next((c for c in DATA['countries'] if c['id'] == 'schengen'), None)
 EU_SCHENGEN = {'austria', 'belgium', 'croatia', 'czech-republic', 'denmark', 'estonia', 'finland', 'france', 'germany', 'greece', 'hungary', 'iceland', 'italy',
                'latvia', 'lithuania', 'malta', 'netherlands', 'norway', 'poland', 'portugal', 'slovakia', 'slovenia', 'spain', 'sweden', 'switzerland', 'bulgaria', 'romania'}
 NAME_FIX = {'us': 'United States', 'uk': 'United Kingdom', 'uae': 'United Arab Emirates', 'bosnia': 'Bosnia and Herzegovina'}
-HTML_LANG = {'en': 'en', 'zh': 'zh-Hans', 'ms': 'ms', 'th': 'th', 'ko': 'ko', 'es': 'es', 'pt': 'pt', 'id': 'id', 'fr': 'fr', 'de': 'de'}
 EVERYDAY_LINKS = ['compress-pdf.html', 'jpg-to-pdf.html', 'compress-image.html', 'passport-photo-background-change.html', 'convert/heic-to-jpg.html', 'sign-pdf.html']
 SCH = {'es': ('Foto de visa Schengen', '{w}×{h} mm para visas a {n} y al espacio Schengen.'), 'fr': ('Photo de visa Schengen', '{w}×{h} mm pour les visas vers {n} et l’espace Schengen.'),
        'de': ('Schengen-Visumfoto', '{w}×{h} mm für Visa nach {n} und in den Schengen-Raum.'), 'pt': ('Foto de visto Schengen', '{w}×{h} mm para vistos para {n} e o espaço Schengen.')}
@@ -28,7 +29,7 @@ UI_SORTED = sorted(UI, key=lambda t: -len(t[0]))
 GRAMMAR = {
  'pt': [('de Brasil', 'do Brasil'), ('em Brasil', 'no Brasil'), ('para Brasil', 'para o Brasil')],
  'fr': [(f'{p} {n}', f'{p} {a}{n}') for p in ('pour', 'vers') for n, a in (('France', 'la '), ('Belgique', 'la '), ('Suisse', 'la '), ('Tunisie', 'la '),
-        ('Maroc', 'le '), ('Sénégal', 'le '), ('Cameroun', 'le '), ('Algérie', 'l’'))],
+        ('Maroc', 'le '), ('Sénégal', 'le '), ('Cameroun', 'le '), ('Canada', 'le '), ('Algérie', 'l’'))],
  'de': [('in Schweiz', 'in der Schweiz'), ('für Schweiz', 'für die Schweiz'), ('nach Schweiz', 'in die Schweiz')],
  'es': [('en República Dominicana', 'en la República Dominicana'), ('a República Dominicana', 'a la República Dominicana')],
 }
@@ -129,10 +130,6 @@ def slot_spec(s, C):
     return f'{s["w"]}×{s["h"]} px · ' + (C['range'].format(a=s['min'], b=s['max']) if s['min'] else C['upto'].format(x=s['max'])) + ' · JPG'
 
 
-LANG_NATIVE = {'en': 'English', 'ms': 'Bahasa Melayu', 'zh': '中文', 'id': 'Bahasa Indonesia', 'th': 'ไทย', 'ko': '한국어',
-               'es': 'Español', 'pt': 'Português', 'fr': 'Français', 'de': 'Deutsch'}
-LANG_SWITCH = {'en': 'Change language', 'ms': 'Tukar bahasa', 'zh': '切换语言', 'id': 'Ganti bahasa', 'th': 'เปลี่ยนภาษา',
-               'ko': '언어 변경', 'es': 'Cambiar idioma', 'pt': 'Mudar idioma', 'fr': 'Changer de langue', 'de': 'Sprache ändern'}
 
 def lang_switch(cid, lang):
     """Big, obvious language switcher: current language highlighted, others as buttons."""
@@ -158,7 +155,7 @@ def hub(c, lang='en', n=None):
     for f in forms:
         if f.get('link'): tasks.append((f['title'], f['desc'], loc(f['link'], lang), '📝'))
         for sl in f.get('slots', []):
-            tasks.append((sl['label'], slot_spec(sl, C), slot_path(cid, sl, lang), '✍️' if sl['mode'] == 'sign' else '🪪'))
+            tasks.append((sl['label'], slot_spec(sl, C), slot_path(cid, sl, lang if 'card' in LANGS.get(lang, {}) else 'en'), '✍️' if sl['mode'] == 'sign' else '🪪'))
         if not f.get('link') and not f.get('slots'): tasks.append((f['title'], f['desc'], '#forms', '📝'))
     seen = {t[2] for t in tasks}
     for d in docs:
@@ -224,7 +221,7 @@ def hub(c, lang='en', n=None):
     alt = lang_switch(cid, lang)
     base = '../../' if lang != 'en' else '../'
     return path, f'''<!DOCTYPE html>
-<html lang="{HTML_LANG[lang]}">
+<html lang="{HTML_LANG[lang]}"{' dir="rtl"' if lang in RTL else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -288,7 +285,7 @@ def slot_page(c, s, lang='en', n=None):
           {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': f'{s["label"]} – {n}', 'url': url, 'inLanguage': HTML_LANG[lang],
            'applicationCategory': 'MultimediaApplication', 'operatingSystem': 'Any (web browser)', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}]
     return path, f'''<!DOCTYPE html>
-<html lang="{HTML_LANG[lang]}">
+<html lang="{HTML_LANG[lang]}"{' dir="rtl"' if lang in RTL else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -337,9 +334,13 @@ for lang, cs in TARGETS.items():
     for cid, nloc in cs.items():
         path, page = hub(byid[cid], lang, nloc)
         for a, b in GRAMMAR.get(lang, []): page = page.replace(a, b)
+        if lang in RTL:   # keep "40×60" and "20–50" in reading order inside right-to-left text
+            head, _, body = page.partition('<body>')
+            body = re.sub(r'(?<![\w\u2066])(\d+(?:[.,]\d+)?\s?[×–]\s?\d+(?:[.,]\d+)?)(?![\w\u2069])', '\u2066\\1\u2069', body)
+            page = head + '<body>' + body
         out = ROOT / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(page); n_loc += 1
         groups.setdefault(f'country/{cid}.html', {})[lang] = path
-        for f in localized_forms(cid, lang):
+        for f in (localized_forms(cid, lang) if 'card' in LANGS[lang] else []):
             for sl in f.get('slots', []):
                 sp, spage = slot_page(byid[cid], sl, lang, nloc)
                 for a, b in GRAMMAR.get(lang, []): spage = spage.replace(a, b)
@@ -356,7 +357,7 @@ hp.write_text(json.dumps(h, ensure_ascii=False, indent=1))
 # ---- index
 cards = ''.join(f'<a class="cty" href="country/{c["id"]}.html" data-n="{e(cname(c).lower())}"><span class="fl">{c.get("flag", "")}</span>{e(cname(c))}</a>'
                 for c in sorted(COUNTRIES, key=cname))
-local = ''.join(f'<a href="{lang}/country/{cid}.html" lang="{HTML_LANG[lang]}">{byid[cid].get("flag", "")} {e(nloc)}</a>' for lang, cs in TARGETS.items() for cid, nloc in cs.items())
+local = ''.join(f'<a href="{lang}/country/{cid}.html" lang="{HTML_LANG[lang]}" hreflang="{HTML_LANG[lang]}">{byid[cid].get("flag", "")} {e(nloc)} <small>{LANG_NATIVE[lang]}</small></a>' for lang, cs in sorted(TARGETS.items(), key=lambda kv: 0) for cid, nloc in sorted(cs.items(), key=lambda kv: cname(byid[kv[0]]))) 
 ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Popular by Country: photo sizes and online form tools',
       'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': cname(c), 'url': f'{SITE}/country/{c["id"]}.html'} for i, c in enumerate(sorted(COUNTRIES, key=cname))]}
 idx = f'''<!DOCTYPE html>
