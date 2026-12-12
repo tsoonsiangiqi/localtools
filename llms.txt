@@ -34,12 +34,107 @@
 - [Merge PDF](https://pdffoto.com/merge-pdf.html)
 - [JPG to PDF](https://pdffoto.com/jpg-to-pdf.html)
 
-## Online form photo and signature
-- [Photo & Signature Resizer for Online Forms](https://pdffoto.com/form-photo-signature-resizer.html): Resize your photo and signature to the exact pixel size and KB range an online application form asks for — jobs, exams, universities and government portals. Crops, cleans and saves a JPG inside the limit. Free, nothing uploaded.
-- [IBPS Photo & Signature Resizer](https://pdffoto.com/ibps-photo-signature-size.html): Resize your photo, signature, left thumb impression and handwritten declaration to the IBPS sizes: photo 200×230 px 20–50 KB, signature 140×60 px 10–20 KB, thumb 240×240 px 20–50 KB, declaration 800×400 px 50–100 KB. Free, no upload.
-- [SBI Photo & Signature Resizer](https://pdffoto.com/sbi-photo-signature-size.html): Resize your photo, signature, left thumb impression and handwritten declaration for the SBI PO and SBI Clerk application: photo 200×230 px 20–50 KB, signature 140×60 px 10–20 KB, thumb 240×240 px, declaration 800×400 px. Free, private.
-- [SSC Signature & Photo Resizer](https://pdffoto.com/ssc-photo-signature-size.html): Resize your signature to the SSC size: JPG, 10–20 KB, about 6 × 2 cm, for SSC CGL, CHSL, MTS, GD and Selection Post. Includes a 20–50 KB photo resizer for SSC forms that still ask for a photo upload. Free, no upload.
-- [UPSC Photo & Signature Resizer](https://pdffoto.com/upsc-photo-signature-size.html): Resize your photo and signature for the UPSC online application: photo JPG 20–200 KB, signature JPG 20–100 KB with 350–500 px. Saved as photo.jpg and signature.jpg. Free and private — nothing uploaded.
-- [NEET Photo & Signature Resizer](https://pdffoto.com/neet-photo-signature-size.html): Resize your NEET UG passport size photo and 4×6 postcard photo to 10–200 KB, your signature to 4–30 KB and your thumb impression to 10–200 KB, all in JPG. Free and private — nothing uploaded.
-- [Resize Photo to 20–50 KB](https://pdffoto.com/photo-resize-20kb-50kb.html): Resize a photo to between 20 KB and 50 KB (200×230 px by default) for job, exam and government application forms. Change the pixels or KB range if your form differs. Free, no upload.
-- [Resize Signature to 10–20 KB](https://pdffoto.com/signature-resize-10kb-20kb.html): Resize a scanned signature to between 10 KB and 20 KB (140×60 px by default) for exam, bank and government application forms. Trims the paper, whitens the background, JPG. Free, no upload.
+## Countries
+- [Photo sizes and online form tools by country](https://pdffoto.com/country/): 102 countries
+- [Afghanistan](https://pdffoto.com/country/afghanistan.html): Afghanistan passport photo 40×45 mm, visa and ID photo sizes, online form tools
+- [Albania](https://pdffoto.com/country/albania.html): Albania passport photo 40×50 mm, visa and ID photo sizes, online form tools
+- [Algeria](https://pdffoto.com/country/algeria.html): Algeria passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Argentina](https://pdffoto.com/country/argentina.html): Argentina passport photo 40×40 mm, visa and ID photo sizes, online form tools
+- [Armenia](https://pdffoto.com/country/armenia.html): Armenia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Australia](https://pdffoto.com/country/australia.html): Australia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Austria](https://pdffoto.com/country/austria.html): Austria passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Azerbaijan](https://pdffoto.com/country/azerbaijan.html): Azerbaijan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Bahrain](https://pdffoto.com/country/bahrain.html): Bahrain passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Bangladesh](https://pdffoto.com/country/bangladesh.html): Bangladesh passport photo 45×55 mm, visa and ID photo sizes, online form tools
+- [Belarus](https://pdffoto.com/country/belarus.html): Belarus passport photo 40×50 mm, visa and ID photo sizes, online form tools
+- [Belgium](https://pdffoto.com/country/belgium.html): Belgium passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Bosnia and Herzegovina](https://pdffoto.com/country/bosnia.html): Bosnia and Herzegovina passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Brazil](https://pdffoto.com/country/brazil.html): Brazil passport photo 50×70 mm, visa and ID photo sizes, online form tools
+- [Bulgaria](https://pdffoto.com/country/bulgaria.html): Bulgaria passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Cambodia](https://pdffoto.com/country/cambodia.html): Cambodia passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Cameroon](https://pdffoto.com/country/cameroon.html): Cameroon passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Canada](https://pdffoto.com/country/canada.html): Canada passport photo 50×70 mm, visa and ID photo sizes, online form tools
+- [Chile](https://pdffoto.com/country/chile.html): Chile passport photo 45×45 mm, visa and ID photo sizes, online form tools
+- [China](https://pdffoto.com/country/china.html): China passport photo 33×48 mm, visa and ID photo sizes, online form tools
+- [Colombia](https://pdffoto.com/country/colombia.html): Colombia passport photo 30×40 mm, visa and ID photo sizes, online form tools
+- [Croatia](https://pdffoto.com/country/croatia.html): Croatia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Cyprus](https://pdffoto.com/country/cyprus.html): Cyprus passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Czech Republic](https://pdffoto.com/country/czech-republic.html): Czech Republic passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Denmark](https://pdffoto.com/country/denmark.html): Denmark passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Dominican Republic](https://pdffoto.com/country/dominican-republic.html): Dominican Republic passport photo 51×51 mm, visa and ID photo sizes, online form tools
+- [Egypt](https://pdffoto.com/country/egypt.html): Egypt passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Estonia](https://pdffoto.com/country/estonia.html): Estonia passport photo 40×50 mm, visa and ID photo sizes, online form tools
+- [Ethiopia](https://pdffoto.com/country/ethiopia.html): Ethiopia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Finland](https://pdffoto.com/country/finland.html): Finland passport photo 36×47 mm, visa and ID photo sizes, online form tools
+- [France](https://pdffoto.com/country/france.html): France passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Georgia](https://pdffoto.com/country/georgia.html): Georgia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Germany](https://pdffoto.com/country/germany.html): Germany passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Ghana](https://pdffoto.com/country/ghana.html): Ghana passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Greece](https://pdffoto.com/country/greece.html): Greece passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Hong Kong](https://pdffoto.com/country/hong-kong.html): Hong Kong passport photo 40×50 mm, visa and ID photo sizes, online form tools
+- [Hungary](https://pdffoto.com/country/hungary.html): Hungary passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Iceland](https://pdffoto.com/country/iceland.html): Iceland passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [India](https://pdffoto.com/country/india.html): India passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Indonesia](https://pdffoto.com/country/indonesia.html): Indonesia passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Iran](https://pdffoto.com/country/iran.html): Iran passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Iraq](https://pdffoto.com/country/iraq.html): Iraq passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Ireland](https://pdffoto.com/country/ireland.html): Ireland passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Israel](https://pdffoto.com/country/israel.html): Israel passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Italy](https://pdffoto.com/country/italy.html): Italy passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Japan](https://pdffoto.com/country/japan.html): Japan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Jordan](https://pdffoto.com/country/jordan.html): Jordan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Kazakhstan](https://pdffoto.com/country/kazakhstan.html): Kazakhstan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Kenya](https://pdffoto.com/country/kenya.html): Kenya passport photo 51×51 mm, visa and ID photo sizes, online form tools
+- [Kuwait](https://pdffoto.com/country/kuwait.html): Kuwait passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Kyrgyzstan](https://pdffoto.com/country/kyrgyzstan.html): Kyrgyzstan passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Latvia](https://pdffoto.com/country/latvia.html): Latvia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Lebanon](https://pdffoto.com/country/lebanon.html): Lebanon passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Lithuania](https://pdffoto.com/country/lithuania.html): Lithuania passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Malaysia](https://pdffoto.com/country/malaysia.html): Malaysia passport photo 35×50 mm, visa and ID photo sizes, online form tools
+- [Malta](https://pdffoto.com/country/malta.html): Malta passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Mexico](https://pdffoto.com/country/mexico.html): Mexico passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Moldova](https://pdffoto.com/country/moldova.html): Moldova passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Montenegro](https://pdffoto.com/country/montenegro.html): Montenegro passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Morocco](https://pdffoto.com/country/morocco.html): Morocco passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Myanmar](https://pdffoto.com/country/myanmar.html): Myanmar passport photo 38×48 mm, visa and ID photo sizes, online form tools
+- [Nepal](https://pdffoto.com/country/nepal.html): Nepal passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Netherlands](https://pdffoto.com/country/netherlands.html): Netherlands passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [New Zealand](https://pdffoto.com/country/new-zealand.html): New Zealand passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Nigeria](https://pdffoto.com/country/nigeria.html): Nigeria passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [North Macedonia](https://pdffoto.com/country/north-macedonia.html): North Macedonia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Norway](https://pdffoto.com/country/norway.html): Norway passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Oman](https://pdffoto.com/country/oman.html): Oman passport photo 43×55 mm, visa and ID photo sizes, online form tools
+- [Pakistan](https://pdffoto.com/country/pakistan.html): Pakistan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Peru](https://pdffoto.com/country/peru.html): Peru passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Philippines](https://pdffoto.com/country/philippines.html): Philippines passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Poland](https://pdffoto.com/country/poland.html): Poland passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Portugal](https://pdffoto.com/country/portugal.html): Portugal passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Qatar](https://pdffoto.com/country/qatar.html): Qatar passport photo 38×48 mm, visa and ID photo sizes, online form tools
+- [Romania](https://pdffoto.com/country/romania.html): Romania passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Russia](https://pdffoto.com/country/russia.html): Russia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Saudi Arabia](https://pdffoto.com/country/saudi-arabia.html): Saudi Arabia passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Senegal](https://pdffoto.com/country/senegal.html): Senegal passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Serbia](https://pdffoto.com/country/serbia.html): Serbia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Singapore](https://pdffoto.com/country/singapore.html): Singapore passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Slovakia](https://pdffoto.com/country/slovakia.html): Slovakia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Slovenia](https://pdffoto.com/country/slovenia.html): Slovenia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [South Africa](https://pdffoto.com/country/south-africa.html): South Africa passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [South Korea](https://pdffoto.com/country/south-korea.html): South Korea passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Spain](https://pdffoto.com/country/spain.html): Spain passport photo 26×32 mm, visa and ID photo sizes, online form tools
+- [Sri Lanka](https://pdffoto.com/country/sri-lanka.html): Sri Lanka passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Sudan](https://pdffoto.com/country/sudan.html): Sudan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Sweden](https://pdffoto.com/country/sweden.html): Sweden passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Switzerland](https://pdffoto.com/country/switzerland.html): Switzerland passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Taiwan](https://pdffoto.com/country/taiwan.html): Taiwan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Tanzania](https://pdffoto.com/country/tanzania.html): Tanzania passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Thailand](https://pdffoto.com/country/thailand.html): Thailand passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Tunisia](https://pdffoto.com/country/tunisia.html): Tunisia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Turkey](https://pdffoto.com/country/turkey.html): Turkey passport photo 50×60 mm, visa and ID photo sizes, online form tools
+- [Ukraine](https://pdffoto.com/country/ukraine.html): Ukraine passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [United Arab Emirates](https://pdffoto.com/country/uae.html): United Arab Emirates passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [United Kingdom](https://pdffoto.com/country/uk.html): United Kingdom passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [United States](https://pdffoto.com/country/us.html): United States passport photo 51×51 mm, visa and ID photo sizes, online form tools
+- [Uzbekistan](https://pdffoto.com/country/uzbekistan.html): Uzbekistan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Venezuela](https://pdffoto.com/country/venezuela.html): Venezuela passport photo 51×51 mm, visa and ID photo sizes, online form tools
+- [Vietnam](https://pdffoto.com/country/vietnam.html): Vietnam passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Yemen](https://pdffoto.com/country/yemen.html): Yemen passport photo 35×45 mm, visa and ID photo sizes, online form tools

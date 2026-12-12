@@ -120,7 +120,7 @@ export function initExam(cfg) {
         const r = await make(src, s);
         const name = s.file + '.jpg';
         q('img').src = URL.createObjectURL(r.blob);
-        q('.info').innerHTML = `<b>${r.W}×${r.H} px</b> · <b>${fmtSize(r.blob.size)}</b> · JPG` + (r.ok ? ' <span class="ok">✓ within ' + s.min + '–' + s.max + ' KB</span>'
+        q('.info').innerHTML = `<b>${r.W}×${r.H} px</b> · <b>${fmtSize(r.blob.size)}</b> · JPG` + (r.ok ? ' <span class="ok">✓ ' + (s.min ? 'within ' + s.min + '–' + s.max : 'under ' + s.max) + ' KB</span>'
           : ` <span class="warn">⚠ still above ${s.max} KB — try a plainer background or a smaller pixel size</span>`);
         q('.dl').onclick = () => download(r.blob, name);
         res.hidden = false; st.textContent = '';
