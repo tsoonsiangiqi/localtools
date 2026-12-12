@@ -169,3 +169,21 @@ label.opt{flex-wrap:wrap;max-width:100%}.opt select,.opt input{max-width:100%}
 
 .listed-on{margin-top:12px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .listed-on img{display:block;height:43px;width:auto}
+
+/* exam photo & signature resizer */
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:8px 0 18px}
+.exam-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.exam-card h3{margin:0 0 4px;font-size:19px}
+.exam-card .spec{color:var(--muted);font-size:15px;margin:0 0 12px}
+.exam-card .drop{padding:26px 14px}
+.exam-card .drop strong{font-size:17px}
+.exam-card details{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.exam-card details label{display:inline-flex;align-items:center;gap:6px;margin:6px 10px 0 0}
+.exam-card details input{width:72px;font-size:14px;padding:5px 7px;border:1px solid var(--line);border-radius:7px}
+.exam-card .res{margin-top:12px;text-align:center}
+.exam-card .res img{max-width:100%;max-height:220px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.exam-card .info{font-size:14px;margin:8px 0}
+.warn{color:#b54708;font-weight:600}
+.spec-table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 16px}
+.spec-table th,.spec-table td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.spec-table th{background:#f5f5ff}
