@@ -19,6 +19,19 @@ BANK_SLOTS = [
 ]
 
 EXAMS = {
+ 'form-photo-signature-resizer': dict(
+  id='hub', name='Online application form',
+  title='Photo & Signature Resizer for Online Application Forms – Exact Pixels and KB, Free | PDFfoto',
+  desc='Resize your photo and signature to the exact pixel size and KB range an online application form asks for — jobs, exams, universities and government portals. Crops, cleans and saves a JPG inside the limit. Free, nothing uploaded.',
+  h1='Photo & Signature Resizer for Online Forms',
+  sub='Most online forms want a photo and signature of an exact size, like 200 × 230 pixels and 20–50 KB. Set the numbers your form asks for and drop your images.',
+  slots=[dict(PHOTO, w=200, h=230, min=20, max=50, flex=True, minW=100, maxW=2000, note='Open “Change size” to type the pixels and KB your form asks for.'),
+         dict(SIGN, w=140, h=60, min=10, max=20, flex=True, minW=80, maxW=2000, note='Sign on white paper with a black pen, then take a photo or scan.')],
+  rules=['Photos are cropped to the shape you set; signatures are trimmed and placed on a clean white background.', 'The JPG is saved at the highest quality that stays inside your KB limit. If it is below the minimum, blank padding is added inside the file so it reaches it.', 'Ready-made sizes for common forms are listed below.'],
+  faq=[('How do I resize a photo for an online application form?', 'Open “Change size” on the photo card, type the width, height and KB range from the form instructions, then drop your photo. The JPG downloads at once.'),
+       ('Why does the form say my file is too small?', 'Many forms set a minimum such as 10 KB or 20 KB. Clean images compress below that, so the tool adds blank padding inside the JPG file. The picture does not change.'),
+       ('Can I use a phone photo?', 'Yes. Stand against a plain light wall in good light. For a signature, sign on white paper and photograph it from straight above.'),
+       ('Are my files uploaded?', 'No. Everything happens in your browser.')]),
  'ibps-photo-signature-size': dict(
   id='ibps', name='IBPS PO, Clerk, SO & RRB',
   title='IBPS Photo & Signature Resizer 2026 – 200×230 px 20–50 KB, Signature 140×60 10–20 KB | PDFfoto',
@@ -26,7 +39,7 @@ EXAMS = {
   h1='IBPS Photo & Signature Resizer',
   sub='Get your photo, signature, left thumb impression and handwritten declaration to the exact IBPS size and KB range in one go — free, and nothing is uploaded.',
   slots=BANK_SLOTS,
-  rules=['Photo: 200 × 230 pixels (preferred), 20–50 KB, JPG.', 'Signature: 140 × 60 pixels (preferred), 10–20 KB, black ink on white paper.', 'Left thumb impression: 240 × 240 pixels (3 × 3 cm at 200 DPI), 20–50 KB, black or blue ink.', 'Handwritten declaration: 800 × 400 pixels (10 × 5 cm at 200 DPI), 50–100 KB, in English.', 'The same sizes are used by most Indian bank recruitment forms (IBPS PO, Clerk, SO, RRB PO and Office Assistant).'],
+  rules=['Photo: 200 × 230 pixels (preferred), 20–50 KB, JPG.', 'Signature: 140 × 60 pixels (preferred), 10–20 KB, black ink on white paper.', 'Left thumb impression: 240 × 240 pixels (3 × 3 cm at 200 DPI), 20–50 KB, black or blue ink.', 'Handwritten declaration: 800 × 400 pixels (10 × 5 cm at 200 DPI), 50–100 KB, in English.', 'The same sizes are used for IBPS PO, Clerk, SO, RRB PO and Office Assistant, and by many other bank recruitment forms (for example RBI and IPPB).'],
   faq=[('What is the IBPS photo size in KB?', 'The photo must be 20–50 KB, ideally 200 × 230 pixels, in JPG format.'),
        ('What is the IBPS signature size?', '140 × 60 pixels (preferred) and 10–20 KB, signed with a black pen on white paper.'),
        ('My signature comes out below 10 KB. What do I do?', 'Small black-and-white images compress very well, so a clean 140 × 60 signature is often only 3–6 KB. The tool keeps the exact 140 × 60 pixels and adds blank padding inside the JPG file until it reaches 10 KB. The picture itself does not change.'),
@@ -109,6 +122,8 @@ EXAMS = {
        ('Are my files uploaded?', 'No. Everything happens in your browser.')]),
 }
 
+HI = {'hub': ('ऑनलाइन फॉर्म के लिए फोटो और सिग्नेचर का साइज़ कैसे बदलें?', 'फॉर्म में लिखे पिक्सेल और KB डालें, फिर अपनी फोटो और सिग्नेचर चुनें — सही साइज़ की JPG तुरंत डाउनलोड हो जाती है।'), 'ibps': ('IBPS फोटो और सिग्नेचर का साइज़ कितना होना चाहिए?', 'फोटो 200 × 230 पिक्सेल और 20–50 KB, सिग्नेचर 140 × 60 पिक्सेल और 10–20 KB, दोनों JPG फॉर्मेट में। यह टूल दोनों को सही साइज़ में बदल देता है और कुछ भी अपलोड नहीं होता।'), 'sbi': ('SBI PO और Clerk के लिए फोटो और सिग्नेचर का साइज़ क्या है?', 'फोटो 200 × 230 पिक्सेल और 20–50 KB, सिग्नेचर 140 × 60 पिक्सेल और 10–20 KB, JPG फॉर्मेट में।'), 'ssc': ('SSC सिग्नेचर का साइज़ कितना होना चाहिए?', 'सिग्नेचर JPG फॉर्मेट में 10–20 KB का होना चाहिए, लगभग 6.0 × 2.0 सेमी। SSC CGL और CHSL में फोटो आवेदन के दौरान कैमरे से लाइव ली जाती है।'), 'upsc': ('UPSC फोटो और सिग्नेचर का साइज़ कितना है?', 'फोटो JPG में 20–200 KB और सिग्नेचर JPG में 20–100 KB (350–500 पिक्सेल) का होना चाहिए। सिग्नेचर एक ही सफ़ेद कागज़ पर तीन बार करके एक इमेज में स्कैन करें।'), 'neet': ('NEET फोटो का साइज़ कितना होना चाहिए?', 'पासपोर्ट साइज़ और पोस्टकार्ड साइज़ (4 × 6 इंच) फोटो JPG में 10–200 KB, और सिग्नेचर 4–30 KB का होना चाहिए।'), 'photo-20-50': ('फोटो को 20 से 50 KB में कैसे करें?', 'फोटो इस पेज पर डालें — वह 200 × 230 पिक्सेल में कटकर 20–50 KB की JPG बन जाती है। कुछ भी अपलोड नहीं होता।'), 'sign-10-20': ('सिग्नेचर को 10 से 20 KB में कैसे करें?', 'सफ़ेद कागज़ पर किए सिग्नेचर की फोटो डालें — टूल किनारे हटाकर बैकग्राउंड सफ़ेद करता है और 10–20 KB की JPG बनाता है।')}
+
 ALL = list(EXAMS)
 
 
@@ -133,12 +148,18 @@ def page(slug, X):
     cfg = {'id': X['id'], 'name': X['h1'], 'slots': [{k: v for k, v in s.items() if k in ('mode', 'file', 'w', 'h', 'min', 'max', 'flex', 'minW', 'maxW')} for s in slots]}
     rows = ''.join(f'<tr><td>{e(s["label"])}</td><td>{s["w"]} × {s["h"]} px</td><td>{s["min"]}–{s["max"]} KB</td><td>JPG</td></tr>' for s in slots)
     rules = ''.join(f'<li>{e(r)}</li>' for r in X['rules'])
-    faq = ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in X['faq'])
+    hq, ha = HI[X['id']]
+    faq = ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in X['faq']) + f'<h3 lang="hi">{e(hq)}</h3><p lang="hi">{e(ha)}</p>'
     others = ' · '.join(f'<a href="{s}.html">{e(EXAMS[s]["h1"])}</a>' for s in ALL if s != slug)
     answer = X['rules'][0] + (' ' + X['rules'][1] if len(X['rules']) > 1 else '')
-    ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in X['faq']]},
+    ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in X['faq'] + [HI[X['id']]]]},
           {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': f'{BRAND} {X["h1"]}', 'url': f'{SITE}/{slug}.html', 'applicationCategory': 'MultimediaApplication',
            'operatingSystem': 'Any (web browser)', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}},
+          {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': BRAND, 'item': f'{SITE}/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Form photo & signature resizer', 'item': f'{SITE}/form-photo-signature-resizer.html'},
+            {'@type': 'ListItem', 'position': 3, 'name': X['h1'], 'item': f'{SITE}/{slug}.html'}]},
+          {'@context': 'https://schema.org', '@type': 'WebPage', 'name': X['title'], 'url': f'{SITE}/{slug}.html', 'dateModified': '2026-12-12', 'inLanguage': 'en'},
           {'@context': 'https://schema.org', '@type': 'HowTo', 'name': f'How to resize your photo and signature for {X["name"]}',
            'step': [{'@type': 'HowToStep', 'text': t} for t in ('Take a clear photo against a plain light wall, and sign on white paper with a black pen.', 'Drop each image on its card. It is cropped or trimmed to the right pixel size and saved as a JPG inside the KB range.', 'Upload the downloaded files to the application form.')]}]
     return f'''<!DOCTYPE html>
@@ -173,7 +194,7 @@ def page(slug, X):
     <h2>How to use it</h2>
     <ol><li>Take a clear photo against a plain light wall, and sign on white paper with a black pen.</li><li>Drop each image on its card. Photos are cropped to the right shape; signatures and thumbs are trimmed and placed on white.</li><li>The JPG downloads at once, inside the required KB range. Upload it to the form.</li></ol>
     <h2>FAQ</h2>{faq}
-    <h2>Other exam forms</h2><p>{others}</p>
+    <h2>Other application forms</h2><p><a href="form-photo-signature-resizer.html">All form sizes</a> · {others}</p>
     <h2>More photo tools</h2><p><a href="id-photo.html">Passport Photo Maker</a> · <a href="resize-image.html">Resize Image</a> · <a href="compress-image.html">Compress Image</a> · <a href="remove-background.html">Remove Background</a> · <a href="compress-pdf.html">Compress PDF</a></p>
   </section>
 </main>
@@ -191,16 +212,16 @@ for slug, X in EXAMS.items():
     (ROOT / f'{slug}.html').write_text(page(slug, X))
 
 # links from the general image tools
-links = ' · '.join(f'<a href="{s}.html">{e(EXAMS[s]["h1"])}</a>' for s in ALL)
+links = '<a href="form-photo-signature-resizer.html">Photo &amp; signature resizer for online forms</a> · ' + ' · '.join(f'<a href="{s}.html">{e(EXAMS[s]["h1"])}</a>' for s in ALL)
 for base in ('resize-image.html', 'compress-image.html', 'id-photo.html'):
     bp = ROOT / base
     t = re.sub(r'<!-- exam -->.*?<!-- /exam -->', '', bp.read_text(), flags=re.S)
-    t = re.sub(r'(<section class="content">.*?)(</section>)', lambda m: m.group(1) + f'<!-- exam --><h2>Exam &amp; job application forms</h2><p>{links}</p><!-- /exam -->' + m.group(2), t, count=1, flags=re.S)
+    t = re.sub(r'(<section class="content">.*?)(</section>)', lambda m: m.group(1) + f'<!-- exam --><h2>Online application forms</h2><p>{links}</p><!-- /exam -->' + m.group(2), t, count=1, flags=re.S)
     bp.write_text(t)
 
 # llms.txt
 lp = ROOT / 'llms.txt'
-t = re.sub(r'\n## Exam form photo and signature\n.*?(?=\n## |\Z)', '', lp.read_text(), flags=re.S)
-t += '\n## Exam form photo and signature\n' + ''.join(f'- [{X["h1"]}]({SITE}/{s}.html): {X["desc"]}\n' for s, X in EXAMS.items())
+t = re.sub(r'\n## Online form photo and signature\n.*?(?=\n## |\Z)', '', lp.read_text(), flags=re.S)
+t += '\n## Online form photo and signature\n' + ''.join(f'- [{X["h1"]}]({SITE}/{s}.html): {X["desc"]}\n' for s, X in EXAMS.items())
 lp.write_text(t)
 print('exam pages:', len(EXAMS))

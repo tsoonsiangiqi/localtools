@@ -34,7 +34,8 @@
 - [Merge PDF](https://pdffoto.com/merge-pdf.html)
 - [JPG to PDF](https://pdffoto.com/jpg-to-pdf.html)
 
-## Exam form photo and signature
+## Online form photo and signature
+- [Photo & Signature Resizer for Online Forms](https://pdffoto.com/form-photo-signature-resizer.html): Resize your photo and signature to the exact pixel size and KB range an online application form asks for — jobs, exams, universities and government portals. Crops, cleans and saves a JPG inside the limit. Free, nothing uploaded.
 - [IBPS Photo & Signature Resizer](https://pdffoto.com/ibps-photo-signature-size.html): Resize your photo, signature, left thumb impression and handwritten declaration to the IBPS sizes: photo 200×230 px 20–50 KB, signature 140×60 px 10–20 KB, thumb 240×240 px 20–50 KB, declaration 800×400 px 50–100 KB. Free, no upload.
 - [SBI Photo & Signature Resizer](https://pdffoto.com/sbi-photo-signature-size.html): Resize your photo, signature, left thumb impression and handwritten declaration for the SBI PO and SBI Clerk application: photo 200×230 px 20–50 KB, signature 140×60 px 10–20 KB, thumb 240×240 px, declaration 800×400 px. Free, private.
 - [SSC Signature & Photo Resizer](https://pdffoto.com/ssc-photo-signature-size.html): Resize your signature to the SSC size: JPG, 10–20 KB, about 6 × 2 cm, for SSC CGL, CHSL, MTS, GD and Selection Post. Includes a 20–50 KB photo resizer for SSC forms that still ask for a photo upload. Free, no upload.
