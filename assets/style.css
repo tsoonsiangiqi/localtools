@@ -194,3 +194,12 @@ label.opt{flex-wrap:wrap;max-width:100%}.opt select,.opt input{max-width:100%}
 .cty:hover{border-color:var(--brand)}
 .cty .fl{font-size:24px;line-height:1}
 .tasks li{margin:6px 0}
+
+/* country top-task tiles */
+.task-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0 26px}
+.task{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;color:var(--text);text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
+.task:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:0 6px 18px rgba(79,70,229,.12)}
+.task .ti{font-size:30px;line-height:1}
+.task b{font-size:17px;line-height:1.3;padding-right:18px}
+.task small{color:var(--muted);font-size:14px;line-height:1.45}
+.task .go{position:absolute;top:16px;right:16px;color:var(--brand);font-weight:700}

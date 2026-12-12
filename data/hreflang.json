@@ -193,8 +193,15 @@
   "ms": "ms/country/malaysia.html",
   "zh": "zh/country/malaysia.html"
  },
+ "country/malaysia-mykad.html": {
+  "ms": "ms/country/malaysia-mykad.html",
+  "zh": "zh/country/malaysia-mykad.html"
+ },
  "country/indonesia.html": {
   "id": "id/country/indonesia.html"
+ },
+ "country/indonesia-ktp.html": {
+  "id": "id/country/indonesia-ktp.html"
  },
  "country/thailand.html": {
   "th": "th/country/thailand.html"

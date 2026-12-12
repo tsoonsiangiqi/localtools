@@ -55,6 +55,9 @@ def doc_name(c, d, S, lang):
             if name == a: return b
     for pre in (cname(c) + ' ', c['name'] + ' '):
         if name.startswith(pre) and len(name) > len(pre): name = name[len(pre):]
+    first, _, rest = name.partition(' ')
+    if rest and first.lower()[:4] == cname(c).lower()[:4]:      # "Indian Passport" -> "Passport"
+        name = rest
     if lang == 'en': return name
     for a, b in S['terms']:
         name = name.replace(a, b)
@@ -105,6 +108,27 @@ def localized_forms(cid, lang):
     return forms
 
 
+EVERYDAY_ICONS = ['🗜️', '📄', '📏', '🎨', '📱', '✍️']
+
+
+def doc_icon(d):
+    k = d['slug']
+    if any(w in k for w in ('exam', 'job', 'application', 'cpns', 'psc', 'lok-sewa')): return '📝'
+    if 'visa' in k or 'evoa' in k or 'entri' in k: return '✈️'
+    if 'passport' in k: return '🛂'
+    if 'licen' in k or 'driv' in k: return '🚗'
+    if 'resid' in k or 'permit' in k or 'green' in k or 'pass' in k: return '🏠'
+    return '🪪'
+
+
+def slot_path(cid, s, lang):
+    return (f'country/{cid}-{s["file"]}.html' if lang == 'en' else f'{lang}/country/{cid}-{s["file"]}.html')
+
+
+def slot_spec(s, C):
+    return f'{s["w"]}×{s["h"]} px · ' + (C['range'].format(a=s['min'], b=s['max']) if s['min'] else C['upto'].format(x=s['max'])) + ' · JPG'
+
+
 def hub(c, lang='en', n=None):
     S = strings(lang)
     C = S['card']
@@ -114,33 +138,27 @@ def hub(c, lang='en', n=None):
     mdn = doc_name(c, md, S, lang)
     mdl = mdn if lang != 'en' else mdn.lower()
     forms = localized_forms(cid, lang)
-    slots = [s for f in forms for s in f.get('slots', [])]
-    custom = not slots
-    if custom:
-        slots = [dict(mode='photo', file='photo', btn=C['photo'], label=C['cphoto'], w=md['widthPx'], h=md['heightPx'], min=0, max=200, flex=True, minW=100, maxW=2400,
-                      note=C['cphoto_n'].format(n=n, doc=mdl)),
-                 dict(mode='sign', file='signature', btn=C['sign'], label=C['csign'], w=300, h=100, min=0, max=50, flex=True, minW=100, maxW=2000, note=C['csign_n'])]
-    cfg = {'id': 'country-' + cid, 'name': f'{n}', 'slots': [{k: v for k, v in s.items() if k in ('mode', 'file', 'w', 'h', 'min', 'max', 'flex', 'minW', 'maxW')} for s in slots]}
-    if S.get('js'): cfg['t'] = S['js']
-
     tasks = []
     for f in forms:
-        tasks.append((f['title'], f['desc'], loc(f['link'], lang) if f.get('link') else '#forms'))
+        if f.get('link'): tasks.append((f['title'], f['desc'], loc(f['link'], lang), '📝'))
+        for sl in f.get('slots', []):
+            tasks.append((sl['label'], slot_spec(sl, C), slot_path(cid, sl, lang), '✍️' if sl['mode'] == 'sign' else '🪪'))
+        if not f.get('link') and not f.get('slots'): tasks.append((f['title'], f['desc'], '#forms', '📝'))
     seen = {t[2] for t in tasks}
     for d in docs:
         h = loc(f'passport-photo/{d["slug"]}.html', lang)
         if h in seen: continue
         kb = S['kb'].format(x=d['maxKB']) if d.get('maxKB') else ''
         tasks.append((S['doctask'].format(n=n, doc=doc_name(c, d, S, lang)),
-                      S['docdesc'].format(w=d['widthMm'], h=d['heightMm'], pw=d['widthPx'], ph=d['heightPx'], bg=bgname(d, S), kb=kb), h))
+                      S['docdesc'].format(w=d['widthMm'], h=d['heightMm'], pw=d['widthPx'], ph=d['heightPx'], bg=bgname(d, S), kb=kb), h, doc_icon(d)))
     if cid in EU_SCHENGEN and SCHENGEN:
         sd = SCHENGEN['documents'][0]
-        tasks.append((S['schengen'], S['schengen_d'].format(w=sd['widthMm'], h=sd['heightMm'], n=n), loc(f'passport-photo/{sd["slug"]}.html', lang)))
-    for (t, dsc), h in zip(S['everyday'], EVERYDAY_LINKS):
-        if len(tasks) >= 10: break
-        tasks.append((t, dsc, loc(h, lang)))
-    tasks = tasks[:10]
-    tlist = ''.join(f'<li><a href="{h}"><b>{e(t)}</b></a> — {e(dsc)}</li>' for t, dsc, h in tasks)
+        tasks.append((S['schengen'], S['schengen_d'].format(w=sd['widthMm'], h=sd['heightMm'], n=n), loc(f'passport-photo/{sd["slug"]}.html', lang), '✈️'))
+    for (t, dsc), h, ic in zip(S['everyday'], EVERYDAY_LINKS, EVERYDAY_ICONS):
+        if len(tasks) >= 12: break
+        tasks.append((t, dsc, loc(h, lang), ic))
+    tasks = tasks[:12]
+    tlist = ''.join(f'<a class="task" href="{h}"><span class="ti">{ic}</span><b>{e(t)}</b><small>{e(dsc)}</small><span class="go">→</span></a>' for t, dsc, h, ic in tasks)
 
     rows = ''.join(f'<tr><td><a href="{loc("passport-photo/" + d["slug"] + ".html", lang)}">{e(doc_name(c, d, S, lang))}</a></td><td>{d["widthMm"]}×{d["heightMm"]} mm</td><td>{d["widthPx"]}×{d["heightPx"]} px</td><td>{e(bgname(d, S))}</td></tr>' for d in docs)
     fblock = ''
@@ -178,7 +196,7 @@ def hub(c, lang='en', n=None):
               {'@type': 'ListItem', 'position': 2, 'name': S['all'].rstrip(' →'), 'item': f'{SITE}/country/'},
               {'@type': 'ListItem', 'position': 3, 'name': n, 'item': url}]},
           {'@context': 'https://schema.org', '@type': 'ItemList', 'name': S['top'].format(n=n),
-           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t, 'url': (url + h) if h.startswith('#') else f'{SITE}/{h.split("#")[0]}'} for i, (t, d_, h) in enumerate(tasks)]},
+           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t, 'url': (url + h) if h.startswith('#') else f'{SITE}/{h.split("#")[0]}'} for i, (t, d_, h, ic_) in enumerate(tasks)]},
           {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url, 'dateModified': '2026-12-12', 'inLanguage': HTML_LANG[lang],
            'about': {'@type': 'Country', 'name': cname(c)}}]
     nav, foot = NAV, FOOT
@@ -213,12 +231,8 @@ def hub(c, lang='en', n=None):
   <p class="sub">{e(S["sub"].format(n=n))}</p>
   {alt}
   <p class="answer"><b>{S["qa"]}:</b> {e(answer)} <a href="{loc("passport-photo/" + md["slug"] + ".html", lang)}">{S["make"]}</a></p>
-  <section class="content" style="margin-top:0">
-    <h2>{e(S["top"].format(n=n))}</h2>
-    <ol class="tasks">{tlist}</ol>
-  </section>
-  <h2 style="margin-top:28px">{e(S["ready"].format(n=n)) if not custom else e(S["custom"])}</h2>
-  <div class="exam-grid">{''.join(card(i, s, C) for i, s in enumerate(slots))}</div>
+  <h2 style="margin-top:22px">{e(S["top"].format(n=n))}</h2>
+  <div class="task-grid">{tlist}</div>
   <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
   <section class="content">
     <h2>{e(S["sizes"].format(n=n))}</h2>
@@ -229,6 +243,59 @@ def hub(c, lang='en', n=None):
     <p style="color:var(--muted)">{S["checked"]}</p>
     <h2>{S["other"]}</h2><p>{siblings}<a href="country/">{S["all"]}</a></p>
   </section>
+</main>
+{foot}
+<script type="module">import './assets/common.js';</script>
+</body>
+</html>
+'''
+
+
+def slot_page(c, s, lang='en', n=None):
+    """One ready-made resizer for a researched form upload (e.g. MyKad scan, KTP scan, signature)."""
+    S = strings(lang); C = S['card']; n = n or cname(c); cid = c['id']
+    path = slot_path(cid, s, lang); url = f'{SITE}/{path}'
+    hubp = f'country/{cid}.html' if lang == 'en' else f'{lang}/country/{cid}.html'
+    cfg = {'id': f'country-{cid}-{s["file"]}', 'name': s['label'], 'slots': [{k: v for k, v in s.items() if k in ('mode', 'file', 'w', 'h', 'min', 'max', 'flex', 'minW', 'maxW')}]}
+    if S.get('js'): cfg['t'] = S['js']
+    title = f'{s["label"]} – {n}: {slot_spec(s, C)} | PDFfoto'
+    nav, foot = NAV, FOOT
+    if lang in UI_LANGS:
+        li = UI_LANGS.index(lang)
+        for row in UI_SORTED:
+            nav = nav.replace(row[0], row[li + 1]); foot = foot.replace(row[0], row[li + 1])
+        nav = nav.replace('<a class="logo" href="index.html">PDF<span>foto</span></a>', f'<a class="logo" href="{lang}/"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>')
+    ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+              {'@type': 'ListItem', 'position': 1, 'name': BRAND, 'item': f'{SITE}/'},
+              {'@type': 'ListItem', 'position': 2, 'name': n, 'item': f'{SITE}/{hubp}'},
+              {'@type': 'ListItem', 'position': 3, 'name': s['label'], 'item': url}]},
+          {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': f'{s["label"]} – {n}', 'url': url, 'inLanguage': HTML_LANG[lang],
+           'applicationCategory': 'MultimediaApplication', 'operatingSystem': 'Any (web browser)', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}]
+    return path, f'''<!DOCTYPE html>
+<html lang="{HTML_LANG[lang]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="{'../../' if lang != 'en' else '../'}">
+<title>{e(title)}</title>
+<meta name="description" content="{e(s['label'] + ' – ' + n + ': ' + slot_spec(s, C) + '. ' + s['note'])}">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="assets/style.css">
+<!-- ADSENSE: paste your AdSense <script> here after approval -->
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+{nav}
+<main>
+  <p class="center"><a class="badge" href="{hubp}" style="text-decoration:none">{c.get("flag", "")} {e(n)}</a></p>
+  <h1>{e(s["label"])}</h1>
+  <p class="sub">{e(slot_spec(s, C))} · {e(s["note"])}</p>
+  <div class="exam-grid" style="max-width:560px;margin:0 auto">{card(0, s, C)}</div>
+  <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
+  <section class="content"><p><a href="{hubp}">← {e(S["top"].format(n=n))}</a></p></section>
 </main>
 {foot}
 <script type="module">
@@ -245,6 +312,9 @@ groups = {}
 for c in COUNTRIES:
     path, page = hub(c)
     (ROOT / path).write_text(page)
+    for f in localized_forms(c['id'], 'en'):
+        for sl in f.get('slots', []):
+            sp, spage = slot_page(c, sl); (ROOT / sp).write_text(spage)
 n_loc = 0
 byid = {c['id']: c for c in COUNTRIES}
 for lang, cs in TARGETS.items():
@@ -253,6 +323,12 @@ for lang, cs in TARGETS.items():
         for a, b in GRAMMAR.get(lang, []): page = page.replace(a, b)
         out = ROOT / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(page); n_loc += 1
         groups.setdefault(f'country/{cid}.html', {})[lang] = path
+        for f in localized_forms(cid, lang):
+            for sl in f.get('slots', []):
+                sp, spage = slot_page(byid[cid], sl, lang, nloc)
+                for a, b in GRAMMAR.get(lang, []): spage = spage.replace(a, b)
+                o = ROOT / sp; o.parent.mkdir(parents=True, exist_ok=True); o.write_text(spage)
+                groups.setdefault(slot_path(cid, sl, 'en'), {})[lang] = sp
 
 # hreflang groups for finalize.py
 hp = ROOT / 'data/hreflang.json'
