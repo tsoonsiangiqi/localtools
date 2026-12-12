@@ -129,6 +129,22 @@ def slot_spec(s, C):
     return f'{s["w"]}×{s["h"]} px · ' + (C['range'].format(a=s['min'], b=s['max']) if s['min'] else C['upto'].format(x=s['max'])) + ' · JPG'
 
 
+LANG_NATIVE = {'en': 'English', 'ms': 'Bahasa Melayu', 'zh': '中文', 'id': 'Bahasa Indonesia', 'th': 'ไทย', 'ko': '한국어',
+               'es': 'Español', 'pt': 'Português', 'fr': 'Français', 'de': 'Deutsch'}
+LANG_SWITCH = {'en': 'Change language', 'ms': 'Tukar bahasa', 'zh': '切换语言', 'id': 'Ganti bahasa', 'th': 'เปลี่ยนภาษา',
+               'ko': '언어 변경', 'es': 'Cambiar idioma', 'pt': 'Mudar idioma', 'fr': 'Changer de langue', 'de': 'Sprache ändern'}
+
+def lang_switch(cid, lang):
+    """Big, obvious language switcher: current language highlighted, others as buttons."""
+    langs = ['en'] + [l for l in TARGETS if cid in TARGETS[l]]
+    if len(langs) < 2: return ''
+    label = LANG_SWITCH[lang] if lang == 'en' else f'{LANG_SWITCH[lang]} · Language'
+    btns = ''.join(
+        f'<span class="lb on" aria-current="true">{LANG_NATIVE[l]}</span>' if l == lang else
+        f'<a class="lb" href="{"country" if l == "en" else l + "/country"}/{cid}.html" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}">{LANG_NATIVE[l]}</a>'
+        for l in langs)
+    return f'<nav class="lang-switch" aria-label="Language"><span class="ll">🌐 {label}:</span>{btns}</nav>'
+
 def hub(c, lang='en', n=None):
     S = strings(lang)
     C = S['card']
@@ -205,7 +221,7 @@ def hub(c, lang='en', n=None):
         for row in UI_SORTED:
             nav = nav.replace(row[0], row[li + 1]); foot = foot.replace(row[0], row[li + 1])
         nav = nav.replace('<a class="logo" href="index.html">PDF<span>foto</span></a>', f'<a class="logo" href="{lang}/"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>')
-    alt = f'<p class="center" style="font-size:14px;margin-top:-6px"><a href="country/{cid}.html" hreflang="en">English</a></p>' if lang != 'en' else ''
+    alt = lang_switch(cid, lang)
     base = '../../' if lang != 'en' else '../'
     return path, f'''<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}">

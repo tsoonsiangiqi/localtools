@@ -203,3 +203,9 @@ label.opt{flex-wrap:wrap;max-width:100%}.opt select,.opt input{max-width:100%}
 .task b{font-size:17px;line-height:1.3;padding-right:18px}
 .task small{color:var(--muted);font-size:14px;line-height:1.45}
 .task .go{position:absolute;top:16px;right:16px;color:var(--brand);font-weight:700}
+
+.lang-switch{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:4px auto 18px;padding:10px 14px;background:#fff;border:1.5px solid #c7d2fe;border-radius:14px;max-width:max-content}
+.lang-switch .ll{font-weight:600;font-size:15px;color:#3730a3;margin-right:4px}
+.lang-switch .lb{display:inline-block;padding:7px 14px;border-radius:999px;border:1.5px solid #4f46e5;color:#4f46e5;font-weight:600;font-size:15px;text-decoration:none;background:#fff}
+.lang-switch a.lb:hover{background:#4f46e5;color:#fff}
+.lang-switch .lb.on{background:#4f46e5;color:#fff;cursor:default}
