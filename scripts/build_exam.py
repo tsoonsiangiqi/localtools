@@ -29,7 +29,7 @@ EXAMS = {
   rules=['Photo: 200 × 230 pixels (preferred), 20–50 KB, JPG.', 'Signature: 140 × 60 pixels (preferred), 10–20 KB, black ink on white paper.', 'Left thumb impression: 240 × 240 pixels (3 × 3 cm at 200 DPI), 20–50 KB, black or blue ink.', 'Handwritten declaration: 800 × 400 pixels (10 × 5 cm at 200 DPI), 50–100 KB, in English.', 'The same sizes are used by most Indian bank recruitment forms (IBPS PO, Clerk, SO, RRB PO and Office Assistant).'],
   faq=[('What is the IBPS photo size in KB?', 'The photo must be 20–50 KB, ideally 200 × 230 pixels, in JPG format.'),
        ('What is the IBPS signature size?', '140 × 60 pixels (preferred) and 10–20 KB, signed with a black pen on white paper.'),
-       ('My signature comes out below 10 KB. What do I do?', 'Small black-and-white images compress very well. This tool keeps the shape and makes the image slightly larger in pixels until it reaches 10 KB, which the form accepts because 140 × 60 is only “preferred”.'),
+       ('My signature comes out below 10 KB. What do I do?', 'Small black-and-white images compress very well, so a clean 140 × 60 signature is often only 3–6 KB. The tool keeps the exact 140 × 60 pixels and adds blank padding inside the JPG file until it reaches 10 KB. The picture itself does not change.'),
        ('What size is the IBPS handwritten declaration?', '800 × 400 pixels (preferred) and 50–100 KB, written in English on white paper.'),
        ('Are my photo and signature uploaded to your server?', 'No. Everything is resized inside your browser.')]),
  'sbi-photo-signature-size': dict(
@@ -55,7 +55,7 @@ EXAMS = {
   rules=['Signature: JPG, 10–20 KB, about 6.0 cm wide × 2.0 cm high.', 'Photo: SSC CGL and CHSL capture your photo live with the camera during the application, so no photo file is needed there.', 'If another SSC form asks you to upload a photo, the usual size is 3.5 × 4.5 cm and 20–50 KB.'],
   faq=[('What is the SSC signature size in KB?', '10–20 KB in JPG format.'),
        ('Do I need to upload a photo for SSC CGL or CHSL?', 'No. The photo is captured live through the camera in the application module. Only the signature is uploaded.'),
-       ('Why is my signature rejected as too small?', 'A clean signature compresses to just a few KB. The tool enlarges the image a little until it reaches 10 KB so the portal accepts it.'),
+       ('Why is my signature rejected as too small?', 'A clean signature compresses to just a few KB. The tool adds blank padding inside the JPG file until it reaches 10 KB, without changing the picture, so the portal accepts it.'),
        ('Are my files uploaded?', 'No. Everything is processed in your browser.')]),
  'upsc-photo-signature-size': dict(
   id='upsc', name='UPSC (CSE, ESE, CDS, NDA and others)',
@@ -103,7 +103,7 @@ EXAMS = {
   h1='Resize Signature to 10–20 KB',
   sub='Photograph or scan your signature on white paper — the tool trims it, cleans the background to white and saves a 10–20 KB JPG.',
   slots=[dict(SIGN, w=140, h=60, min=10, max=20, flex=True, minW=140, maxW=500, note='Black ink on white paper works best.')],
-  rules=['Default: 140 × 60 pixels (preferred), 10–20 KB, JPG.', 'If a clean signature is below 10 KB, the image is enlarged slightly until it reaches 10 KB.', 'Open “Change size” on the card for other sizes.'],
+  rules=['Default: 140 × 60 pixels (preferred), 10–20 KB, JPG.', 'If a clean signature is below 10 KB, blank padding is added inside the JPG file so it reaches 10 KB. The picture stays exactly the same.', 'Open “Change size” on the card for other sizes.'],
   faq=[('How do I resize my signature to 10–20 KB?', 'Take a clear photo or scan of your signature on white paper and drop it on the card. It is trimmed, cleaned and saved as a 10–20 KB JPG.'),
        ('Can I take the signature photo with my phone?', 'Yes. Sign on plain white paper, take the photo in good light from straight above, and the tool does the rest.'),
        ('Are my files uploaded?', 'No. Everything happens in your browser.')]),

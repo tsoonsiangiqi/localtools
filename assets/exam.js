@@ -55,7 +55,7 @@ function render(src, W, H, mode) {
     const k = Math.min(W * (1 - 2 * m) / b.w, H * (1 - 2 * m) / b.h);
     const dw = b.w * k, dh = b.h * k;
     x.drawImage(src, b.x, b.y, b.w, b.h, (W - dw) / 2, (H - dh) / 2, dw, dh);
-    if (mode === 'sign') {                       // clean grey paper to white, keep the ink
+    if (mode === 'sign' || mode === 'thumb') {   // clean grey paper to white, keep the ink
       const im = x.getImageData(0, 0, W, H), d = im.data;
       for (let i = 0; i < d.length; i += 4) { const l = d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; if (l > 175) { d[i] = d[i + 1] = d[i + 2] = 255; } }
       x.putImageData(im, 0, 0);
@@ -64,31 +64,45 @@ function render(src, W, H, mode) {
   return c;
 }
 
-// Largest JPEG quality whose size is <= max; also reports the size at top quality.
-async function encodeRange(c, min, max) {
-  const top = await toBlob(c, 0.98);
-  if (top.size <= max) return { blob: top, low: top.size < min };
-  let lo = 0.1, hi = 0.98, best = null;
-  for (let i = 0; i < 8; i++) { const q = (lo + hi) / 2, b = await toBlob(c, q); if (b.size <= max) { best = b; lo = q; } else hi = q; }
-  if (!best) return { blob: null };
-  return { blob: best, low: best.size < min };
+// Largest JPEG quality whose size is <= max.
+async function encodeMax(c, max) {
+  const top = await toBlob(c, 1);
+  if (top.size <= max) return top;
+  let lo = 0.1, hi = 1, best = null;
+  for (let i = 0; i < 9; i++) { const q = (lo + hi) / 2, b = await toBlob(c, q); if (b.size <= max) { best = b; lo = q; } else hi = q; }
+  return best;
+}
+
+// Forms often set a minimum file size that a clean, small JPG can't reach. Add blank comment (COM) segments
+// right after the JPEG header: the picture is unchanged and every viewer ignores them.
+async function padTo(blob, min) {
+  const need = min + 512 - blob.size;
+  if (need <= 0) return blob;
+  const src = new Uint8Array(await blob.arrayBuffer()), parts = [src.slice(0, 2)];
+  for (let left = need; left > 0;) {
+    const n = Math.min(65533, Math.max(4, left - 4)), seg = new Uint8Array(n + 4);
+    seg[0] = 0xFF; seg[1] = 0xFE; seg[2] = (n + 2) >> 8; seg[3] = (n + 2) & 255; seg.fill(0x20, 4);
+    parts.push(seg); left -= n + 4;
+  }
+  parts.push(src.slice(2));
+  return new Blob(parts, { type: 'image/jpeg' });
 }
 
 async function make(src, s) {
-  let W = s.w, H = s.h, out = null;
+  let W = s.w, H = s.h;
   const min = s.min * KB, max = s.max * KB;
-  for (let step = 0; step < 12; step++) {
+  for (let step = 0; step < 10; step++) {
     const c = render(src, W, H, s.mode);
-    const r = await encodeRange(c, min, max);
-    if (r.blob && !r.low) { out = { blob: r.blob, W, H, ok: true }; break; }
-    if (!s.flex) { out = { blob: r.blob || await toBlob(c, 0.1), W, H, ok: false, why: r.blob ? 'small' : 'big' }; break; }
-    // flexible size: grow when the file is too small, shrink when even low quality is too big
-    const f = r.blob ? 1.15 : 0.85;
-    const nW = Math.round(W * f), nH = Math.round(H * f);
-    if (nW > (s.maxW || s.w * 3) || nW < (s.minW || s.w / 3)) { out = { blob: r.blob || await toBlob(c, 0.1), W, H, ok: false, why: r.blob ? 'small' : 'big' }; break; }
+    const b = await encodeMax(c, max);
+    if (b) {
+      if (b.size >= min) return { blob: b, W, H, ok: true };
+      return { blob: await padTo(b, min), W, H, ok: true, padded: true };
+    }
+    // even low quality is too big: shrink the pixel size a little (only where the form allows it)
+    const nW = Math.round(W * 0.85), nH = Math.round(H * 0.85);
+    if (!s.flex || nW < (s.minW || s.w / 3)) return { blob: await toBlob(c, 0.1), W, H, ok: false };
     W = nW; H = nH;
   }
-  return out;
 }
 
 export function initExam(cfg) {
@@ -107,7 +121,6 @@ export function initExam(cfg) {
         const name = s.file + '.jpg';
         q('img').src = URL.createObjectURL(r.blob);
         q('.info').innerHTML = `<b>${r.W}×${r.H} px</b> · <b>${fmtSize(r.blob.size)}</b> · JPG` + (r.ok ? ' <span class="ok">✓ within ' + s.min + '–' + s.max + ' KB</span>'
-          : r.why === 'small' ? ` <span class="warn">⚠ below ${s.min} KB even at best quality — use a larger, sharper scan or photo</span>`
           : ` <span class="warn">⚠ still above ${s.max} KB — try a plainer background or a smaller pixel size</span>`);
         q('.dl').onclick = () => download(r.blob, name);
         res.hidden = false; st.textContent = '';
