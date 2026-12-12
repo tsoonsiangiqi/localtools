@@ -127,7 +127,10 @@ HI = {'hub': ('ऑनलाइन फॉर्म के लिए फोटो 
 ALL = list(EXAMS)
 
 
-def card(i, s):
+DOCLINK = {'ibps': 'india-ibps-bank-exam-photo', 'sbi': 'india-ibps-bank-exam-photo', 'upsc': 'india-upsc-application-photo'}
+
+
+def card(i, s, docslug=None):
     spec = f'{s["w"]}×{s["h"]} px · {s["min"]}–{s["max"]} KB · JPG'
     return f'''<div class="exam-card" data-slot="{i}">
       <h3>{e(s["label"])}</h3><p class="spec">{spec}</p>
@@ -135,7 +138,7 @@ def card(i, s):
       <input type="file" accept="image/*,.heic,.heif" hidden>
       <div class="st status"></div>
       <div class="res" hidden><img alt="{e(s["label"])} result"><div class="info"></div><button class="btn ghost dl" type="button">Download again</button></div>
-      <p class="spec" style="margin-top:10px">{e(s["note"])}</p>
+      <p class="spec" style="margin-top:10px">{e(s["note"])}{f' <a href="passport-photo/{docslug}.html">Need a white background? Use the photo maker →</a>' if docslug and s["mode"] == "photo" else ''}</p>
       <details><summary>Change size</summary>
         <label>Width <input class="w" type="number" min="1" value="{s["w"]}"></label><label>Height <input class="h" type="number" min="1" value="{s["h"]}"></label> px<br>
         <label>Min <input class="mn" type="number" min="0" value="{s["min"]}"></label><label>Max <input class="mx" type="number" min="1" value="{s["max"]}"></label> KB
@@ -184,7 +187,7 @@ def page(slug, X):
   <h1>{e(X['h1'])}</h1>
   <p class="sub">{e(X['sub'])}</p>
   <p class="answer"><b>Quick answer:</b> {e(answer)}</p>
-  <div class="exam-grid">{''.join(card(i, s) for i, s in enumerate(slots))}</div>
+  <div class="exam-grid">{''.join(card(i, s, DOCLINK.get(X['id'])) for i, s in enumerate(slots))}</div>
   <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
   <section class="content">
     <h2>{e(X['name'])} photo and signature size</h2>

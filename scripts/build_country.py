@@ -70,8 +70,10 @@ def hub(c):
     for f in forms:
         href = f.get('link') or f'country/{cid}.html#forms'
         tasks.append((f['title'], f['desc'], href))
+    seen = {t[2] for t in tasks}
     for d in docs:
-        tasks.append((f'{n} {d["name"]} photo', f'{d["widthMm"]}×{d["heightMm"]} mm ({d["widthPx"]}×{d["heightPx"]} px), {d["bgColorLabel"].lower()} background.', f'passport-photo/{d["slug"]}.html'))
+        if f'passport-photo/{d["slug"]}.html' in seen: continue
+        tasks.append((f'{n} {d["name"]} photo', f'{d["widthMm"]}×{d["heightMm"]} mm ({d["widthPx"]}×{d["heightPx"]} px), {d["bgColorLabel"].lower()} background' + (f', up to {d["maxKB"]} KB' if d.get('maxKB') else '') + '.', f'passport-photo/{d["slug"]}.html'))
     if cid in EU_SCHENGEN and SCHENGEN:
         sd = SCHENGEN['documents'][0]
         tasks.append(('Schengen visa photo', f'{sd["widthMm"]}×{sd["heightMm"]} mm for visas to {n} and the Schengen area.', f'passport-photo/{sd["slug"]}.html'))
@@ -110,7 +112,7 @@ def hub(c):
     ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
               {'@type': 'ListItem', 'position': 1, 'name': BRAND, 'item': f'{SITE}/'},
-              {'@type': 'ListItem', 'position': 2, 'name': 'Countries', 'item': f'{SITE}/country/'},
+              {'@type': 'ListItem', 'position': 2, 'name': 'Popular by Country', 'item': f'{SITE}/country/'},
               {'@type': 'ListItem', 'position': 3, 'name': n, 'item': url}]},
           {'@context': 'https://schema.org', '@type': 'ItemList', 'name': f'Top photo and document tasks in {n}',
            'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t, 'url': f'{SITE}/{h.split("#")[0]}'} for i, (t, d_, h) in enumerate(tasks)]},
@@ -135,7 +137,7 @@ def hub(c):
 <body>
 {NAV}
 <main>
-  <p class="center"><a class="badge" href="country/" style="text-decoration:none">🌏 Countries</a></p>
+  <p class="center"><a class="badge" href="country/" style="text-decoration:none">🌏 Popular by Country</a></p>
   <h1>{flag} {e(n)}: photo sizes &amp; online form tools</h1>
   <p class="sub">Official passport, visa and ID photo sizes for {e(n)}, plus the tools people use most for online applications — free and private.</p>
   <p class="answer"><b>Quick answer:</b> {e(answer)} <a href="passport-photo/{md["slug"]}.html">Make it now →</a></p>
@@ -153,7 +155,7 @@ def hub(c):
     {fblock}
     <h2>FAQ</h2>{faqh}
     <p style="color:var(--muted)">Checked in December 2026. Requirements can change, so compare with the official notice before you submit.</p>
-    <h2>Other countries</h2><p><a href="country/">All countries →</a></p>
+    <h2>Other countries</h2><p><a href="country/">Popular by Country →</a></p>
   </section>
 </main>
 {FOOT}
@@ -172,7 +174,7 @@ for c in COUNTRIES:
 # ---- index
 cards = ''.join(f'<a class="cty" href="country/{c["id"]}.html" data-n="{e(cname(c).lower())}"><span class="fl">{c.get("flag", "")}</span>{e(cname(c))}</a>'
                 for c in sorted(COUNTRIES, key=cname))
-ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Photo sizes and online form tools by country',
+ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Popular by Country: photo sizes and online form tools',
       'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': cname(c), 'url': f'{SITE}/country/{c["id"]}.html'} for i, c in enumerate(sorted(COUNTRIES, key=cname))]}
 idx = f'''<!DOCTYPE html>
 <html lang="en">
@@ -180,7 +182,7 @@ idx = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <base href="../">
-<title>Photo Sizes &amp; Online Form Tools by Country – {len(COUNTRIES)} Countries | PDFfoto</title>
+<title>Popular by Country – Photo Sizes &amp; Online Form Tools – {len(COUNTRIES)} Countries | PDFfoto</title>
 <meta name="description" content="Pick your country for its official passport, visa and ID photo sizes and the photo, signature and PDF tools people use most for online applications. {len(COUNTRIES)} countries, free, nothing uploaded.">
 <link rel="canonical" href="{SITE}/country/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -193,8 +195,8 @@ idx = f'''<!DOCTYPE html>
 <body>
 {NAV}
 <main>
-  <h1>Choose your country</h1>
-  <p class="sub">Official photo sizes and the tools people use most for online applications in each country.</p>
+  <h1>Popular by Country</h1>
+  <p class="sub">Pick your country to see the photo sizes and tools people there use most — every tool opens with that country’s official size and background already set.</p>
   <p class="center"><input id="q" placeholder="Search a country…" style="font-size:17px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;width:min(420px,90%)"></p>
   <div class="cty-grid" id="list">{cards}</div>
 </main>

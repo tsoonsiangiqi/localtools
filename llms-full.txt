@@ -46,6 +46,7 @@ Sizes: width x height in millimetres; digital size in pixels. Always confirm wit
 ## Bangladesh
 - Bangladesh Passport: 45x55 mm, 531x650 px, background: Plain white, head ~39.6 mm. Maker: https://pdffoto.com/passport-photo/bangladesh-passport-photo.html
 - Bangladesh e-Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/bangladesh-evisa-photo.html
+- Bangladesh Government Job Application (Teletalk): 25.4x25.4 mm, 300x300 px, background: White or light, head ~18.3 mm. Maker: https://pdffoto.com/passport-photo/bangladesh-job-application-photo.html
 
 ## Belarus
 - Belarus Passport: 40x50 mm, 472x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/belarus-passport-photo.html
@@ -89,6 +90,8 @@ Sizes: width x height in millimetres; digital size in pixels. Always confirm wit
 - China Visa: 33x48 mm, 390x567 px, background: Plain white, head ~30.5 mm. Maker: https://pdffoto.com/passport-photo/china-visa-photo.html
 - China Passport: 33x48 mm, 390x567 px, background: Plain white, head ~30.5 mm. Maker: https://pdffoto.com/passport-photo/china-passport-photo.html
 - China Green Card: 33x48 mm, 390x567 px, background: Plain white, head ~30.5 mm. Maker: https://pdffoto.com/passport-photo/china-green-card-photo.html
+- China NCRE Computer Exam (全国计算机等级考试): 33x48 mm, 390x567 px, background: Plain light, head ~30.5 mm. Maker: https://pdffoto.com/passport-photo/china-ncre-exam-photo.html
+- China Civil Service Exam (国考): 25x35 mm, 295x413 px, background: Blue or white, head ~24 mm. Maker: https://pdffoto.com/passport-photo/china-civil-service-exam-photo.html
 
 ## Colombia
 - Colombia Passport: 30x40 mm, 354x472 px, background: Plain white, head ~27 mm. Maker: https://pdffoto.com/passport-photo/colombia-passport-photo.html
@@ -189,6 +192,8 @@ Sizes: width x height in millimetres; digital size in pixels. Always confirm wit
 - India PCC (Police Clearance Certificate): 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/india-pcc-photo.html
 - India Driving License: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/india-driving-license-photo.html
 - India Voter ID: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/india-voter-id-photo.html
+- India IBPS / SBI Bank Exam: 35x40 mm, 200x230 px, background: White or light, head ~30 mm. Maker: https://pdffoto.com/passport-photo/india-ibps-bank-exam-photo.html
+- India UPSC Application: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/india-upsc-application-photo.html
 
 ## Indonesia (official: https://www.imigrasi.go.id/)
 - Indonesia Passport 4×6cm: 40x60 mm, 472x709 px, background: Red, head ~36 mm. Maker: https://pdffoto.com/passport-photo/indonesia-passport-photo.html
@@ -197,6 +202,7 @@ Sizes: width x height in millimetres; digital size in pixels. Always confirm wit
 - Indonesia Visa 35×45mm: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/indonesia-visa-photo-35x45.html
 - Indonesia EVoA: 40x60 mm, 472x709 px, background: Red, head ~36 mm. Maker: https://pdffoto.com/passport-photo/indonesia-evoa-photo.html
 - Indonesia E-Visa: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/indonesia-evisa-photo.html
+- Indonesia CPNS / SSCASN Pas Foto 4×6: 40x60 mm, 472x709 px, background: Plain red (unless the formation announcement says otherwise), head ~36 mm. Maker: https://pdffoto.com/passport-photo/indonesia-cpns-sscasn-pas-foto.html
 
 ## Iran
 - Iran Passport: 40x60 mm, 472x709 px, background: Plain white, head ~36 mm. Maker: https://pdffoto.com/passport-photo/iran-passport-photo.html
@@ -265,6 +271,7 @@ Sizes: width x height in millimetres; digital size in pixels. Always confirm wit
 - Malaysia Passport: 35x50 mm, 413x591 px, background: Plain white, head ~27.5 mm. Maker: https://pdffoto.com/passport-photo/malaysia-passport-photo.html
 - Malaysia Visa: 35x50 mm, 413x591 px, background: Plain white, head ~27.5 mm. Maker: https://pdffoto.com/passport-photo/malaysia-visa-photo.html
 - Malaysia eVISA / eNTRI: 35x50 mm, 413x591 px, background: Plain white, head ~27.5 mm. Maker: https://pdffoto.com/passport-photo/malaysia-evisa-photo.html
+- Malaysia SPA Job Application (MyResume): 35x50 mm, 413x591 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/malaysia-spa-job-application-photo.html
 
 ## Malta
 - Malta Passport: 35x45 mm, 413x531 px, background: Plain light grey or white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/malta-passport-photo.html
@@ -293,6 +300,7 @@ Sizes: width x height in millimetres; digital size in pixels. Always confirm wit
 ## Nepal
 - Nepal Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/nepal-passport-photo.html
 - Nepal Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/nepal-visa-photo.html
+- Nepal Lok Sewa (PSC) Online Form: 25.4x29.6 mm, 300x350 px, background: Plain white, head ~21.3 mm. Maker: https://pdffoto.com/passport-photo/nepal-lok-sewa-psc-photo.html
 
 ## Netherlands
 - Netherlands Schengen Visa & Passport: 35x45 mm, 413x531 px, background: Plain light grey, head ~34 mm. Maker: https://pdffoto.com/passport-photo/netherlands-passport-photo.html
@@ -322,6 +330,7 @@ Sizes: width x height in millimetres; digital size in pixels. Always confirm wit
 - Pakistan Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/pakistan-passport-photo.html
 - Pakistan CNIC / NICOP: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/pakistan-cnic-photo.html
 - Pakistan Driver's Licence: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/pakistan-drivers-licence-photo.html
+- Pakistan PPSC Online Application: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/pakistan-ppsc-application-photo.html
 
 ## Peru
 - Peru Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/peru-passport-photo.html
@@ -330,6 +339,7 @@ Sizes: width x height in millimetres; digital size in pixels. Always confirm wit
 - Philippines Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/philippines-passport-photo.html
 - Philippines Visa: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/philippines-visa-photo.html
 - Philippines NBI Clearance: 51x51 mm, 600x600 px, background: Plain white, head ~30 mm. Maker: https://pdffoto.com/passport-photo/philippines-nbi-clearance-photo.html
+- Philippines Civil Service Exam ID: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/philippines-civil-service-exam-photo.html
 
 ## Poland
 - Poland Passport: 35x45 mm, 413x531 px, background: Plain white, head ~34 mm. Maker: https://pdffoto.com/passport-photo/poland-passport-photo.html

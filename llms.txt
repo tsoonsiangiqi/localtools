@@ -1,6 +1,6 @@
 # PDFfoto
 
-> Free, private image and PDF tools that run entirely in the browser. Includes a passport, visa and ID photo maker for 103 countries (276 documents) with official sizes, AI background removal and printable 4x6 sheets. Photos are never uploaded.
+> Free, private image and PDF tools that run entirely in the browser. Includes a passport, visa and ID photo maker for 103 countries (286 documents) with official sizes, AI background removal and printable 4x6 sheets. Photos are never uploaded.
 
 ## Passport photo sizes
 - [All countries](https://pdffoto.com/passport-photo/)
