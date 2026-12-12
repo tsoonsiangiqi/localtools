@@ -97,9 +97,26 @@ function showInfo() {
       <div><b>인화 크기</b><br>${doc.widthMm} × ${doc.heightMm} mm</div>
       <div><b>디지털 크기</b><br>${doc.widthPx} × ${doc.heightPx} px</div>
       <div><b>배경</b><br>${esc(doc.background)}</div>
-      <div><b>머리 (턱–정수리)</b><br>≈ ${doc.headMm} mm</div></div>
+      <div><b>머리 (턱–정수리)</b><br>≈ ${doc.headMm} mm</div>${doc.maxKB ? `<div><b>File size</b><br>${doc.minKB ? doc.minKB + '–' : 'up to '}${doc.maxKB} KB JPG</div>` : ''}</div>
     <ul style="margin:10px 0 0;padding-left:20px">${li}</ul>
     ${country.official ? `<p style="margin:8px 0 0">공식 규정: <a href="${country.official}" target="_blank" rel="noopener">${new URL(country.official).host}</a></p>` : ''}`;
+}
+// Forms with a KB limit: highest JPEG quality under the maximum; blank COM padding up to the minimum.
+async function fitKB(c, minKB, maxKB) {
+  const enc = q => new Promise(r => c.toBlob(r, 'image/jpeg', q));
+  let b = await enc(0.95);
+  if (b.size > maxKB * 1024) {
+    let lo = 0.1, hi = 0.95, best = null;
+    for (let i = 0; i < 9; i++) { const q = (lo + hi) / 2, t = await enc(q); if (t.size <= maxKB * 1024) { best = t; lo = q; } else hi = q; }
+    b = best || await enc(0.1);
+  }
+  const need = minKB * 1024 + 512 - b.size;
+  if (minKB && need > 0) {
+    const src = new Uint8Array(await b.arrayBuffer()), parts = [src.slice(0, 2)];
+    for (let left = need; left > 0;) { const n = Math.min(65533, Math.max(4, left - 4)), seg = new Uint8Array(n + 4); seg[0] = 0xFF; seg[1] = 0xFE; seg[2] = (n + 2) >> 8; seg[3] = (n + 2) & 255; seg.fill(0x20, 4); parts.push(seg); left -= n + 4; }
+    parts.push(src.slice(2)); b = new Blob(parts, { type: 'image/jpeg' });
+  }
+  return b;
 }
 const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
@@ -201,8 +218,12 @@ export async function initIdPhoto(preset) {
   setCountry(country.id, hit && hit[1].slug);
   ['zoom', 'dx', 'dy', 'guides'].forEach(id => $(id).addEventListener('input', render));
   $('reset').onclick = () => { $('zoom').value = 100; $('dx').value = 0; $('dy').value = 0; render(); };
-  const save = (canvas, suffix) => canvas.toBlob(b => { const n = `${srcName}-${doc.slug}-${suffix}.jpg`; download(b, n); saveHistory(b, n, 'ID photo'); }, 'image/jpeg', 0.95);
-  $('dl1').onclick = () => { if (!cut) return; window.pfTrack?.('idphoto_download', { country: country.id, document: doc.slug, kind: 'digital' }); save(compose(doc.widthPx, doc.heightPx), 'digital'); };
+  const save = async (canvas, suffix, kb) => {
+    let b = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.95));
+    if (kb && doc.maxKB) b = await fitKB(canvas, doc.minKB || 0, doc.maxKB);
+    const n = `${srcName}-${doc.slug}-${suffix}.jpg`; download(b, n); saveHistory(b, n, 'ID photo');
+  };
+  $('dl1').onclick = () => { if (!cut) return; window.pfTrack?.('idphoto_download', { country: country.id, document: doc.slug, kind: 'digital' }); save(compose(doc.widthPx, doc.heightPx), 'digital', true); };
   $('dl2').onclick = () => { if (!cut) return; window.pfTrack?.('idphoto_download', { country: country.id, document: doc.slug, kind: 'print_sheet' }); save($('sheet'), 'print-4x6'); };
   setupDrop($('drop'), $('file'), f => run(f[0]));
   render();

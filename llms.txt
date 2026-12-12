@@ -1,6 +1,6 @@
 # PDFfoto
 
-> Free, private image and PDF tools that run entirely in the browser. Includes a passport, visa and ID photo maker for 103 countries (276 documents) with official sizes, AI background removal and printable 4x6 sheets. Photos are never uploaded.
+> Free, private image and PDF tools that run entirely in the browser. Includes a passport, visa and ID photo maker for 103 countries (286 documents) with official sizes, AI background removal and printable 4x6 sheets. Photos are never uploaded.
 
 ## Passport photo sizes
 - [All countries](https://pdffoto.com/passport-photo/)
@@ -34,88 +34,208 @@
 - [Merge PDF](https://pdffoto.com/merge-pdf.html)
 - [JPG to PDF](https://pdffoto.com/jpg-to-pdf.html)
 
-## PDF tools
-- [PDF to JPG](https://pdffoto.com/pdf-to-jpg.html)
-- [Compress PDF](https://pdffoto.com/compress-pdf.html)
-- [Split PDF](https://pdffoto.com/split-pdf.html)
-- [Merge PDF](https://pdffoto.com/merge-pdf.html)
-- [JPG to PDF](https://pdffoto.com/jpg-to-pdf.html)
-- [Word to PDF](https://pdffoto.com/word-to-pdf.html)
-- [Sign PDF](https://pdffoto.com/sign-pdf.html)
-- [Organize PDF](https://pdffoto.com/organize-pdf.html)
-- [Rotate PDF](https://pdffoto.com/rotate-pdf.html)
-- [Add page numbers to PDF](https://pdffoto.com/add-page-numbers-pdf.html)
-- [Add watermark to PDF](https://pdffoto.com/watermark-pdf.html)
-- [PDF to Text](https://pdffoto.com/pdf-to-text.html)
-
-## Photo editing
-- [Remove objects from photo (AI eraser)](https://pdffoto.com/remove-objects.html)
-- [Resize image (pixels, cm, KB)](https://pdffoto.com/resize-image.html)
-- [Add watermark to photo](https://pdffoto.com/add-watermark-to-photo.html)
-- [Compress image to 20KB/50KB/100KB](https://pdffoto.com/compress-image.html)
-
-## Calculators (installable)
-- [Percentage](https://pdffoto.com/calc/percentage-calculator.html)
-- [Age](https://pdffoto.com/calc/age-calculator.html)
-- [Days between dates](https://pdffoto.com/calc/days-between-dates.html)
-- [BMI](https://pdffoto.com/calc/bmi-calculator.html)
-- [Loan and mortgage](https://pdffoto.com/calc/loan-calculator.html)
-- [Compound interest](https://pdffoto.com/calc/compound-interest-calculator.html)
-- [Discount](https://pdffoto.com/calc/discount-calculator.html)
-- [Tip and split bill](https://pdffoto.com/calc/tip-calculator.html)
-- [Work hours](https://pdffoto.com/calc/hours-calculator.html)
-
-## Full data
-- [All photo specifications as text](https://pdffoto.com/llms-full.txt)
-
-## Popular tasks
-- [Compress PDF to 100 KB](https://pdffoto.com/compress-pdf-to-100kb.html): Compress a PDF to 100 KB or less for free. Made for upload limits on job, visa, exam and government forms. Works in your browser — no upload, no sign-up, no watermark.
-- [Compress PDF to 200 KB](https://pdffoto.com/compress-pdf-to-200kb.html): Compress a PDF to 200 KB or less for free. Made for upload limits on job, visa, exam and government forms. Works in your browser — no upload, no sign-up, no watermark.
-- [Compress PDF to 500 KB](https://pdffoto.com/compress-pdf-to-500kb.html): Compress a PDF to 500 KB or less for free. Made for upload limits on job, visa, exam and government forms. Works in your browser — no upload, no sign-up, no watermark.
-- [Compress PDF to 1 MB](https://pdffoto.com/compress-pdf-to-1mb.html): Compress a PDF to 1 MB or less for free. Made for upload limits on job, visa, exam and government forms. Works in your browser — no upload, no sign-up, no watermark.
-- [Compress PDF to 2 MB](https://pdffoto.com/compress-pdf-to-2mb.html): Compress a PDF to 2 MB or less for free. Made for upload limits on job, visa, exam and government forms. Works in your browser — no upload, no sign-up, no watermark.
-- [Compress Image to 20 KB](https://pdffoto.com/compress-image-to-20kb.html): Reduce a photo or image to 20 KB for free, for online forms, exams and job applications. JPG, PNG, WebP, batch. Runs in your browser — no upload.
-- [Compress Image to 50 KB](https://pdffoto.com/compress-image-to-50kb.html): Reduce a photo or image to 50 KB for free, for online forms, exams and job applications. JPG, PNG, WebP, batch. Runs in your browser — no upload.
-- [Compress Image to 100 KB](https://pdffoto.com/compress-image-to-100kb.html): Reduce a photo or image to 100 KB for free, for online forms, exams and job applications. JPG, PNG, WebP, batch. Runs in your browser — no upload.
-- [Compress Image to 200 KB](https://pdffoto.com/compress-image-to-200kb.html): Reduce a photo or image to 200 KB for free, for online forms, exams and job applications. JPG, PNG, WebP, batch. Runs in your browser — no upload.
-- [Change Photo Background to White](https://pdffoto.com/change-background-to-white.html): Change the background of any photo to white in one click. AI removes the old background and fills it with white — ideal for passport photos, CVs and product photos. Free, no upload, no watermark.
-- [Change Photo Background to Blue](https://pdffoto.com/change-background-to-blue.html): Change the background of any photo to blue in one click. AI removes the old background and fills it with blue — the colour many ID cards and visas ask for. Free, no upload, no watermark.
-- [Change Photo Background to Red](https://pdffoto.com/change-background-to-red.html): Change the background of any photo to red in one click. AI removes the old background and fills it with red — the colour used for many Asian ID and visa photos. Free, no upload, no watermark.
-- [Passport Photo Background Change](https://pdffoto.com/passport-photo-background-change.html): Change your passport size photo background to white, blue or red online for free. AI background removal in your browser — no upload. Then crop to the official size for 103 countries.
-- [Image to PDF](https://pdffoto.com/image-to-pdf.html): Convert images to PDF for free: JPG, PNG, WebP and iPhone HEIC photos into one PDF or one PDF per image. Reorder, rotate, A4 or Letter. Runs in your browser.
-- [PNG to PDF](https://pdffoto.com/png-to-pdf.html): Convert PNG to PDF for free. Keep full quality, combine many PNG screenshots into one PDF, choose page size and orientation. Runs in your browser, nothing uploaded.
-- [2x2 Photo Maker](https://pdffoto.com/2x2-photo-maker.html): Make a 2x2 inch photo online for free: US passport and visa size (51×51 mm, 600×600 px), white background, correct head size. Print on a 4x6 sheet. No upload.
-- [Passport Size Photo Maker](https://pdffoto.com/passport-size-photo-maker.html): Make a passport size photo online for free: 35×45 mm (3.5×4.5 cm), white background, print sheet. Works for Indian passport, PAN, Aadhaar update and job forms. No upload.
-- [35×45 mm Photo Maker](https://pdffoto.com/35x45-photo-maker.html): Create a 35×45 mm photo online for free — the size for Schengen visas, UK, EU and many Asian passports. Light background, correct head size, 4x6 print sheet. No upload.
-- [3×4 Photo Maker](https://pdffoto.com/3x4-photo-maker.html): Make a 3x4 photo (3×4 cm) online for free for ID cards, school, job and exam forms. White background, correct crop, print sheet. Runs in your browser — no upload.
-- [4×6 cm Photo Maker](https://pdffoto.com/4x6-photo-maker.html): Make a 4x6 cm photo online for free — the Indonesian passport and many visa sizes. Correct crop and background, printable sheet, no upload.
-- [Quitar Fondo de Imagen](https://pdffoto.com/es/quitar-fondo.html) (es)
-- [Comprimir PDF](https://pdffoto.com/es/comprimir-pdf.html) (es)
-- [Unir PDF](https://pdffoto.com/es/unir-pdf.html) (es)
-- [JPG a PDF](https://pdffoto.com/es/jpg-a-pdf.html) (es)
-- [Firmar PDF](https://pdffoto.com/es/firmar-pdf.html) (es)
-- [Foto para Pasaporte (EE. UU.)](https://pdffoto.com/es/foto-pasaporte.html) (es)
-- [Remover Fundo de Imagem](https://pdffoto.com/pt/remover-fundo.html) (pt)
-- [Comprimir PDF](https://pdffoto.com/pt/comprimir-pdf.html) (pt)
-- [Juntar PDF](https://pdffoto.com/pt/juntar-pdf.html) (pt)
-- [JPG para PDF](https://pdffoto.com/pt/jpg-para-pdf.html) (pt)
-- [Assinar PDF](https://pdffoto.com/pt/assinar-pdf.html) (pt)
-- [Foto 3x4 Online](https://pdffoto.com/pt/foto-3x4.html) (pt)
-- [Hapus Background Foto](https://pdffoto.com/id/hapus-background.html) (id)
-- [Kompres PDF](https://pdffoto.com/id/kompres-pdf.html) (id)
-- [Gabung PDF](https://pdffoto.com/id/gabung-pdf.html) (id)
-- [JPG ke PDF](https://pdffoto.com/id/jpg-ke-pdf.html) (id)
-- [Tanda Tangan PDF](https://pdffoto.com/id/tanda-tangan-pdf.html) (id)
-- [Pas Foto 3x4 Online](https://pdffoto.com/id/pas-foto.html) (id)
-- [Supprimer l’Arrière-Plan](https://pdffoto.com/fr/supprimer-arriere-plan.html) (fr)
-- [Compresser PDF](https://pdffoto.com/fr/compresser-pdf.html) (fr)
-- [Fusionner PDF](https://pdffoto.com/fr/fusionner-pdf.html) (fr)
-- [JPG en PDF](https://pdffoto.com/fr/jpg-en-pdf.html) (fr)
-- [Signer un PDF](https://pdffoto.com/fr/signer-pdf.html) (fr)
-- [Photo d’Identité en Ligne](https://pdffoto.com/fr/photo-identite.html) (fr)
-- [Hintergrund Entfernen](https://pdffoto.com/de/hintergrund-entfernen.html) (de)
-- [PDF Verkleinern](https://pdffoto.com/de/pdf-verkleinern.html) (de)
-- [PDF Zusammenfügen](https://pdffoto.com/de/pdf-zusammenfuegen.html) (de)
-- [JPG in PDF](https://pdffoto.com/de/jpg-in-pdf.html) (de)
-- [PDF Unterschreiben](https://pdffoto.com/de/pdf-unterschreiben.html) (de)
-- [Passbild Online Erstellen](https://pdffoto.com/de/passbild.html) (de)
+## Countries
+- [Popular by Country](https://pdffoto.com/country/): photo sizes and online form tools for 102 countries
+- [Afghanistan](https://pdffoto.com/country/afghanistan.html): Afghanistan passport photo 40×45 mm, visa and ID photo sizes, online form tools
+- [Albania](https://pdffoto.com/country/albania.html): Albania passport photo 40×50 mm, visa and ID photo sizes, online form tools
+- [Algeria](https://pdffoto.com/country/algeria.html): Algeria passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Argentina](https://pdffoto.com/country/argentina.html): Argentina passport photo 40×40 mm, visa and ID photo sizes, online form tools
+- [Armenia](https://pdffoto.com/country/armenia.html): Armenia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Australia](https://pdffoto.com/country/australia.html): Australia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Austria](https://pdffoto.com/country/austria.html): Austria passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Azerbaijan](https://pdffoto.com/country/azerbaijan.html): Azerbaijan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Bahrain](https://pdffoto.com/country/bahrain.html): Bahrain passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Bangladesh](https://pdffoto.com/country/bangladesh.html): Bangladesh passport photo 45×55 mm, visa and ID photo sizes, online form tools
+- [Belarus](https://pdffoto.com/country/belarus.html): Belarus passport photo 40×50 mm, visa and ID photo sizes, online form tools
+- [Belgium](https://pdffoto.com/country/belgium.html): Belgium passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Bosnia and Herzegovina](https://pdffoto.com/country/bosnia.html): Bosnia and Herzegovina passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Brazil](https://pdffoto.com/country/brazil.html): Brazil passport photo 50×70 mm, visa and ID photo sizes, online form tools
+- [Bulgaria](https://pdffoto.com/country/bulgaria.html): Bulgaria passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Cambodia](https://pdffoto.com/country/cambodia.html): Cambodia passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Cameroon](https://pdffoto.com/country/cameroon.html): Cameroon passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Canada](https://pdffoto.com/country/canada.html): Canada passport photo 50×70 mm, visa and ID photo sizes, online form tools
+- [Chile](https://pdffoto.com/country/chile.html): Chile passport photo 45×45 mm, visa and ID photo sizes, online form tools
+- [China](https://pdffoto.com/country/china.html): China passport photo 33×48 mm, visa and ID photo sizes, online form tools
+- [Colombia](https://pdffoto.com/country/colombia.html): Colombia passport photo 30×40 mm, visa and ID photo sizes, online form tools
+- [Croatia](https://pdffoto.com/country/croatia.html): Croatia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Cyprus](https://pdffoto.com/country/cyprus.html): Cyprus passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Czech Republic](https://pdffoto.com/country/czech-republic.html): Czech Republic passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Denmark](https://pdffoto.com/country/denmark.html): Denmark passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Dominican Republic](https://pdffoto.com/country/dominican-republic.html): Dominican Republic passport photo 51×51 mm, visa and ID photo sizes, online form tools
+- [Egypt](https://pdffoto.com/country/egypt.html): Egypt passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Estonia](https://pdffoto.com/country/estonia.html): Estonia passport photo 40×50 mm, visa and ID photo sizes, online form tools
+- [Ethiopia](https://pdffoto.com/country/ethiopia.html): Ethiopia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Finland](https://pdffoto.com/country/finland.html): Finland passport photo 36×47 mm, visa and ID photo sizes, online form tools
+- [France](https://pdffoto.com/country/france.html): France passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Georgia](https://pdffoto.com/country/georgia.html): Georgia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Germany](https://pdffoto.com/country/germany.html): Germany passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Ghana](https://pdffoto.com/country/ghana.html): Ghana passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Greece](https://pdffoto.com/country/greece.html): Greece passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Hong Kong](https://pdffoto.com/country/hong-kong.html): Hong Kong passport photo 40×50 mm, visa and ID photo sizes, online form tools
+- [Hungary](https://pdffoto.com/country/hungary.html): Hungary passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Iceland](https://pdffoto.com/country/iceland.html): Iceland passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [India](https://pdffoto.com/country/india.html): India passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Indonesia](https://pdffoto.com/country/indonesia.html): Indonesia passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Iran](https://pdffoto.com/country/iran.html): Iran passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Iraq](https://pdffoto.com/country/iraq.html): Iraq passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Ireland](https://pdffoto.com/country/ireland.html): Ireland passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Israel](https://pdffoto.com/country/israel.html): Israel passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Italy](https://pdffoto.com/country/italy.html): Italy passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Japan](https://pdffoto.com/country/japan.html): Japan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Jordan](https://pdffoto.com/country/jordan.html): Jordan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Kazakhstan](https://pdffoto.com/country/kazakhstan.html): Kazakhstan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Kenya](https://pdffoto.com/country/kenya.html): Kenya passport photo 51×51 mm, visa and ID photo sizes, online form tools
+- [Kuwait](https://pdffoto.com/country/kuwait.html): Kuwait passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Kyrgyzstan](https://pdffoto.com/country/kyrgyzstan.html): Kyrgyzstan passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Latvia](https://pdffoto.com/country/latvia.html): Latvia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Lebanon](https://pdffoto.com/country/lebanon.html): Lebanon passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Lithuania](https://pdffoto.com/country/lithuania.html): Lithuania passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Malaysia](https://pdffoto.com/country/malaysia.html): Malaysia passport photo 35×50 mm, visa and ID photo sizes, online form tools
+- [Malta](https://pdffoto.com/country/malta.html): Malta passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Mexico](https://pdffoto.com/country/mexico.html): Mexico passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Moldova](https://pdffoto.com/country/moldova.html): Moldova passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Montenegro](https://pdffoto.com/country/montenegro.html): Montenegro passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Morocco](https://pdffoto.com/country/morocco.html): Morocco passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Myanmar](https://pdffoto.com/country/myanmar.html): Myanmar passport photo 38×48 mm, visa and ID photo sizes, online form tools
+- [Nepal](https://pdffoto.com/country/nepal.html): Nepal passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Netherlands](https://pdffoto.com/country/netherlands.html): Netherlands passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [New Zealand](https://pdffoto.com/country/new-zealand.html): New Zealand passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Nigeria](https://pdffoto.com/country/nigeria.html): Nigeria passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [North Macedonia](https://pdffoto.com/country/north-macedonia.html): North Macedonia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Norway](https://pdffoto.com/country/norway.html): Norway passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Oman](https://pdffoto.com/country/oman.html): Oman passport photo 43×55 mm, visa and ID photo sizes, online form tools
+- [Pakistan](https://pdffoto.com/country/pakistan.html): Pakistan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Peru](https://pdffoto.com/country/peru.html): Peru passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Philippines](https://pdffoto.com/country/philippines.html): Philippines passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Poland](https://pdffoto.com/country/poland.html): Poland passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Portugal](https://pdffoto.com/country/portugal.html): Portugal passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Qatar](https://pdffoto.com/country/qatar.html): Qatar passport photo 38×48 mm, visa and ID photo sizes, online form tools
+- [Romania](https://pdffoto.com/country/romania.html): Romania passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Russia](https://pdffoto.com/country/russia.html): Russia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Saudi Arabia](https://pdffoto.com/country/saudi-arabia.html): Saudi Arabia passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Senegal](https://pdffoto.com/country/senegal.html): Senegal passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Serbia](https://pdffoto.com/country/serbia.html): Serbia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Singapore](https://pdffoto.com/country/singapore.html): Singapore passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Slovakia](https://pdffoto.com/country/slovakia.html): Slovakia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Slovenia](https://pdffoto.com/country/slovenia.html): Slovenia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [South Africa](https://pdffoto.com/country/south-africa.html): South Africa passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [South Korea](https://pdffoto.com/country/south-korea.html): South Korea passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Spain](https://pdffoto.com/country/spain.html): Spain passport photo 26×32 mm, visa and ID photo sizes, online form tools
+- [Sri Lanka](https://pdffoto.com/country/sri-lanka.html): Sri Lanka passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Sudan](https://pdffoto.com/country/sudan.html): Sudan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Sweden](https://pdffoto.com/country/sweden.html): Sweden passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Switzerland](https://pdffoto.com/country/switzerland.html): Switzerland passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Taiwan](https://pdffoto.com/country/taiwan.html): Taiwan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Tanzania](https://pdffoto.com/country/tanzania.html): Tanzania passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Thailand](https://pdffoto.com/country/thailand.html): Thailand passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Tunisia](https://pdffoto.com/country/tunisia.html): Tunisia passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Turkey](https://pdffoto.com/country/turkey.html): Turkey passport photo 50×60 mm, visa and ID photo sizes, online form tools
+- [Ukraine](https://pdffoto.com/country/ukraine.html): Ukraine passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [United Arab Emirates](https://pdffoto.com/country/uae.html): United Arab Emirates passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [United Kingdom](https://pdffoto.com/country/uk.html): United Kingdom passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [United States](https://pdffoto.com/country/us.html): United States passport photo 51×51 mm, visa and ID photo sizes, online form tools
+- [Uzbekistan](https://pdffoto.com/country/uzbekistan.html): Uzbekistan passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Venezuela](https://pdffoto.com/country/venezuela.html): Venezuela passport photo 51×51 mm, visa and ID photo sizes, online form tools
+- [Vietnam](https://pdffoto.com/country/vietnam.html): Vietnam passport photo 40×60 mm, visa and ID photo sizes, online form tools
+- [Yemen](https://pdffoto.com/country/yemen.html): Yemen passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Malaysia](https://pdffoto.com/ms/country/malaysia.html) (ms)
+- [Indonesia](https://pdffoto.com/id/country/indonesia.html) (id)
+- [ประเทศไทย](https://pdffoto.com/th/country/thailand.html) (th)
+- [대한민국](https://pdffoto.com/ko/country/south-korea.html) (ko)
+- [中国](https://pdffoto.com/zh/country/china.html) (zh)
+- [台湾](https://pdffoto.com/zh/country/taiwan.html) (zh)
+- [香港](https://pdffoto.com/zh/country/hong-kong.html) (zh)
+- [新加坡](https://pdffoto.com/zh/country/singapore.html) (zh)
+- [马来西亚](https://pdffoto.com/zh/country/malaysia.html) (zh)
+- [España](https://pdffoto.com/es/country/spain.html) (es)
+- [México](https://pdffoto.com/es/country/mexico.html) (es)
+- [Argentina](https://pdffoto.com/es/country/argentina.html) (es)
+- [Colombia](https://pdffoto.com/es/country/colombia.html) (es)
+- [Perú](https://pdffoto.com/es/country/peru.html) (es)
+- [Chile](https://pdffoto.com/es/country/chile.html) (es)
+- [Venezuela](https://pdffoto.com/es/country/venezuela.html) (es)
+- [República Dominicana](https://pdffoto.com/es/country/dominican-republic.html) (es)
+- [Brasil](https://pdffoto.com/pt/country/brazil.html) (pt)
+- [Portugal](https://pdffoto.com/pt/country/portugal.html) (pt)
+- [France](https://pdffoto.com/fr/country/france.html) (fr)
+- [Belgique](https://pdffoto.com/fr/country/belgium.html) (fr)
+- [Suisse](https://pdffoto.com/fr/country/switzerland.html) (fr)
+- [Maroc](https://pdffoto.com/fr/country/morocco.html) (fr)
+- [Tunisie](https://pdffoto.com/fr/country/tunisia.html) (fr)
+- [Algérie](https://pdffoto.com/fr/country/algeria.html) (fr)
+- [Sénégal](https://pdffoto.com/fr/country/senegal.html) (fr)
+- [Cameroun](https://pdffoto.com/fr/country/cameroon.html) (fr)
+- [Canada](https://pdffoto.com/fr/country/canada.html) (fr)
+- [Deutschland](https://pdffoto.com/de/country/germany.html) (de)
+- [Österreich](https://pdffoto.com/de/country/austria.html) (de)
+- [Schweiz](https://pdffoto.com/de/country/switzerland.html) (de)
+- [日本](https://pdffoto.com/ja/country/japan.html) (ja)
+- [भारत](https://pdffoto.com/hi/country/india.html) (hi)
+- [مصر](https://pdffoto.com/ar/country/egypt.html) (ar)
+- [السعودية](https://pdffoto.com/ar/country/saudi-arabia.html) (ar)
+- [الإمارات](https://pdffoto.com/ar/country/uae.html) (ar)
+- [قطر](https://pdffoto.com/ar/country/qatar.html) (ar)
+- [الكويت](https://pdffoto.com/ar/country/kuwait.html) (ar)
+- [البحرين](https://pdffoto.com/ar/country/bahrain.html) (ar)
+- [عُمان](https://pdffoto.com/ar/country/oman.html) (ar)
+- [الأردن](https://pdffoto.com/ar/country/jordan.html) (ar)
+- [لبنان](https://pdffoto.com/ar/country/lebanon.html) (ar)
+- [العراق](https://pdffoto.com/ar/country/iraq.html) (ar)
+- [اليمن](https://pdffoto.com/ar/country/yemen.html) (ar)
+- [السودان](https://pdffoto.com/ar/country/sudan.html) (ar)
+- [المغرب](https://pdffoto.com/ar/country/morocco.html) (ar)
+- [تونس](https://pdffoto.com/ar/country/tunisia.html) (ar)
+- [الجزائر](https://pdffoto.com/ar/country/algeria.html) (ar)
+- [ایران](https://pdffoto.com/fa/country/iran.html) (fa)
+- [افغانستان](https://pdffoto.com/fa/country/afghanistan.html) (fa)
+- [پاکستان](https://pdffoto.com/ur/country/pakistan.html) (ur)
+- [ישראל](https://pdffoto.com/he/country/israel.html) (he)
+- [বাংলাদেশ](https://pdffoto.com/bn/country/bangladesh.html) (bn)
+- [नेपाल](https://pdffoto.com/ne/country/nepal.html) (ne)
+- [Россия](https://pdffoto.com/ru/country/russia.html) (ru)
+- [Беларусь](https://pdffoto.com/ru/country/belarus.html) (ru)
+- [Казахстан](https://pdffoto.com/ru/country/kazakhstan.html) (ru)
+- [Кыргызстан](https://pdffoto.com/ru/country/kyrgyzstan.html) (ru)
+- [Узбекистан](https://pdffoto.com/ru/country/uzbekistan.html) (ru)
+- [Україна](https://pdffoto.com/uk/country/ukraine.html) (uk)
+- [Oʻzbekiston](https://pdffoto.com/uz/country/uzbekistan.html) (uz)
+- [Polska](https://pdffoto.com/pl/country/poland.html) (pl)
+- [Česko](https://pdffoto.com/cs/country/czech-republic.html) (cs)
+- [Slovensko](https://pdffoto.com/sk/country/slovakia.html) (sk)
+- [Slovenija](https://pdffoto.com/sl/country/slovenia.html) (sl)
+- [Hrvatska](https://pdffoto.com/hr/country/croatia.html) (hr)
+- [Srbija](https://pdffoto.com/sr/country/serbia.html) (sr)
+- [Crna Gora](https://pdffoto.com/sr/country/montenegro.html) (sr)
+- [Bosna i Hercegovina](https://pdffoto.com/bs/country/bosnia.html) (bs)
+- [Северна Македонија](https://pdffoto.com/mk/country/north-macedonia.html) (mk)
+- [България](https://pdffoto.com/bg/country/bulgaria.html) (bg)
+- [România](https://pdffoto.com/ro/country/romania.html) (ro)
+- [Moldova](https://pdffoto.com/ro/country/moldova.html) (ro)
+- [Magyarország](https://pdffoto.com/hu/country/hungary.html) (hu)
+- [Eesti](https://pdffoto.com/et/country/estonia.html) (et)
+- [Latvija](https://pdffoto.com/lv/country/latvia.html) (lv)
+- [Lietuva](https://pdffoto.com/lt/country/lithuania.html) (lt)
+- [Ελλάδα](https://pdffoto.com/el/country/greece.html) (el)
+- [Κύπρος](https://pdffoto.com/el/country/cyprus.html) (el)
+- [Türkiye](https://pdffoto.com/tr/country/turkey.html) (tr)
+- [Shqipëria](https://pdffoto.com/sq/country/albania.html) (sq)
+- [Հայաստան](https://pdffoto.com/hy/country/armenia.html) (hy)
+- [Azərbaycan](https://pdffoto.com/az/country/azerbaijan.html) (az)
+- [საქართველო](https://pdffoto.com/ka/country/georgia.html) (ka)
+- [Italia](https://pdffoto.com/it/country/italy.html) (it)
+- [Svizzera](https://pdffoto.com/it/country/switzerland.html) (it)
+- [Nederland](https://pdffoto.com/nl/country/netherlands.html) (nl)
+- [België](https://pdffoto.com/nl/country/belgium.html) (nl)
+- [Sverige](https://pdffoto.com/sv/country/sweden.html) (sv)
+- [Norge](https://pdffoto.com/nb/country/norway.html) (nb)
+- [Danmark](https://pdffoto.com/da/country/denmark.html) (da)
+- [Suomi](https://pdffoto.com/fi/country/finland.html) (fi)
+- [Ísland](https://pdffoto.com/is/country/iceland.html) (is)
+- [Việt Nam](https://pdffoto.com/vi/country/vietnam.html) (vi)
+- [Pilipinas](https://pdffoto.com/fil/country/philippines.html) (fil)
+- [မြန်မာ](https://pdffoto.com/my/country/myanmar.html) (my)
+- [កម្ពុជា](https://pdffoto.com/km/country/cambodia.html) (km)
+- [ශ්‍රී ලංකාව](https://pdffoto.com/si/country/sri-lanka.html) (si)
+- [ኢትዮጵያ](https://pdffoto.com/am/country/ethiopia.html) (am)
+- [Kenya](https://pdffoto.com/sw/country/kenya.html) (sw)
+- [Tanzania](https://pdffoto.com/sw/country/tanzania.html) (sw)

@@ -192,6 +192,14 @@ export async function initConverter(preset = {}) {
     .map(([k, o]) => `<option value="${k}">${o.label}</option>`).join('');
   let saved = null; try { saved = localStorage.getItem('conv_to'); } catch {}
   sel.value = preset.to || saved || 'jpg';
+  if (!sel.value || !OUTPUTS[sel.value]) {
+    sel.value = 'webp';
+    if (preset.to === 'avif') {
+      const w = document.createElement('p'); w.className = 'warn';
+      w.textContent = 'This browser cannot save AVIF files, so WebP (similar size and quality) is selected. Chrome and Edge on desktop or Android can save AVIF.';
+      sel.closest('label, div, p')?.after(w);
+    }
+  }
   const q = $('q');
   const sync = () => {
     $('qwrap').hidden = !OUTPUTS[sel.value].lossy; $('bgwrap').hidden = sel.value !== 'jpg';

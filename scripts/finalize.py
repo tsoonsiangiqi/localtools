@@ -12,7 +12,9 @@ ADS_TAG = '<script async src="https://pagead2.googlesyndication.com/pagead/js/ad
 NEEDS_CDN = ('initIdPhoto', 'initConverter', 'background-removal')
 
 import json
-HL = {'en': 'en', 'zh': 'zh-Hans', 'ms': 'ms', 'th': 'th', 'ko': 'ko', 'es': 'es', 'pt': 'pt', 'id': 'id', 'fr': 'fr', 'de': 'de'}
+import sys
+sys.path.insert(0, str(ROOT / 'scripts'))
+from lang_meta import HTML_LANG as HL  # noqa: E402
 LN = {'en': 'EN', 'zh': '中文', 'ms': 'BM', 'th': 'ไทย', 'ko': '한국어', 'es': 'ES', 'pt': 'PT', 'id': 'ID', 'fr': 'FR', 'de': 'DE'}
 LFULL = {'en': 'English', 'zh': '中文', 'ms': 'Bahasa Melayu', 'th': 'ไทย', 'ko': '한국어', 'es': 'Español', 'pt': 'Português', 'id': 'Bahasa Indonesia', 'fr': 'Français', 'de': 'Deutsch'}
 _h = json.loads((ROOT / 'data/hreflang.json').read_text()) if (ROOT / 'data/hreflang.json').exists() else {}
