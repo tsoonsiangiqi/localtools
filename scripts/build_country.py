@@ -1,47 +1,91 @@
-"""Countries section: country/index.html + country/<id>.html for every country in assets/specs.json.
-Each hub: top tasks (researched forms first, then official photo sizes, then everyday tools),
-ready-to-use resizer cards, spec table, FAQ and structured data. Run after build_exam.py."""
-import json, pathlib, re, sys
+"""Popular by Country: country/index.html + country/<id>.html for every country in assets/specs.json, and
+local-language versions (<lang>/country/<id>.html) for countries listed in country_i18n.TARGETS, linked by hreflang.
+Each hub: top tasks (researched forms first, then official photo sizes, then everyday tools), ready-to-use resizer
+cards, spec table, FAQ and structured data. Run after build_exam.py and before finalize.py."""
+import copy, json, pathlib, re, sys
 from html import escape as e
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from build_pages import NAV, FOOT, SITE, BRAND  # noqa: E402
 from country_forms import FORMS  # noqa: E402
+from country_i18n import TARGETS, EN, L as LANGS, FORMS_L  # noqa: E402
+from i18n_strings import LANGS as UI_LANGS, UI  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / 'country'; OUT.mkdir(exist_ok=True)
 DATA = json.loads((ROOT / 'assets/specs.json').read_text())
 COUNTRIES = [c for c in DATA['countries'] if c['id'] != 'schengen']
 SCHENGEN = next((c for c in DATA['countries'] if c['id'] == 'schengen'), None)
 EU_SCHENGEN = {'austria', 'belgium', 'croatia', 'czech-republic', 'denmark', 'estonia', 'finland', 'france', 'germany', 'greece', 'hungary', 'iceland', 'italy',
                'latvia', 'lithuania', 'malta', 'netherlands', 'norway', 'poland', 'portugal', 'slovakia', 'slovenia', 'spain', 'sweden', 'switzerland', 'bulgaria', 'romania'}
 NAME_FIX = {'us': 'United States', 'uk': 'United Kingdom', 'uae': 'United Arab Emirates', 'bosnia': 'Bosnia and Herzegovina'}
+HTML_LANG = {'en': 'en', 'zh': 'zh-Hans', 'ms': 'ms', 'th': 'th', 'ko': 'ko', 'es': 'es', 'pt': 'pt', 'id': 'id', 'fr': 'fr', 'de': 'de'}
+EVERYDAY_LINKS = ['compress-pdf.html', 'jpg-to-pdf.html', 'compress-image.html', 'passport-photo-background-change.html', 'convert/heic-to-jpg.html', 'sign-pdf.html']
+SCH = {'es': ('Foto de visa Schengen', '{w}×{h} mm para visas a {n} y al espacio Schengen.'), 'fr': ('Photo de visa Schengen', '{w}×{h} mm pour les visas vers {n} et l’espace Schengen.'),
+       'de': ('Schengen-Visumfoto', '{w}×{h} mm für Visa nach {n} und in den Schengen-Raum.'), 'pt': ('Foto de visto Schengen', '{w}×{h} mm para vistos para {n} e o espaço Schengen.')}
+HREF = json.loads((ROOT / 'data/hreflang.json').read_text()) if (ROOT / 'data/hreflang.json').exists() else {}
+UI_SORTED = sorted(UI, key=lambda t: -len(t[0]))
 
-EVERYDAY = [
-    ('Compress PDF for online applications', 'Shrink scanned documents to 100 KB, 200 KB, 500 KB or 1 MB for upload limits.', 'compress-pdf.html'),
-    ('Scan documents to PDF', 'Turn phone photos of certificates and IDs into one PDF.', 'jpg-to-pdf.html'),
-    ('Resize a photo to an exact KB', 'Hit a file-size limit like 50 KB or 200 KB.', 'compress-image.html'),
-    ('Change photo background', 'White, blue or red background for ID photos.', 'passport-photo-background-change.html'),
-    ('HEIC to JPG', 'Convert iPhone photos so every portal accepts them.', 'convert/heic-to-jpg.html'),
-    ('Sign a PDF', 'Add your signature to a form without printing it.', 'sign-pdf.html'),
-]
+# Articles and prepositions some country names need ("do Brasil", "pour la France", "in der Schweiz").
+GRAMMAR = {
+ 'pt': [('de Brasil', 'do Brasil'), ('em Brasil', 'no Brasil'), ('para Brasil', 'para o Brasil')],
+ 'fr': [(f'{p} {n}', f'{p} {a}{n}') for p in ('pour', 'vers') for n, a in (('France', 'la '), ('Belgique', 'la '), ('Suisse', 'la '), ('Tunisie', 'la '),
+        ('Maroc', 'le '), ('Sénégal', 'le '), ('Cameroun', 'le '), ('Algérie', 'l’'))],
+ 'de': [('in Schweiz', 'in der Schweiz'), ('für Schweiz', 'für die Schweiz'), ('nach Schweiz', 'in die Schweiz')],
+ 'es': [('en República Dominicana', 'en la República Dominicana'), ('a República Dominicana', 'a la República Dominicana')],
+}
 
 
 def cname(c):
     return NAME_FIX.get(c['id'], c['name'])
 
 
-def card(i, s):
-    spec = f'{s["w"]}×{s["h"]} px · ' + (f'{s["min"]}–{s["max"]} KB' if s['min'] else f'up to {s["max"]} KB') + ' · JPG'
+def strings(lang):
+    s = copy.deepcopy(EN)
+    if lang != 'en':
+        for k, v in LANGS[lang].items():
+            if k == 'card': s['card'].update(v)
+            else: s[k] = v
+    if lang in SCH: s['schengen'], s['schengen_d'] = SCH[lang]
+    return s
+
+
+def doc_name(c, d, S, lang):
+    name = d['name']
+    if lang != 'en':
+        for a, b in S['terms']:
+            if name == a: return b
+    for pre in (cname(c) + ' ', c['name'] + ' '):
+        if name.startswith(pre) and len(name) > len(pre): name = name[len(pre):]
+    if lang == 'en': return name
+    for a, b in S['terms']:
+        name = name.replace(a, b)
+    return name
+
+
+def bgname(d, S):
+    lab = d['bgColorLabel']
+    return S['bg'].get(lab.lower(), lab.lower()) if S['bg'] else lab.lower()
+
+
+def loc(href, lang):
+    """Prefer the localized version of a page when one exists."""
+    if lang == 'en': return href
+    path, _, frag = href.partition('#')
+    tgt = HREF.get(path, {}).get(lang)
+    return (tgt or path) + ('#' + frag if frag else '')
+
+
+def card(i, s, C):
+    spec = f'{s["w"]}×{s["h"]} px · ' + (C['range'].format(a=s['min'], b=s['max']) if s['min'] else C['upto'].format(x=s['max'])) + ' · JPG'
     return f'''<div class="exam-card" data-slot="{i}">
       <h3>{e(s["label"])}</h3><p class="spec">{spec}</p>
-      <div class="drop" tabindex="0" role="button"><strong>{e(s["btn"])}</strong><span style="color:var(--muted)">JPG, PNG or HEIC · photo or scan</span></div>
+      <div class="drop" tabindex="0" role="button"><strong>{e(s["btn"])}</strong><span style="color:var(--muted)">{e(C["hint"])}</span></div>
       <input type="file" accept="image/*,.heic,.heif" hidden>
       <div class="st status"></div>
-      <div class="res" hidden><img alt="{e(s["label"])} result"><div class="info"></div><button class="btn ghost dl" type="button">Download again</button></div>
+      <div class="res" hidden><img alt="{e(s["label"])}"><div class="info"></div><button class="btn ghost dl" type="button">{e(C["again"])}</button></div>
       <p class="spec" style="margin-top:10px">{e(s["note"])}</p>
-      <details><summary>Change size</summary>
-        <label>Width <input class="w" type="number" min="1" value="{s["w"]}"></label><label>Height <input class="h" type="number" min="1" value="{s["h"]}"></label> px<br>
-        <label>Min <input class="mn" type="number" min="0" value="{s["min"]}"></label><label>Max <input class="mx" type="number" min="1" value="{s["max"]}"></label> KB
+      <details><summary>{e(C["change"])}</summary>
+        <label>{e(C["w"])} <input class="w" type="number" min="1" value="{s["w"]}"></label><label>{e(C["h"])} <input class="h" type="number" min="1" value="{s["h"]}"></label> px<br>
+        <label>{e(C["mn"])} <input class="mn" type="number" min="0" value="{s["min"]}"></label><label>{e(C["mx"])} <input class="mx" type="number" min="1" value="{s["max"]}"></label> KB
       </details>
     </div>'''
 
@@ -51,79 +95,106 @@ def main_doc(c):
     return next((d for d in docs if 'passport' in d['id']), docs[0])
 
 
-def hub(c):
-    n, cid, flag = cname(c), c['id'], c.get('flag', '')
-    docs = c['documents']
-    md = main_doc(c)
-    forms = FORMS.get(cid, [])
+def localized_forms(cid, lang):
+    forms = copy.deepcopy(FORMS.get(cid, []))
+    for f, t in zip(forms, FORMS_L.get(lang, {}).get(cid, [])):
+        for k in ('title', 'desc', 'faq'):
+            if k in t: f[k] = t[k]
+        for s, ts in zip(f.get('slots', []), t.get('slots', [])):
+            s.update(ts)
+    return forms
+
+
+def hub(c, lang='en', n=None):
+    S = strings(lang)
+    C = S['card']
+    n = n or cname(c)
+    cid, flag = c['id'], c.get('flag', '')
+    docs, md = c['documents'], main_doc(c)
+    mdn = doc_name(c, md, S, lang)
+    mdl = mdn if lang != 'en' else mdn.lower()
+    forms = localized_forms(cid, lang)
     slots = [s for f in forms for s in f.get('slots', [])]
     custom = not slots
     if custom:
-        slots = [dict(mode='photo', file='photo', btn='Choose photo', label='Photo for any online form', w=md['widthPx'], h=md['heightPx'], min=0, max=200, flex=True,
-                      minW=100, maxW=2400, note=f'Starts at the {n} {md["name"].lower()} photo size. Open “Change size” for your form’s pixels and KB.'),
-                 dict(mode='sign', file='signature', btn='Choose signature scan', label='Signature for any online form', w=300, h=100, min=0, max=50, flex=True,
-                      minW=100, maxW=2000, note='Sign on white paper with a dark pen, then take a photo.')]
-    cfg = {'id': 'country-' + cid, 'name': f'{n} tools', 'slots': [{k: v for k, v in s.items() if k in ('mode', 'file', 'w', 'h', 'min', 'max', 'flex', 'minW', 'maxW')} for s in slots]}
+        slots = [dict(mode='photo', file='photo', btn=C['photo'], label=C['cphoto'], w=md['widthPx'], h=md['heightPx'], min=0, max=200, flex=True, minW=100, maxW=2400,
+                      note=C['cphoto_n'].format(n=n, doc=mdl)),
+                 dict(mode='sign', file='signature', btn=C['sign'], label=C['csign'], w=300, h=100, min=0, max=50, flex=True, minW=100, maxW=2000, note=C['csign_n'])]
+    cfg = {'id': 'country-' + cid, 'name': f'{n}', 'slots': [{k: v for k, v in s.items() if k in ('mode', 'file', 'w', 'h', 'min', 'max', 'flex', 'minW', 'maxW')} for s in slots]}
+    if S.get('js'): cfg['t'] = S['js']
 
-    # ---- top tasks: researched forms, then official photo sizes, then everyday tools (max 10)
     tasks = []
     for f in forms:
-        href = f.get('link') or f'country/{cid}.html#forms'
-        tasks.append((f['title'], f['desc'], href))
+        tasks.append((f['title'], f['desc'], loc(f['link'], lang) if f.get('link') else '#forms'))
     seen = {t[2] for t in tasks}
     for d in docs:
-        if f'passport-photo/{d["slug"]}.html' in seen: continue
-        tasks.append((f'{n} {d["name"]} photo', f'{d["widthMm"]}×{d["heightMm"]} mm ({d["widthPx"]}×{d["heightPx"]} px), {d["bgColorLabel"].lower()} background' + (f', up to {d["maxKB"]} KB' if d.get('maxKB') else '') + '.', f'passport-photo/{d["slug"]}.html'))
+        h = loc(f'passport-photo/{d["slug"]}.html', lang)
+        if h in seen: continue
+        kb = S['kb'].format(x=d['maxKB']) if d.get('maxKB') else ''
+        tasks.append((S['doctask'].format(n=n, doc=doc_name(c, d, S, lang)),
+                      S['docdesc'].format(w=d['widthMm'], h=d['heightMm'], pw=d['widthPx'], ph=d['heightPx'], bg=bgname(d, S), kb=kb), h))
     if cid in EU_SCHENGEN and SCHENGEN:
         sd = SCHENGEN['documents'][0]
-        tasks.append(('Schengen visa photo', f'{sd["widthMm"]}×{sd["heightMm"]} mm for visas to {n} and the Schengen area.', f'passport-photo/{sd["slug"]}.html'))
-    for t in EVERYDAY:
+        tasks.append((S['schengen'], S['schengen_d'].format(w=sd['widthMm'], h=sd['heightMm'], n=n), loc(f'passport-photo/{sd["slug"]}.html', lang)))
+    for (t, dsc), h in zip(S['everyday'], EVERYDAY_LINKS):
         if len(tasks) >= 10: break
-        tasks.append(t)
+        tasks.append((t, dsc, loc(h, lang)))
     tasks = tasks[:10]
     tlist = ''.join(f'<li><a href="{h}"><b>{e(t)}</b></a> — {e(dsc)}</li>' for t, dsc, h in tasks)
 
-    rows = ''.join(f'<tr><td><a href="passport-photo/{d["slug"]}.html">{e(d["name"])}</a></td><td>{d["widthMm"]}×{d["heightMm"]} mm</td><td>{d["widthPx"]}×{d["heightPx"]} px</td><td>{e(d["background"])}</td></tr>' for d in docs)
+    rows = ''.join(f'<tr><td><a href="{loc("passport-photo/" + d["slug"] + ".html", lang)}">{e(doc_name(c, d, S, lang))}</a></td><td>{d["widthMm"]}×{d["heightMm"]} mm</td><td>{d["widthPx"]}×{d["heightPx"]} px</td><td>{e(bgname(d, S))}</td></tr>' for d in docs)
     fblock = ''
     if forms:
         items = []
         for f in forms:
-            src = f' <a href="{e(f["src"])}" rel="nofollow noopener" target="_blank" style="font-size:14px">source</a>' if f.get('src') else ''
+            src = f' <a href="{e(f["src"])}" rel="nofollow noopener" target="_blank" style="font-size:14px">{S["source"]}</a>' if f.get('src') else ''
             more = f' · {f["extra"]}' if f.get('extra') else ''
-            link = f' <a href="{f["link"]}">Open →</a>' if f.get('link') else ''
+            link = f' <a href="{loc(f["link"], lang)}">{S["open"]}</a>' if f.get('link') else ''
             items.append(f'<li><b>{e(f["title"])}</b>: {e(f["desc"])}{link}{src}{more}</li>')
-        fblock = f'<h2 id="forms">{e(n)} online forms and uploads</h2><ul>{"".join(items)}</ul>'
+        fblock = f'<h2 id="forms">{e(S["forms"].format(n=n))}</h2><ul>{"".join(items)}</ul>'
 
-    answer = f'{n} {md["name"].lower()} photo: {md["widthMm"]}×{md["heightMm"]} mm ({md["widthPx"]}×{md["heightPx"]} pixels at 300 DPI), {md["background"].lower()} background.'
-    faq = [(f'What is the {n} {md["name"].lower()} photo size?', answer + ' Make it free with the passport photo maker, then download the digital file or a 4×6 inch print sheet.')]
-    visa = next((d for d in docs if 'visa' in d['id']), None)
+    answer = S['answer'].format(n=n, doc=mdl, w=md['widthMm'], h=md['heightMm'], pw=md['widthPx'], ph=md['heightPx'], bg=bgname(md, S))
+    faq = [(S['faq_size'][0].format(n=n, doc=mdl), S['faq_size'][1].format(answer=answer))]
+    visa = next((d for d in docs if 'visa' in d['id'] and 'schengen' not in d['id']), None)
     if visa and visa is not md:
-        faq.append((f'What size is the {n} visa photo?', f'{visa["widthMm"]}×{visa["heightMm"]} mm ({visa["widthPx"]}×{visa["heightPx"]} px), {visa["background"].lower()} background.'))
-    faq += [f['faq'] for f in forms if f.get('faq')]
-    faq += [(f'How do I make a {n} passport photo at home?', 'Stand against a plain light wall in even light, take a phone photo from about 1.5 m away, then open the photo maker, choose ' + n + ' and the document. The background, crop and size are done for you.'),
-            (f'How do I shrink a PDF or photo for a {n} online application?', 'Use Compress PDF to reach limits like 200 KB or 1 MB, and Compress Image or the cards above to hit an exact KB size. Nothing is uploaded.'),
-            ('Are my photos and documents uploaded?', 'No. Every tool on PDFfoto runs in your browser, so your passport, ID and certificates stay on your device.')]
+        faq.append((S['faq_visa'][0].format(n=n), S['faq_visa'][1].format(w=visa['widthMm'], h=visa['heightMm'], pw=visa['widthPx'], ph=visa['heightPx'], bg=bgname(visa, S))))
+    faq += [tuple(f['faq']) for f in forms if f.get('faq')]
+    faq += [(S['faq_home'][0].format(n=n), S['faq_home'][1].format(n=n)), (S['faq_shrink'][0].format(n=n), S['faq_shrink'][1]), tuple(S['faq_up'])]
     faqh = ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faq)
-    official = f'<p>Official source: <a href="{e(c["official"])}" rel="nofollow noopener" target="_blank">{e(c["official"])}</a></p>' if c.get('official') else ''
+    official = f'<p>{S["official"]}: <a href="{e(c["official"])}" rel="nofollow noopener" target="_blank">{e(c["official"])}</a></p>' if c.get('official') else ''
 
-    title = f'{n} Passport Photo Size, Visa Photo & Online Form Tools – Free | PDFfoto'
-    desc = f'{n} photo sizes and online application tools in one place: {md["name"].lower()} photo {md["widthMm"]}×{md["heightMm"]} mm' + (f', visa photo {visa["widthMm"]}×{visa["heightMm"]} mm' if visa and visa is not md else '') + (', form photo and signature in the right KB' if forms else '') + ', compress PDF and more. Free, nothing uploaded.'
-    url = f'{SITE}/country/{cid}.html'
-    ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
+    title = S['title'].format(n=n)
+    desc = S['desc'].format(n=n, doc=mdl, w=md['widthMm'], h=md['heightMm'],
+                            visa=S['desc_visa'].format(w=visa['widthMm'], h=visa['heightMm']) if visa and visa is not md else '', forms=S['desc_forms'] if forms else '')
+    path = f'country/{cid}.html' if lang == 'en' else f'{lang}/country/{cid}.html'
+    url = f'{SITE}/{path}'
+    siblings = ''
+    if lang != 'en':
+        sib = [(k, v) for k, v in TARGETS[lang].items() if k != cid]
+        if sib: siblings = ' · '.join(f'<a href="{lang}/country/{k}.html">{e(v)}</a>' for k, v in sib) + ' · '
+    ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': HTML_LANG[lang], 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
               {'@type': 'ListItem', 'position': 1, 'name': BRAND, 'item': f'{SITE}/'},
-              {'@type': 'ListItem', 'position': 2, 'name': 'Popular by Country', 'item': f'{SITE}/country/'},
+              {'@type': 'ListItem', 'position': 2, 'name': S['all'].rstrip(' →'), 'item': f'{SITE}/country/'},
               {'@type': 'ListItem', 'position': 3, 'name': n, 'item': url}]},
-          {'@context': 'https://schema.org', '@type': 'ItemList', 'name': f'Top photo and document tasks in {n}',
-           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t, 'url': f'{SITE}/{h.split("#")[0]}'} for i, (t, d_, h) in enumerate(tasks)]},
-          {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url, 'dateModified': '2026-12-12', 'inLanguage': 'en',
-           'about': {'@type': 'Country', 'name': n}}]
-    return f'''<!DOCTYPE html>
-<html lang="en">
+          {'@context': 'https://schema.org', '@type': 'ItemList', 'name': S['top'].format(n=n),
+           'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t, 'url': (url + h) if h.startswith('#') else f'{SITE}/{h.split("#")[0]}'} for i, (t, d_, h) in enumerate(tasks)]},
+          {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url, 'dateModified': '2026-12-12', 'inLanguage': HTML_LANG[lang],
+           'about': {'@type': 'Country', 'name': cname(c)}}]
+    nav, foot = NAV, FOOT
+    if lang in UI_LANGS:
+        li = UI_LANGS.index(lang)
+        for row in UI_SORTED:
+            nav = nav.replace(row[0], row[li + 1]); foot = foot.replace(row[0], row[li + 1])
+        nav = nav.replace('<a class="logo" href="index.html">PDF<span>foto</span></a>', f'<a class="logo" href="{lang}/"><img src="favicon.svg" alt="PDFfoto logo" width="30" height="30"><b class="wm">PDF<span>foto</span></b></a>')
+    alt = f'<p class="center" style="font-size:14px;margin-top:-6px"><a href="country/{cid}.html" hreflang="en">English</a></p>' if lang != 'en' else ''
+    base = '../../' if lang != 'en' else '../'
+    return path, f'''<!DOCTYPE html>
+<html lang="{HTML_LANG[lang]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<base href="../">
+<base href="{base}">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
@@ -135,45 +206,65 @@ def hub(c):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-{NAV}
+{nav}
 <main>
-  <p class="center"><a class="badge" href="country/" style="text-decoration:none">🌏 Popular by Country</a></p>
-  <h1>{flag} {e(n)}: photo sizes &amp; online form tools</h1>
-  <p class="sub">Official passport, visa and ID photo sizes for {e(n)}, plus the tools people use most for online applications — free and private.</p>
-  <p class="answer"><b>Quick answer:</b> {e(answer)} <a href="passport-photo/{md["slug"]}.html">Make it now →</a></p>
+  <p class="center"><a class="badge" href="country/" style="text-decoration:none">{S["badge"]}</a></p>
+  <h1>{flag} {S["h1"].format(n=e(n))}</h1>
+  <p class="sub">{e(S["sub"].format(n=n))}</p>
+  {alt}
+  <p class="answer"><b>{S["qa"]}:</b> {e(answer)} <a href="{loc("passport-photo/" + md["slug"] + ".html", lang)}">{S["make"]}</a></p>
   <section class="content" style="margin-top:0">
-    <h2>Top tasks in {e(n)}</h2>
+    <h2>{e(S["top"].format(n=n))}</h2>
     <ol class="tasks">{tlist}</ol>
   </section>
-  <h2 style="margin-top:28px">{"Ready-made sizes for " + e(n) + " forms" if not custom else "Resize a photo or signature for any form"}</h2>
-  <div class="exam-grid">{''.join(card(i, s) for i, s in enumerate(slots))}</div>
+  <h2 style="margin-top:28px">{e(S["ready"].format(n=n)) if not custom else e(S["custom"])}</h2>
+  <div class="exam-grid">{''.join(card(i, s, C) for i, s in enumerate(slots))}</div>
   <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
   <section class="content">
-    <h2>{e(n)} photo sizes</h2>
-    <table class="spec-table"><tr><th>Document</th><th>Size</th><th>Pixels (300 DPI)</th><th>Background</th></tr>{rows}</table>
+    <h2>{e(S["sizes"].format(n=n))}</h2>
+    <table class="spec-table"><tr>{''.join(f"<th>{e(x)}</th>" for x in S["th"])}</tr>{rows}</table>
     {official}
     {fblock}
-    <h2>FAQ</h2>{faqh}
-    <p style="color:var(--muted)">Checked in December 2026. Requirements can change, so compare with the official notice before you submit.</p>
-    <h2>Other countries</h2><p><a href="country/">Popular by Country →</a></p>
+    <h2>{S["faqh"]}</h2>{faqh}
+    <p style="color:var(--muted)">{S["checked"]}</p>
+    <h2>{S["other"]}</h2><p>{siblings}<a href="country/">{S["all"]}</a></p>
   </section>
 </main>
-{FOOT}
+{foot}
 <script type="module">
 import {{ initExam }} from './assets/exam.js';
-initExam({json.dumps(cfg)});
+initExam({json.dumps(cfg, ensure_ascii=False)});
 </script>
 </body>
 </html>
 '''
 
 
+(ROOT / 'country').mkdir(exist_ok=True)
+groups = {}
 for c in COUNTRIES:
-    (OUT / f'{c["id"]}.html').write_text(hub(c))
+    path, page = hub(c)
+    (ROOT / path).write_text(page)
+n_loc = 0
+byid = {c['id']: c for c in COUNTRIES}
+for lang, cs in TARGETS.items():
+    for cid, nloc in cs.items():
+        path, page = hub(byid[cid], lang, nloc)
+        for a, b in GRAMMAR.get(lang, []): page = page.replace(a, b)
+        out = ROOT / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(page); n_loc += 1
+        groups.setdefault(f'country/{cid}.html', {})[lang] = path
+
+# hreflang groups for finalize.py
+hp = ROOT / 'data/hreflang.json'
+h = json.loads(hp.read_text()) if hp.exists() else {}
+for en, langs in groups.items():
+    h.setdefault(en, {}).update(langs)
+hp.write_text(json.dumps(h, ensure_ascii=False, indent=1))
 
 # ---- index
 cards = ''.join(f'<a class="cty" href="country/{c["id"]}.html" data-n="{e(cname(c).lower())}"><span class="fl">{c.get("flag", "")}</span>{e(cname(c))}</a>'
                 for c in sorted(COUNTRIES, key=cname))
+local = ''.join(f'<a href="{lang}/country/{cid}.html" lang="{HTML_LANG[lang]}">{byid[cid].get("flag", "")} {e(nloc)}</a>' for lang, cs in TARGETS.items() for cid, nloc in cs.items())
 ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Popular by Country: photo sizes and online form tools',
       'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': cname(c), 'url': f'{SITE}/country/{c["id"]}.html'} for i, c in enumerate(sorted(COUNTRIES, key=cname))]}
 idx = f'''<!DOCTYPE html>
@@ -199,6 +290,7 @@ idx = f'''<!DOCTYPE html>
   <p class="sub">Pick your country to see the photo sizes and tools people there use most — every tool opens with that country’s official size and background already set.</p>
   <p class="center"><input id="q" placeholder="Search a country…" style="font-size:17px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;width:min(420px,90%)"></p>
   <div class="cty-grid" id="list">{cards}</div>
+  <section class="content"><h2>In your language</h2><div class="pills">{local}</div></section>
 </main>
 {FOOT}
 <script type="module">
@@ -209,7 +301,7 @@ q.addEventListener('input', () => {{ const v = q.value.trim().toLowerCase(); doc
 </body>
 </html>
 '''
-(OUT / 'index.html').write_text(idx)
+(ROOT / 'country/index.html').write_text(idx)
 
 # ---- each photo-size page links back to its country hub
 for c in COUNTRIES + ([SCHENGEN] if SCHENGEN else []):
@@ -232,7 +324,8 @@ for f in ROOT.glob('*-photo-signature-size.html'):
 # ---- llms.txt
 lp = ROOT / 'llms.txt'
 t = re.sub(r'\n## Countries\n.*?(?=\n## |\Z)', '', lp.read_text(), flags=re.S)
-t += '\n## Countries\n' + f'- [Photo sizes and online form tools by country]({SITE}/country/): {len(COUNTRIES)} countries\n' + ''.join(
-    f'- [{cname(c)}]({SITE}/country/{c["id"]}.html): {cname(c)} passport photo {main_doc(c)["widthMm"]}×{main_doc(c)["heightMm"]} mm, visa and ID photo sizes, online form tools\n' for c in sorted(COUNTRIES, key=cname))
+t += '\n## Countries\n' + f'- [Popular by Country]({SITE}/country/): photo sizes and online form tools for {len(COUNTRIES)} countries\n' + ''.join(
+    f'- [{cname(c)}]({SITE}/country/{c["id"]}.html): {cname(c)} passport photo {main_doc(c)["widthMm"]}×{main_doc(c)["heightMm"]} mm, visa and ID photo sizes, online form tools\n' for c in sorted(COUNTRIES, key=cname)) + ''.join(
+    f'- [{nloc}]({SITE}/{lang}/country/{cid}.html) ({lang})\n' for lang, cs in TARGETS.items() for cid, nloc in cs.items())
 lp.write_text(t)
-print('country hubs:', len(COUNTRIES))
+print('country hubs:', len(COUNTRIES), '+ localized:', n_loc)

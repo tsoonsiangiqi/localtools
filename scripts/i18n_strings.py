@@ -7,6 +7,7 @@ LANG_NAME = {'en': 'English', 'zh': '中文', 'ms': 'Bahasa Melayu', 'th': 'ไ�
 UI = [
     # nav / footer
     ('Passport &amp; ID Photo ✨', '证件照制作 ✨', 'Gambar Pasport &amp; ID ✨', 'รูปติดบัตร &amp; พาสปอร์ต ✨', '여권·증명사진 ✨'),
+    ('>Popular by Country 🌏<', '>各国热门 🌏<', '>Popular Mengikut Negara 🌏<', '>ยอดนิยมตามประเทศ 🌏<', '>국가별 인기 🌏<'),
     ('>Image Converter<', '>图片格式转换<', '>Penukar Imej<', '>แปลงไฟล์รูปภาพ<', '>이미지 변환<'),
     ('>Remove Background<', '>去除背景<', '>Buang Latar Belakang<', '>ลบพื้นหลัง<', '>배경 제거<'),
     ('>Compress Image<', '>压缩图片<', '>Mampatkan Imej<', '>ย่อขนาดรูป<', '>이미지 압축<'),

@@ -35,7 +35,7 @@
 - [JPG to PDF](https://pdffoto.com/jpg-to-pdf.html)
 
 ## Countries
-- [Photo sizes and online form tools by country](https://pdffoto.com/country/): 102 countries
+- [Popular by Country](https://pdffoto.com/country/): photo sizes and online form tools for 102 countries
 - [Afghanistan](https://pdffoto.com/country/afghanistan.html): Afghanistan passport photo 40×45 mm, visa and ID photo sizes, online form tools
 - [Albania](https://pdffoto.com/country/albania.html): Albania passport photo 40×50 mm, visa and ID photo sizes, online form tools
 - [Algeria](https://pdffoto.com/country/algeria.html): Algeria passport photo 35×45 mm, visa and ID photo sizes, online form tools
@@ -138,3 +138,33 @@
 - [Venezuela](https://pdffoto.com/country/venezuela.html): Venezuela passport photo 51×51 mm, visa and ID photo sizes, online form tools
 - [Vietnam](https://pdffoto.com/country/vietnam.html): Vietnam passport photo 40×60 mm, visa and ID photo sizes, online form tools
 - [Yemen](https://pdffoto.com/country/yemen.html): Yemen passport photo 35×45 mm, visa and ID photo sizes, online form tools
+- [Malaysia](https://pdffoto.com/ms/country/malaysia.html) (ms)
+- [Indonesia](https://pdffoto.com/id/country/indonesia.html) (id)
+- [ประเทศไทย](https://pdffoto.com/th/country/thailand.html) (th)
+- [대한민국](https://pdffoto.com/ko/country/south-korea.html) (ko)
+- [中国](https://pdffoto.com/zh/country/china.html) (zh)
+- [台湾](https://pdffoto.com/zh/country/taiwan.html) (zh)
+- [香港](https://pdffoto.com/zh/country/hong-kong.html) (zh)
+- [新加坡](https://pdffoto.com/zh/country/singapore.html) (zh)
+- [马来西亚](https://pdffoto.com/zh/country/malaysia.html) (zh)
+- [España](https://pdffoto.com/es/country/spain.html) (es)
+- [México](https://pdffoto.com/es/country/mexico.html) (es)
+- [Argentina](https://pdffoto.com/es/country/argentina.html) (es)
+- [Colombia](https://pdffoto.com/es/country/colombia.html) (es)
+- [Perú](https://pdffoto.com/es/country/peru.html) (es)
+- [Chile](https://pdffoto.com/es/country/chile.html) (es)
+- [Venezuela](https://pdffoto.com/es/country/venezuela.html) (es)
+- [República Dominicana](https://pdffoto.com/es/country/dominican-republic.html) (es)
+- [Brasil](https://pdffoto.com/pt/country/brazil.html) (pt)
+- [Portugal](https://pdffoto.com/pt/country/portugal.html) (pt)
+- [France](https://pdffoto.com/fr/country/france.html) (fr)
+- [Belgique](https://pdffoto.com/fr/country/belgium.html) (fr)
+- [Suisse](https://pdffoto.com/fr/country/switzerland.html) (fr)
+- [Maroc](https://pdffoto.com/fr/country/morocco.html) (fr)
+- [Tunisie](https://pdffoto.com/fr/country/tunisia.html) (fr)
+- [Algérie](https://pdffoto.com/fr/country/algeria.html) (fr)
+- [Sénégal](https://pdffoto.com/fr/country/senegal.html) (fr)
+- [Cameroun](https://pdffoto.com/fr/country/cameroon.html) (fr)
+- [Deutschland](https://pdffoto.com/de/country/germany.html) (de)
+- [Österreich](https://pdffoto.com/de/country/austria.html) (de)
+- [Schweiz](https://pdffoto.com/de/country/switzerland.html) (de)

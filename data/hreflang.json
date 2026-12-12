@@ -188,5 +188,91 @@
   "id": "id/tanda-tangan-pdf.html",
   "fr": "fr/signer-pdf.html",
   "de": "de/pdf-unterschreiben.html"
+ },
+ "country/malaysia.html": {
+  "ms": "ms/country/malaysia.html",
+  "zh": "zh/country/malaysia.html"
+ },
+ "country/indonesia.html": {
+  "id": "id/country/indonesia.html"
+ },
+ "country/thailand.html": {
+  "th": "th/country/thailand.html"
+ },
+ "country/south-korea.html": {
+  "ko": "ko/country/south-korea.html"
+ },
+ "country/china.html": {
+  "zh": "zh/country/china.html"
+ },
+ "country/taiwan.html": {
+  "zh": "zh/country/taiwan.html"
+ },
+ "country/hong-kong.html": {
+  "zh": "zh/country/hong-kong.html"
+ },
+ "country/singapore.html": {
+  "zh": "zh/country/singapore.html"
+ },
+ "country/spain.html": {
+  "es": "es/country/spain.html"
+ },
+ "country/mexico.html": {
+  "es": "es/country/mexico.html"
+ },
+ "country/argentina.html": {
+  "es": "es/country/argentina.html"
+ },
+ "country/colombia.html": {
+  "es": "es/country/colombia.html"
+ },
+ "country/peru.html": {
+  "es": "es/country/peru.html"
+ },
+ "country/chile.html": {
+  "es": "es/country/chile.html"
+ },
+ "country/venezuela.html": {
+  "es": "es/country/venezuela.html"
+ },
+ "country/dominican-republic.html": {
+  "es": "es/country/dominican-republic.html"
+ },
+ "country/brazil.html": {
+  "pt": "pt/country/brazil.html"
+ },
+ "country/portugal.html": {
+  "pt": "pt/country/portugal.html"
+ },
+ "country/france.html": {
+  "fr": "fr/country/france.html"
+ },
+ "country/belgium.html": {
+  "fr": "fr/country/belgium.html"
+ },
+ "country/switzerland.html": {
+  "fr": "fr/country/switzerland.html",
+  "de": "de/country/switzerland.html"
+ },
+ "country/morocco.html": {
+  "fr": "fr/country/morocco.html"
+ },
+ "country/tunisia.html": {
+  "fr": "fr/country/tunisia.html"
+ },
+ "country/algeria.html": {
+  "fr": "fr/country/algeria.html"
+ },
+ "country/senegal.html": {
+  "fr": "fr/country/senegal.html"
+ },
+ "country/cameroon.html": {
+  "fr": "fr/country/cameroon.html"
+ },
+ "country/germany.html": {
+  "de": "de/country/germany.html"
+ },
+ "country/austria.html": {
+  "de": "de/country/austria.html"
  }
 }

@@ -106,6 +106,7 @@ async function make(src, s) {
 }
 
 export function initExam(cfg) {
+  const t = Object.assign({ work: 'Working…', fail: 'Could not open this file: ', under: 'under', within: 'within', big: 'still above {x} KB — try a plainer background or a smaller pixel size' }, cfg.t || {});
   document.querySelectorAll('[data-slot]').forEach(card => {
     const s = { ...cfg.slots[+card.dataset.slot] };
     const q = sel => card.querySelector(sel);
@@ -114,20 +115,20 @@ export function initExam(cfg) {
       const f = files[0]; if (!f) return;
       read();
       const st = q('.st'), res = q('.res');
-      st.textContent = 'Working…'; res.hidden = true;
+      st.textContent = t.work; res.hidden = true;
       try {
         const src = await load(f);
         const r = await make(src, s);
         const name = s.file + '.jpg';
         q('img').src = URL.createObjectURL(r.blob);
-        q('.info').innerHTML = `<b>${r.W}×${r.H} px</b> · <b>${fmtSize(r.blob.size)}</b> · JPG` + (r.ok ? ' <span class="ok">✓ ' + (s.min ? 'within ' + s.min + '–' + s.max : 'under ' + s.max) + ' KB</span>'
-          : ` <span class="warn">⚠ still above ${s.max} KB — try a plainer background or a smaller pixel size</span>`);
+        q('.info').innerHTML = `<b>${r.W}×${r.H} px</b> · <b>${fmtSize(r.blob.size)}</b> · JPG` + (r.ok ? ' <span class="ok">✓ ' + (s.min ? (t.within.includes('{a}') ? t.within.replace('{a}', s.min).replace('{b}', s.max) : t.within + ' ' + s.min + '–' + s.max + ' KB') : (t.under.includes('{x}') ? t.under.replace('{x}', s.max) : t.under + ' ' + s.max + ' KB')) + '</span>'
+          : ` <span class="warn">⚠ ${t.big.replace('{x}', s.max)}</span>`);
         q('.dl').onclick = () => download(r.blob, name);
         res.hidden = false; st.textContent = '';
         download(r.blob, name);
         saveHistory(r.blob, name, cfg.name);
         track('exam_resize', { exam: cfg.id, part: s.file, ok: r.ok ? 1 : 0 });
-      } catch (e) { console.error(e); st.textContent = 'Could not open this file: ' + (e.message || e); }
+      } catch (e) { console.error(e); st.textContent = t.fail + (e.message || e); }
     });
   });
 }
