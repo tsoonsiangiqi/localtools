@@ -1,0 +1,130 @@
+"""Search / answer-engine pass, run after finalize. Idempotent.
+
+For every indexable page:
+- FAQPage JSON-LD built from the FAQ already visible on the page (h2 FAQ + h3/p pairs), where missing
+- BreadcrumbList JSON-LD where missing
+- WebPage JSON-LD with dateModified, language and publisher where no dateModified exists
+- titles over 65 characters lose the " | PDFfoto" suffix so the keywords are not cut off in results
+- a few high-traffic pages get extra visible questions and answers (EXTRA)
+"""
+import re, json, pathlib, datetime, html as H
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = 'https://pdffoto.com'
+TODAY = datetime.date.today().isoformat()
+FAQ_H2 = re.compile(r'<h2[^>]*>\s*(FAQ|Frequently asked questions|Common questions|常见问题|常見問題|Soalan lazim|คำถามที่พบบ่อย|자주 묻는 질문|Preguntas frecuentes|Perguntas frequentes|Questions fréquentes|Häufige Fragen|Pertanyaan umum)[^<]*</h2>', re.I)
+PUBLISHER = {'@type': 'Organization', 'name': 'PDFfoto', 'url': SITE + '/', 'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png'}}
+
+EXTRA = {
+ 'merge-pdf.html': [
+  ('How do I merge PDF files on iPhone or Android?', 'Open this page in Safari or Chrome, tap the box to pick your PDFs from Files, put them in order and tap Merge PDFs. The combined file is saved to your downloads; no app is needed.'),
+  ('Can I change the order of the files?', 'Yes. Use the ↑ and ↓ buttons next to each file before you merge. The PDFs are joined from top to bottom.'),
+  ('Does the merged PDF have a watermark?', 'No. The merged file has no watermark and no page limit, and you do not need an account.'),
+ ],
+ 'passport-photo/index.html': [
+  ('What is the standard passport photo size?', 'Most countries use 35×45 mm (about 1.4×1.8 inches). The United States and India use 2×2 inches (51×51 mm), and Canada uses 50×70 mm. Pick your country above to get the exact size, head height and background.'),
+  ('How many pixels is a 35×45 mm passport photo?', 'At 300 DPI a 35×45 mm photo is 413×531 pixels. Online forms often set their own pixel and KB limits, which the photo maker applies for each document.'),
+  ('Can I take a passport photo with my phone?', 'Yes. Stand in front of a plain light wall in even light, ask someone to take the photo from about 1.5 m away, then upload it here. The tool replaces the background and crops it to the official size.'),
+  ('How do I print a passport photo at home or at a shop?', 'Download the 4×6 inch print sheet and print it as a normal 4×6 (10×15 cm) photo at a photo kiosk, pharmacy or with your own printer, then cut out the photos.'),
+ ],
+ 'country/index.html': [
+  ('Which countries are covered?', '102 countries. Each country page lists the official passport, visa and ID photo sizes plus the online form tools people there use most, such as PDF compression and photo resizing to a KB limit.'),
+  ('Are the country pages in my language?', 'Every country whose main language is not English also has a page in its own language, for example Japanese for Japan, Hindi for India and Arabic for the Gulf states. Use the language buttons at the top of each country page.'),
+  ('Is it free, and are my photos uploaded?', 'It is free and supported by ads. All tools run in your browser, so your photos and documents never leave your device.'),
+ ],
+}
+
+
+def strip(x):
+    return H.unescape(re.sub(r'<[^>]+>', '', x)).strip()
+
+
+def faq_pairs(s):
+    m = FAQ_H2.search(s)
+    if not m:
+        return []
+    rest = s[m.end():]
+    out = []
+    pos = 0
+    pat = re.compile(r'\s*<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>', re.S)
+    while True:
+        mm = pat.match(rest, pos)
+        if not mm:
+            break
+        out.append((strip(mm.group(1)), strip(mm.group(2))))
+        pos = mm.end()
+    return out
+
+
+def add_extra(s, items):
+    if items[0][0] in s:
+        return s
+    block = ''.join(f'<h3>{H.escape(q)}</h3><p>{H.escape(a)}</p>' for q, a in items)
+    m = FAQ_H2.search(s)
+    if m:
+        rest = s[m.end():]
+        pat = re.compile(r'\s*<h3[^>]*>.*?</h3>\s*<p[^>]*>.*?</p>', re.S)
+        pos = 0
+        while (mm := pat.match(rest, pos)):
+            pos = mm.end()
+        return s[:m.end() + pos] + block + s[m.end() + pos:]
+    return s.replace('</main>', f'<section class="card content"><h2>FAQ</h2>{block}</section>\n</main>', 1)
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + '</script>'
+
+
+n = 0
+for p in ROOT.rglob('*.html'):
+    if any(x in p.parts for x in ('scripts', 'data', '.git', 'node_modules')) or p.name == '404.html':
+        continue
+    s = p.read_text()
+    if 'content="noindex"' in s:
+        continue
+    o = s
+    rel = p.relative_to(ROOT).as_posix()
+    s = re.sub(r'\n?<!-- seo -->.*?<!-- /seo -->', '', s, flags=re.S)
+    if rel in EXTRA:
+        s = add_extra(s, EXTRA[rel])
+    canon = re.search(r'<link rel="canonical" href="(.*?)">', s)
+    url = canon.group(1) if canon else SITE + '/' + ('' if rel == 'index.html' else rel.replace('index.html', ''))
+    lang = (re.search(r'<html lang="([^"]+)"', s) or [None, 'en'])[1]
+    t = re.search(r'<title>(.*?)</title>', s, re.S)
+    title = strip(t.group(1)) if t else 'PDFfoto'
+    h1 = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
+    name = strip(h1.group(1)) if h1 else title.split(' | ')[0]
+    add = []
+    if 'FAQPage' not in s:
+        qa = faq_pairs(s)
+        if len(qa) >= 2:
+            add.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+                {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]})
+    if 'BreadcrumbList' not in s and rel != 'index.html':
+        items = [('PDFfoto', SITE + '/')]
+        parts = rel.split('/')
+        if len(parts) > 1 and p.name != 'index.html' and (ROOT / parts[0] / 'index.html').exists():
+            sec = (ROOT / parts[0] / 'index.html').read_text()
+            sh = re.search(r'<h1[^>]*>(.*?)</h1>', sec, re.S)
+            items.append((strip(sh.group(1)) if sh else parts[0], f'{SITE}/{parts[0]}/'))
+        items.append((name, url))
+        add.append({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': nm, 'item': u} for i, (nm, u) in enumerate(items)]})
+    if 'dateModified' not in s:
+        add.append({'@context': 'https://schema.org', '@type': 'WebPage', 'name': name, 'url': url, 'inLanguage': lang,
+                    'dateModified': TODAY, 'isPartOf': {'@type': 'WebSite', 'name': 'PDFfoto', 'url': SITE + '/'}, 'publisher': PUBLISHER})
+    if t and len(title) > 65:
+        raw = t.group(1).strip()
+        if raw.endswith('| PDFfoto'):
+            raw = raw[:-len('| PDFfoto')].rstrip(' –-|')
+        if len(H.unescape(raw)) > 70:   # drop the last " – Free…" tail, keep the keywords at the front
+            m2 = re.match(r'(.{30,}?)\s[–—]\s[^–—]*$', raw)
+            if m2:
+                raw = m2.group(1)
+        s = s.replace(t.group(0), '<title>' + raw + '</title>', 1)
+    if add:
+        s = s.replace('</head>', '<!-- seo -->\n' + '\n'.join(ld(a) for a in add) + '\n<!-- /seo -->\n</head>', 1)
+    if s != o:
+        p.write_text(s)
+        n += 1
+print('seo_boost', n, 'pages')
