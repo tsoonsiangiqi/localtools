@@ -14,6 +14,9 @@ FORMS = {
   dict(title='UPSC photo & signature', desc='Photo 20–200 KB, signature 20–100 KB, saved as photo.jpg and signature.jpg.', link='upsc-photo-signature-size.html'),
   dict(title='NEET passport & postcard photo', desc='Passport and 4×6 inch postcard photo 10–200 KB, signature 4–30 KB.', link='neet-photo-signature-size.html'),
   dict(title='Photo 20–50 KB and signature 10–20 KB for any form', desc='The most common size on Indian job and exam portals.', link='photo-resize-20kb-50kb.html'),
+  dict(title='JEE Main photo & signature', desc='Photo 10–200 KB (3.5 × 4.5 cm), signature 10–100 KB, JPG named Photograph and Signature.', link='jee-main-photo-signature-size.html'),
+  dict(title='CUET photo & signature', desc='Photo 10–200 KB, signature 10–50 KB, JPG with white background.', link='cuet-photo-signature-size.html'),
+  dict(title='RRB NTPC signature 30–49 KB', desc='JPG, 30–49 KB, at least 140 × 60 px. The photo is taken live in the form.', link='rrb-ntpc-signature-size.html'),
  ],
  'bangladesh': [
   dict(title='Government job application photo & signature (Teletalk)', desc='Photo 300×300 px, up to 100 KB; signature 300×80 px. JPG.',

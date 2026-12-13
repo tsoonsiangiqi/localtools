@@ -56,6 +56,11 @@ const PRESET = (typeof window !== 'undefined' && window.PF_PRESET) || {};
 function applyPreset() {
   for (const [id, v] of Object.entries(PRESET)) {
     const el = document.getElementById(id); if (!el) continue;
+    if (el.tagName === 'SELECT' && ![...el.options].some(o => o.value === String(v)) && /^\d+$/.test(String(v))) {
+      const n = +v, o = new Option(n >= 1048576 ? (n / 1048576) + ' MB' : Math.round(n / 1024) + ' KB', String(v));  // size limit not in the list yet
+      const after = [...el.options].find(x => +x.value > n && +x.value > 0);
+      el.insertBefore(o, after || null);
+    }
     if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
     el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change'));
   }

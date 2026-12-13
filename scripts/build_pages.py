@@ -134,7 +134,7 @@ howto = '''<section class="content">
   <h2>Supported countries</h2>
   <p>''' + ' · '.join(f'<a href="passport-photo/#{c["id"]}">{c["flag"]} {e(c["name"])}</a>' for c in C) + '''</p>
   <h2>FAQ</h2>
-  <h3>Is it really free?</h3><p>Yes. No sign-up, no watermark. The site is supported by ads.</p>
+  <h3>Is it really free?</h3><p>Yes. No sign-up, no watermark.</p>
   <h3>Is my photo uploaded?</h3><p>No. Background removal runs inside your browser, so your face never leaves your device.</p>
   <h3>Will my photo be accepted?</h3><p>We follow published size and background rules, but every authority decides for itself. Check the official link shown for your country.</p>
 </section>'''
