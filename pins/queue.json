@@ -1,0 +1,2738 @@
+[
+[
+"uae",
+"uae-passport",
+"en",
+"UAE Passport Photo Size",
+"country/uae.html",
+null,
+null
+],
+[
+"uae",
+"uae-passport",
+"ar",
+"مقاس صورة جواز السفر في الإمارات",
+"ar/country/uae.html",
+null,
+null
+],
+[
+"egypt",
+"egypt-passport",
+"en",
+"Egypt Passport Photo Size",
+"country/egypt.html",
+null,
+null
+],
+[
+"egypt",
+"egypt-passport",
+"ar",
+"مقاس صورة جواز السفر في مصر",
+"ar/country/egypt.html",
+null,
+null
+],
+[
+"nigeria",
+"nigeria-passport",
+"en",
+"Nigeria Passport Photo Size",
+"country/nigeria.html",
+null,
+null
+],
+[
+"kenya",
+"kenya-passport",
+"en",
+"Kenya Passport Photo Size",
+"country/kenya.html",
+null,
+null
+],
+[
+"ghana",
+"ghana-passport",
+"en",
+"Ghana Passport Photo Size",
+"country/ghana.html",
+null,
+null
+],
+[
+"south-africa",
+"south-africa-passport",
+"en",
+"South Africa Passport Photo Size",
+"country/south-africa.html",
+null,
+null
+],
+[
+"thailand",
+"thailand-passport",
+"en",
+"Thailand Passport Photo Size",
+"country/thailand.html",
+null,
+null
+],
+[
+"vietnam",
+"vietnam-passport",
+"en",
+"Vietnam Passport Photo Size",
+"country/vietnam.html",
+null,
+null
+],
+[
+"south-korea",
+"south-korea-passport",
+"en",
+"South Korea Passport Photo Size",
+"country/south-korea.html",
+null,
+null
+],
+[
+"turkey",
+"turkey-passport",
+"en",
+"Turkey Passport Photo Size",
+"country/turkey.html",
+null,
+null
+],
+[
+"italy",
+"italy-passport",
+"en",
+"Italy Passport Photo Size",
+"country/italy.html",
+null,
+null
+],
+[
+"netherlands",
+"netherlands-passport",
+"en",
+"Netherlands Passport Photo Size",
+"country/netherlands.html",
+null,
+null
+],
+[
+"brazil",
+"brazil-passport",
+"en",
+"Brazil Passport Photo Size",
+"country/brazil.html",
+null,
+null
+],
+[
+"portugal",
+"portugal-passport",
+"en",
+"Portugal Passport Photo Size",
+"country/portugal.html",
+null,
+null
+],
+[
+"argentina",
+"argentina-passport",
+"en",
+"Argentina Passport Photo Size",
+"country/argentina.html",
+null,
+null
+],
+[
+"argentina",
+"argentina-passport",
+"es",
+"Tamaño de foto para pasaporte en Argentina",
+"es/country/argentina.html",
+null,
+null
+],
+[
+"colombia",
+"colombia-passport",
+"en",
+"Colombia Passport Photo Size",
+"country/colombia.html",
+null,
+null
+],
+[
+"colombia",
+"colombia-passport",
+"es",
+"Tamaño de foto para pasaporte en Colombia",
+"es/country/colombia.html",
+null,
+null
+],
+[
+"peru",
+"peru-passport",
+"en",
+"Peru Passport Photo Size",
+"country/peru.html",
+null,
+null
+],
+[
+"peru",
+"peru-passport",
+"es",
+"Tamaño de foto para pasaporte en Perú",
+"es/country/peru.html",
+null,
+null
+],
+[
+"chile",
+"chile-passport",
+"en",
+"Chile Passport Photo Size",
+"country/chile.html",
+null,
+null
+],
+[
+"chile",
+"chile-passport",
+"es",
+"Tamaño de foto para pasaporte en Chile",
+"es/country/chile.html",
+null,
+null
+],
+[
+"singapore",
+"singapore-passport",
+"en",
+"Singapore Passport Photo Size",
+"country/singapore.html",
+null,
+null
+],
+[
+"singapore",
+"singapore-passport",
+"zh",
+"新加坡护照照片尺寸",
+"zh/country/singapore.html",
+null,
+null
+],
+[
+"hong-kong",
+"hk-passport",
+"en",
+"Hong Kong Passport Photo Size",
+"country/hong-kong.html",
+null,
+null
+],
+[
+"hong-kong",
+"hk-passport",
+"zh",
+"香港护照照片尺寸",
+"zh/country/hong-kong.html",
+null,
+null
+],
+[
+"taiwan",
+"taiwan-passport",
+"en",
+"Taiwan Passport Photo Size",
+"country/taiwan.html",
+null,
+null
+],
+[
+"taiwan",
+"taiwan-passport",
+"zh",
+"台湾护照照片尺寸",
+"zh/country/taiwan.html",
+null,
+null
+],
+[
+"new-zealand",
+"nz-passport",
+"en",
+"New Zealand Passport Photo Size",
+"country/new-zealand.html",
+null,
+null
+],
+[
+"ireland",
+"ireland-passport",
+"en",
+"Ireland Passport Photo Size",
+"country/ireland.html",
+null,
+null
+],
+[
+"nepal",
+"nepal-passport",
+"en",
+"Nepal Passport Photo Size",
+"country/nepal.html",
+null,
+null
+],
+[
+"sri-lanka",
+"sri-lanka-passport",
+"en",
+"Sri Lanka Passport Photo Size",
+"country/sri-lanka.html",
+null,
+null
+],
+[
+"qatar",
+"qatar-passport",
+"en",
+"Qatar Passport Photo Size",
+"country/qatar.html",
+null,
+null
+],
+[
+"qatar",
+"qatar-passport",
+"ar",
+"مقاس صورة جواز السفر في قطر",
+"ar/country/qatar.html",
+null,
+null
+],
+[
+"kuwait",
+"kuwait-passport",
+"en",
+"Kuwait Passport Photo Size",
+"country/kuwait.html",
+null,
+null
+],
+[
+"kuwait",
+"kuwait-passport",
+"ar",
+"مقاس صورة جواز السفر في الكويت",
+"ar/country/kuwait.html",
+null,
+null
+],
+[
+"morocco",
+"morocco-passport",
+"en",
+"Morocco Passport Photo Size",
+"country/morocco.html",
+null,
+null
+],
+[
+"morocco",
+"morocco-passport",
+"fr",
+"Taille de photo de passeport (Maroc)",
+"fr/country/morocco.html",
+null,
+null
+],
+[
+"morocco",
+"morocco-passport",
+"ar",
+"مقاس صورة جواز السفر في المغرب",
+"ar/country/morocco.html",
+null,
+null
+],
+[
+"russia",
+"russia-intl-passport",
+"en",
+"Russia Passport Photo Size",
+"country/russia.html",
+null,
+null
+],
+[
+"ukraine",
+"ukraine-intl-passport",
+"en",
+"Ukraine Passport Photo Size",
+"country/ukraine.html",
+null,
+null
+],
+[
+"poland",
+"poland-passport",
+"en",
+"Poland Passport Photo Size",
+"country/poland.html",
+null,
+null
+],
+[
+"iran",
+"iran-passport",
+"en",
+"Iran Passport Photo Size",
+"country/iran.html",
+null,
+null
+],
+[
+"israel",
+"israel-passport",
+"en",
+"Israel Passport Photo Size",
+"country/israel.html",
+null,
+null
+],
+[
+"switzerland",
+"switzerland-passport",
+"en",
+"Switzerland Passport Photo Size",
+"country/switzerland.html",
+null,
+null
+],
+[
+"switzerland",
+"switzerland-passport",
+"fr",
+"Taille de photo de passeport (Suisse)",
+"fr/country/switzerland.html",
+null,
+null
+],
+[
+"switzerland",
+"switzerland-passport",
+"de",
+"Passbild Größe Schweiz",
+"de/country/switzerland.html",
+null,
+null
+],
+[
+"austria",
+"austria-passport",
+"en",
+"Austria Passport Photo Size",
+"country/austria.html",
+null,
+null
+],
+[
+"austria",
+"austria-passport",
+"de",
+"Passbild Größe Österreich",
+"de/country/austria.html",
+null,
+null
+],
+[
+"belgium",
+"belgium-passport",
+"en",
+"Belgium Passport Photo Size",
+"country/belgium.html",
+null,
+null
+],
+[
+"belgium",
+"belgium-passport",
+"fr",
+"Taille de photo de passeport (Belgique)",
+"fr/country/belgium.html",
+null,
+null
+],
+[
+"afghanistan",
+"afghanistan-passport",
+"en",
+"Afghanistan Passport Photo Size",
+"country/afghanistan.html",
+null,
+null
+],
+[
+"albania",
+"albania-passport",
+"en",
+"Albania Passport Photo Size",
+"country/albania.html",
+null,
+null
+],
+[
+"algeria",
+"algeria-passport",
+"en",
+"Algeria Passport Photo Size",
+"country/algeria.html",
+null,
+null
+],
+[
+"algeria",
+"algeria-passport",
+"fr",
+"Taille de photo de passeport (Algérie)",
+"fr/country/algeria.html",
+null,
+null
+],
+[
+"algeria",
+"algeria-passport",
+"ar",
+"مقاس صورة جواز السفر في الجزائر",
+"ar/country/algeria.html",
+null,
+null
+],
+[
+"armenia",
+"armenia-passport",
+"en",
+"Armenia Passport Photo Size",
+"country/armenia.html",
+null,
+null
+],
+[
+"azerbaijan",
+"azerbaijan-passport",
+"en",
+"Azerbaijan Passport Photo Size",
+"country/azerbaijan.html",
+null,
+null
+],
+[
+"bahrain",
+"bahrain-passport",
+"en",
+"Bahrain Passport Photo Size",
+"country/bahrain.html",
+null,
+null
+],
+[
+"bahrain",
+"bahrain-passport",
+"ar",
+"مقاس صورة جواز السفر في البحرين",
+"ar/country/bahrain.html",
+null,
+null
+],
+[
+"belarus",
+"belarus-passport",
+"en",
+"Belarus Passport Photo Size",
+"country/belarus.html",
+null,
+null
+],
+[
+"bosnia",
+"bosnia-passport",
+"en",
+"Bosnia & Herzegovina Passport Photo Size",
+"country/bosnia.html",
+null,
+null
+],
+[
+"bulgaria",
+"bulgaria-passport",
+"en",
+"Bulgaria Passport Photo Size",
+"country/bulgaria.html",
+null,
+null
+],
+[
+"cambodia",
+"cambodia-passport",
+"en",
+"Cambodia Passport Photo Size",
+"country/cambodia.html",
+null,
+null
+],
+[
+"cameroon",
+"cameroon-passport",
+"en",
+"Cameroon Passport Photo Size",
+"country/cameroon.html",
+null,
+null
+],
+[
+"cameroon",
+"cameroon-passport",
+"fr",
+"Taille de photo de passeport (Cameroun)",
+"fr/country/cameroon.html",
+null,
+null
+],
+[
+"croatia",
+"croatia-passport",
+"en",
+"Croatia Passport Photo Size",
+"country/croatia.html",
+null,
+null
+],
+[
+"cyprus",
+"cyprus-passport",
+"en",
+"Cyprus Passport Photo Size",
+"country/cyprus.html",
+null,
+null
+],
+[
+"czech-republic",
+"czech-passport",
+"en",
+"Czech Republic Passport Photo Size",
+"country/czech-republic.html",
+null,
+null
+],
+[
+"denmark",
+"denmark-passport",
+"en",
+"Denmark Passport Photo Size",
+"country/denmark.html",
+null,
+null
+],
+[
+"dominican-republic",
+"dominican-republic-passport",
+"en",
+"Dominican Republic Passport Photo Size",
+"country/dominican-republic.html",
+null,
+null
+],
+[
+"dominican-republic",
+"dominican-republic-passport",
+"es",
+"Tamaño de foto para pasaporte en República Dominicana",
+"es/country/dominican-republic.html",
+null,
+null
+],
+[
+"estonia",
+"estonia-passport",
+"en",
+"Estonia Passport Photo Size",
+"country/estonia.html",
+null,
+null
+],
+[
+"ethiopia",
+"ethiopia-passport",
+"en",
+"Ethiopia Passport Photo Size",
+"country/ethiopia.html",
+null,
+null
+],
+[
+"finland",
+"finland-passport",
+"en",
+"Finland Passport Photo Size",
+"country/finland.html",
+null,
+null
+],
+[
+"france",
+"france-passport",
+"en",
+"France Passport Photo Size",
+"country/france.html",
+null,
+null
+],
+[
+"georgia",
+"georgia-passport",
+"en",
+"Georgia Passport Photo Size",
+"country/georgia.html",
+null,
+null
+],
+[
+"germany",
+"germany-passport",
+"en",
+"Germany Passport Photo Size",
+"country/germany.html",
+null,
+null
+],
+[
+"greece",
+"greece-passport",
+"en",
+"Greece Passport Photo Size",
+"country/greece.html",
+null,
+null
+],
+[
+"hungary",
+"hungary-passport",
+"en",
+"Hungary Passport Photo Size",
+"country/hungary.html",
+null,
+null
+],
+[
+"iceland",
+"iceland-passport",
+"en",
+"Iceland Passport Photo Size",
+"country/iceland.html",
+null,
+null
+],
+[
+"indonesia",
+"indonesia-passport",
+"en",
+"Indonesia Passport Photo Size",
+"country/indonesia.html",
+null,
+null
+],
+[
+"indonesia",
+"indonesia-passport",
+"id",
+"Ukuran Pas Foto Paspor Indonesia",
+"id/country/indonesia.html",
+null,
+null
+],
+[
+"iraq",
+"iraq-passport",
+"en",
+"Iraq Passport Photo Size",
+"country/iraq.html",
+null,
+null
+],
+[
+"iraq",
+"iraq-passport",
+"ar",
+"مقاس صورة جواز السفر في العراق",
+"ar/country/iraq.html",
+null,
+null
+],
+[
+"jordan",
+"jordan-passport",
+"en",
+"Jordan Passport Photo Size",
+"country/jordan.html",
+null,
+null
+],
+[
+"jordan",
+"jordan-passport",
+"ar",
+"مقاس صورة جواز السفر في الأردن",
+"ar/country/jordan.html",
+null,
+null
+],
+[
+"kazakhstan",
+"kazakhstan-passport",
+"en",
+"Kazakhstan Passport Photo Size",
+"country/kazakhstan.html",
+null,
+null
+],
+[
+"kyrgyzstan",
+"kyrgyzstan-passport",
+"en",
+"Kyrgyzstan Passport Photo Size",
+"country/kyrgyzstan.html",
+null,
+null
+],
+[
+"latvia",
+"latvia-passport",
+"en",
+"Latvia Passport Photo Size",
+"country/latvia.html",
+null,
+null
+],
+[
+"lebanon",
+"lebanon-passport",
+"en",
+"Lebanon Passport Photo Size",
+"country/lebanon.html",
+null,
+null
+],
+[
+"lebanon",
+"lebanon-passport",
+"ar",
+"مقاس صورة جواز السفر في لبنان",
+"ar/country/lebanon.html",
+null,
+null
+],
+[
+"lithuania",
+"lithuania-passport",
+"en",
+"Lithuania Passport Photo Size",
+"country/lithuania.html",
+null,
+null
+],
+[
+"malaysia",
+"malaysia-passport",
+"zh",
+"马来西亚护照照片尺寸",
+"zh/country/malaysia.html",
+null,
+null
+],
+[
+"malta",
+"malta-passport",
+"en",
+"Malta Passport Photo Size",
+"country/malta.html",
+null,
+null
+],
+[
+"moldova",
+"moldova-passport",
+"en",
+"Moldova Passport Photo Size",
+"country/moldova.html",
+null,
+null
+],
+[
+"montenegro",
+"montenegro-passport",
+"en",
+"Montenegro Passport Photo Size",
+"country/montenegro.html",
+null,
+null
+],
+[
+"myanmar",
+"myanmar-passport",
+"en",
+"Myanmar Passport Photo Size",
+"country/myanmar.html",
+null,
+null
+],
+[
+"north-macedonia",
+"north-macedonia-passport",
+"en",
+"North Macedonia Passport Photo Size",
+"country/north-macedonia.html",
+null,
+null
+],
+[
+"norway",
+"norway-passport",
+"en",
+"Norway Passport Photo Size",
+"country/norway.html",
+null,
+null
+],
+[
+"oman",
+"oman-passport",
+"en",
+"Oman Passport Photo Size",
+"country/oman.html",
+null,
+null
+],
+[
+"oman",
+"oman-passport",
+"ar",
+"مقاس صورة جواز السفر في عُمان",
+"ar/country/oman.html",
+null,
+null
+],
+[
+"romania",
+"romania-passport",
+"en",
+"Romania Passport Photo Size",
+"country/romania.html",
+null,
+null
+],
+[
+"senegal",
+"senegal-passport",
+"en",
+"Senegal Passport Photo Size",
+"country/senegal.html",
+null,
+null
+],
+[
+"senegal",
+"senegal-passport",
+"fr",
+"Taille de photo de passeport (Sénégal)",
+"fr/country/senegal.html",
+null,
+null
+],
+[
+"serbia",
+"serbia-passport",
+"en",
+"Serbia Passport Photo Size",
+"country/serbia.html",
+null,
+null
+],
+[
+"slovakia",
+"slovakia-passport",
+"en",
+"Slovakia Passport Photo Size",
+"country/slovakia.html",
+null,
+null
+],
+[
+"slovenia",
+"slovenia-passport",
+"en",
+"Slovenia Passport Photo Size",
+"country/slovenia.html",
+null,
+null
+],
+[
+"spain",
+"spain-passport",
+"en",
+"Spain Passport Photo Size",
+"country/spain.html",
+null,
+null
+],
+[
+"sudan",
+"sudan-passport",
+"en",
+"Sudan Passport Photo Size",
+"country/sudan.html",
+null,
+null
+],
+[
+"sudan",
+"sudan-passport",
+"ar",
+"مقاس صورة جواز السفر في السودان",
+"ar/country/sudan.html",
+null,
+null
+],
+[
+"sweden",
+"sweden-passport",
+"en",
+"Sweden Passport Photo Size",
+"country/sweden.html",
+null,
+null
+],
+[
+"tanzania",
+"tanzania-passport",
+"en",
+"Tanzania Passport Photo Size",
+"country/tanzania.html",
+null,
+null
+],
+[
+"tunisia",
+"tunisia-passport",
+"en",
+"Tunisia Passport Photo Size",
+"country/tunisia.html",
+null,
+null
+],
+[
+"tunisia",
+"tunisia-passport",
+"fr",
+"Taille de photo de passeport (Tunisie)",
+"fr/country/tunisia.html",
+null,
+null
+],
+[
+"tunisia",
+"tunisia-passport",
+"ar",
+"مقاس صورة جواز السفر في تونس",
+"ar/country/tunisia.html",
+null,
+null
+],
+[
+"uzbekistan",
+"uzbekistan-passport",
+"en",
+"Uzbekistan Passport Photo Size",
+"country/uzbekistan.html",
+null,
+null
+],
+[
+"venezuela",
+"venezuela-passport",
+"en",
+"Venezuela Passport Photo Size",
+"country/venezuela.html",
+null,
+null
+],
+[
+"venezuela",
+"venezuela-passport",
+"es",
+"Tamaño de foto para pasaporte en Venezuela",
+"es/country/venezuela.html",
+null,
+null
+],
+[
+"yemen",
+"yemen-passport",
+"en",
+"Yemen Passport Photo Size",
+"country/yemen.html",
+null,
+null
+],
+[
+"yemen",
+"yemen-passport",
+"ar",
+"مقاس صورة جواز السفر في اليمن",
+"ar/country/yemen.html",
+null,
+null
+],
+[
+"uae",
+"uae-visa",
+"en",
+"UAE Visa Photo Size",
+"passport-photo/uae-visa-photo.html",
+null,
+null
+],
+[
+"uae",
+"uae-emirates-id",
+"en",
+"UAE Emirates ID Photo Size",
+"passport-photo/uae-emirates-id-photo.html",
+null,
+null
+],
+[
+"uae",
+"uae-visa-offline",
+"en",
+"UAE Visa Offline 43×55mm Photo Size",
+"passport-photo/uae-visa-offline-photo.html",
+null,
+null
+],
+[
+"saudi-arabia",
+"saudi-id-card",
+"en",
+"Saudi Arabia National ID Photo Size",
+"passport-photo/saudi-arabia-id-card-photo.html",
+null,
+null
+],
+[
+"saudi-arabia",
+"saudi-work-permit",
+"en",
+"Saudi Arabia Iqama (Work Permit) Photo Size",
+"passport-photo/saudi-arabia-work-permit-photo.html",
+null,
+null
+],
+[
+"egypt",
+"egypt-visa",
+"en",
+"Egypt Visa Photo Size",
+"passport-photo/egypt-visa-photo.html",
+null,
+null
+],
+[
+"nigeria",
+"nigeria-visa",
+"en",
+"Nigeria Visa Photo Size",
+"passport-photo/nigeria-visa-photo.html",
+null,
+null
+],
+[
+"kenya",
+"kenya-evisa",
+"en",
+"Kenya eVisa Photo Size",
+"passport-photo/kenya-evisa-photo.html",
+null,
+null
+],
+[
+"ghana",
+"ghana-visa",
+"en",
+"Ghana eVisa Photo Size",
+"passport-photo/ghana-evisa-photo.html",
+null,
+null
+],
+[
+"south-africa",
+"south-africa-id-card",
+"en",
+"South Africa Smart ID Card Photo Size",
+"passport-photo/south-africa-id-card-photo.html",
+null,
+null
+],
+[
+"south-africa",
+"south-africa-visa",
+"en",
+"South Africa Visa Photo Size",
+"passport-photo/south-africa-visa-photo.html",
+null,
+null
+],
+[
+"thailand",
+"thailand-visa",
+"en",
+"Thailand Visa Photo Size",
+"passport-photo/thailand-visa-photo.html",
+null,
+null
+],
+[
+"thailand",
+"thailand-voa",
+"en",
+"Thailand Visa On Arrival Photo Size",
+"passport-photo/thailand-voa-photo.html",
+null,
+null
+],
+[
+"vietnam",
+"vietnam-visa",
+"en",
+"Vietnam Visa Photo Size",
+"passport-photo/vietnam-visa-photo.html",
+null,
+null
+],
+[
+"vietnam",
+"vietnam-id-card",
+"en",
+"Vietnam ID Card (CCCD) Photo Size",
+"passport-photo/vietnam-id-card-photo.html",
+null,
+null
+],
+[
+"south-korea",
+"south-korea-visa",
+"en",
+"South Korea Visa Photo Size",
+"passport-photo/south-korea-visa-photo.html",
+null,
+null
+],
+[
+"south-korea",
+"south-korea-alien-card",
+"en",
+"South Korea Alien Registration Card Photo Size",
+"passport-photo/south-korea-arc-photo.html",
+null,
+null
+],
+[
+"turkey",
+"turkey-id-card",
+"en",
+"Turkey ID Card Photo Size",
+"passport-photo/turkey-id-card-photo.html",
+null,
+null
+],
+[
+"turkey",
+"turkey-visa",
+"en",
+"Turkey Visa Photo Size",
+"passport-photo/turkey-visa-photo.html",
+null,
+null
+],
+[
+"turkey",
+"turkey-drivers-licence",
+"en",
+"Turkey Driver's Licence Photo Size",
+"passport-photo/turkey-drivers-licence-photo.html",
+null,
+null
+],
+[
+"italy",
+"italy-id-card",
+"en",
+"Italy ID Card (CIE) Photo Size",
+"passport-photo/italy-id-card-photo.html",
+null,
+null
+],
+[
+"italy",
+"italy-visa",
+"en",
+"Italy Schengen Visa Photo Size",
+"passport-photo/italy-visa-photo.html",
+null,
+null
+],
+[
+"italy",
+"italy-drivers-licence",
+"en",
+"Italy Driver's Licence Photo Size",
+"passport-photo/italy-drivers-licence-photo.html",
+null,
+null
+],
+[
+"italy",
+"italy-residence",
+"en",
+"Italy Residence Permit (Permesso di soggiorno) Photo Size",
+"passport-photo/italy-residence-permit-photo.html",
+null,
+null
+],
+[
+"netherlands",
+"netherlands-visa",
+"en",
+"Netherlands Schengen Visa Photo Size",
+"passport-photo/netherlands-visa-photo.html",
+null,
+null
+],
+[
+"netherlands",
+"netherlands-residence",
+"en",
+"Netherlands Residence Permit (Verblijfsvergunning) Photo Size",
+"passport-photo/netherlands-residence-permit-photo.html",
+null,
+null
+],
+[
+"brazil",
+"brazil-visa",
+"en",
+"Brazil Visa Photo Size",
+"passport-photo/brazil-visa-photo.html",
+null,
+null
+],
+[
+"brazil",
+"brazil-id-card",
+"en",
+"Brazil ID Card (RG) Photo Size",
+"passport-photo/brazil-id-card-photo.html",
+null,
+null
+],
+[
+"portugal",
+"portugal-visa",
+"en",
+"Portugal Visa Photo Size",
+"passport-photo/portugal-visa-photo.html",
+null,
+null
+],
+[
+"portugal",
+"portugal-residence",
+"en",
+"Portugal Residence Permit Photo Size",
+"passport-photo/portugal-residence-photo.html",
+null,
+null
+],
+[
+"argentina",
+"argentina-id-card",
+"en",
+"Argentina DNI / ID Card Photo Size",
+"passport-photo/argentina-dni-photo.html",
+null,
+null
+],
+[
+"argentina",
+"argentina-visa",
+"en",
+"Argentina Visa Photo Size",
+"passport-photo/argentina-visa-photo.html",
+null,
+null
+],
+[
+"colombia",
+"colombia-visa",
+"en",
+"Colombia Visa Photo Size",
+"passport-photo/colombia-visa-photo.html",
+null,
+null
+],
+[
+"singapore",
+"singapore-nric",
+"en",
+"Singapore NRIC / ID Card Photo Size",
+"passport-photo/singapore-nric-photo.html",
+null,
+null
+],
+[
+"singapore",
+"singapore-visa",
+"en",
+"Singapore Visa Photo Size",
+"passport-photo/singapore-visa-photo.html",
+null,
+null
+],
+[
+"singapore",
+"singapore-employment-pass",
+"en",
+"Singapore Employment Pass (EP) Photo Size",
+"passport-photo/singapore-employment-pass-photo.html",
+null,
+null
+],
+[
+"singapore",
+"singapore-s-pass",
+"en",
+"Singapore S Pass Photo Size",
+"passport-photo/singapore-s-pass-photo.html",
+null,
+null
+],
+[
+"hong-kong",
+"hk-id-card",
+"en",
+"Hong Kong HKID Card Photo Size",
+"passport-photo/hong-kong-id-card-photo.html",
+null,
+null
+],
+[
+"hong-kong",
+"hk-visa",
+"en",
+"Hong Kong Visa Photo Size",
+"passport-photo/hong-kong-visa-photo.html",
+null,
+null
+],
+[
+"taiwan",
+"taiwan-visa",
+"en",
+"Taiwan Visa Photo Size",
+"passport-photo/taiwan-visa-photo.html",
+null,
+null
+],
+[
+"new-zealand",
+"nz-visa",
+"en",
+"New Zealand Visa / NZeTA Photo Size",
+"passport-photo/new-zealand-visa-photo.html",
+null,
+null
+],
+[
+"ireland",
+"ireland-visa",
+"en",
+"Ireland Visa Photo Size",
+"passport-photo/ireland-visa-photo.html",
+null,
+null
+],
+[
+"ireland",
+"ireland-public-services-card",
+"en",
+"Ireland Public Services Card Photo Size",
+"passport-photo/ireland-public-services-card-photo.html",
+null,
+null
+],
+[
+"ireland",
+"ireland-residence",
+"en",
+"Ireland Residence Permit (IRP) Photo Size",
+"passport-photo/ireland-irp-photo.html",
+null,
+null
+],
+[
+"nepal",
+"nepal-visa",
+"en",
+"Nepal Visa Photo Size",
+"passport-photo/nepal-visa-photo.html",
+null,
+null
+],
+[
+"nepal",
+"nepal-lok-sewa-psc",
+"en",
+"Nepal Lok Sewa (PSC) Online Form Photo Size",
+"passport-photo/nepal-lok-sewa-psc-photo.html",
+null,
+null
+],
+[
+"sri-lanka",
+"sri-lanka-visa",
+"en",
+"Sri Lanka eVisa / ETA Photo Size",
+"passport-photo/sri-lanka-visa-photo.html",
+null,
+null
+],
+[
+"qatar",
+"qatar-id-card",
+"en",
+"Qatar ID Card (QID) Photo Size",
+"passport-photo/qatar-id-card-photo.html",
+null,
+null
+],
+[
+"qatar",
+"qatar-visa",
+"en",
+"Qatar Visa Photo Size",
+"passport-photo/qatar-visa-photo.html",
+null,
+null
+],
+[
+"kuwait",
+"kuwait-id-card",
+"en",
+"Kuwait Civil ID Photo Size",
+"passport-photo/kuwait-id-card-photo.html",
+null,
+null
+],
+[
+"kuwait",
+"kuwait-visa",
+"en",
+"Kuwait Visa Photo Size",
+"passport-photo/kuwait-visa-photo.html",
+null,
+null
+],
+[
+"morocco",
+"morocco-visa",
+"en",
+"Morocco Visa Photo Size",
+"passport-photo/morocco-visa-photo.html",
+null,
+null
+],
+[
+"russia",
+"russia-internal-passport",
+"en",
+"Russia Internal Passport (Паспорт РФ) Photo Size",
+"passport-photo/russia-internal-passport-photo.html",
+null,
+null
+],
+[
+"ukraine",
+"ukraine-id-card",
+"en",
+"Ukraine Internal Passport (ID Card) Photo Size",
+"passport-photo/ukraine-id-card-photo.html",
+null,
+null
+],
+[
+"ukraine",
+"ukraine-visa",
+"en",
+"Ukraine Visa Photo Size",
+"passport-photo/ukraine-visa-photo.html",
+null,
+null
+],
+[
+"poland",
+"poland-id-card",
+"en",
+"Poland ID Card (Dowód) Photo Size",
+"passport-photo/poland-id-card-photo.html",
+null,
+null
+],
+[
+"poland",
+"poland-visa",
+"en",
+"Poland Visa Photo Size",
+"passport-photo/poland-visa-photo.html",
+null,
+null
+],
+[
+"poland",
+"poland-residence",
+"en",
+"Poland Residence Card Photo Size",
+"passport-photo/poland-residence-photo.html",
+null,
+null
+],
+[
+"iran",
+"iran-visa",
+"en",
+"Iran Visa Photo Size",
+"passport-photo/iran-visa-photo.html",
+null,
+null
+],
+[
+"israel",
+"israel-id-card",
+"en",
+"Israel ID Card Photo Size",
+"passport-photo/israel-id-card-photo.html",
+null,
+null
+],
+[
+"israel",
+"israel-visa",
+"en",
+"Israel Visa Photo Size",
+"passport-photo/israel-visa-photo.html",
+null,
+null
+],
+[
+"switzerland",
+"switzerland-visa",
+"en",
+"Switzerland Schengen Visa Photo Size",
+"passport-photo/switzerland-visa-photo.html",
+null,
+null
+],
+[
+"switzerland",
+"switzerland-drivers-licence",
+"en",
+"Switzerland Driver's Licence Photo Size",
+"passport-photo/switzerland-drivers-licence-photo.html",
+null,
+null
+],
+[
+"switzerland",
+"switzerland-residence",
+"en",
+"Switzerland Residence Permit (Ausländerausweis B/C) Photo Size",
+"passport-photo/switzerland-residence-permit-photo.html",
+null,
+null
+],
+[
+"austria",
+"austria-id-card",
+"en",
+"Austria ID Card Photo Size",
+"passport-photo/austria-id-card-photo.html",
+null,
+null
+],
+[
+"austria",
+"austria-visa",
+"en",
+"Austria Visa Photo Size",
+"passport-photo/austria-visa-photo.html",
+null,
+null
+],
+[
+"austria",
+"austria-residence",
+"en",
+"Austria Residence Permit (Aufenthaltstitel) Photo Size",
+"passport-photo/austria-residence-permit-photo.html",
+null,
+null
+],
+[
+"belgium",
+"belgium-id-card",
+"en",
+"Belgium eID Card Photo Size",
+"passport-photo/belgium-id-card-photo.html",
+null,
+null
+],
+[
+"belgium",
+"belgium-visa",
+"en",
+"Belgium Visa Photo Size",
+"passport-photo/belgium-visa-photo.html",
+null,
+null
+],
+[
+"belgium",
+"belgium-residence",
+"en",
+"Belgium Residence Card (A/B/C/D/F card) Photo Size",
+"passport-photo/belgium-residence-card-photo.html",
+null,
+null
+],
+[
+"afghanistan",
+"afghanistan-visa",
+"en",
+"Afghanistan Visa Photo Size",
+"passport-photo/afghanistan-visa-photo.html",
+null,
+null
+],
+[
+"afghanistan",
+"afghanistan-national-id",
+"en",
+"Afghanistan e-Tazkira (National ID) Photo Size",
+"passport-photo/afghanistan-e-tazkira-photo.html",
+null,
+null
+],
+[
+"australia",
+"australia-visa",
+"en",
+"Australia Visa Photo Size",
+"passport-photo/australia-visa-photo.html",
+null,
+null
+],
+[
+"australia",
+"australia-id-card",
+"en",
+"Australia ID Card Photo Size",
+"passport-photo/australia-id-card-photo.html",
+null,
+null
+],
+[
+"australia",
+"australia-citizenship",
+"en",
+"Australia Citizenship Photo Size",
+"passport-photo/australia-citizenship-photo.html",
+null,
+null
+],
+[
+"australia",
+"australia-drivers-licence",
+"en",
+"Australia Driver's Licence Photo Size",
+"passport-photo/australia-drivers-licence-photo.html",
+null,
+null
+],
+[
+"azerbaijan",
+"azerbaijan-visa",
+"en",
+"Azerbaijan Visa Photo Size",
+"passport-photo/azerbaijan-visa-photo.html",
+null,
+null
+],
+[
+"bahrain",
+"bahrain-visa",
+"en",
+"Bahrain eVisa Photo Size",
+"passport-photo/bahrain-evisa-photo.html",
+null,
+null
+],
+[
+"bangladesh",
+"bangladesh-evisa",
+"en",
+"Bangladesh e-Visa Photo Size",
+"passport-photo/bangladesh-evisa-photo.html",
+null,
+null
+],
+[
+"bangladesh",
+"bangladesh-job-application",
+"en",
+"Bangladesh Government Job Application (Teletalk) Photo Size",
+"passport-photo/bangladesh-job-application-photo.html",
+null,
+null
+],
+[
+"bulgaria",
+"bulgaria-id-card",
+"en",
+"Bulgaria ID Card Photo Size",
+"passport-photo/bulgaria-id-card-photo.html",
+null,
+null
+],
+[
+"bulgaria",
+"bulgaria-residence",
+"en",
+"Bulgaria Residence Permit (Разрешение за пребиваване) Photo Size",
+"passport-photo/bulgaria-residence-permit-photo.html",
+null,
+null
+],
+[
+"cambodia",
+"cambodia-evisa",
+"en",
+"Cambodia eVisa Photo Size",
+"passport-photo/cambodia-evisa-photo.html",
+null,
+null
+],
+[
+"cameroon",
+"cameroon-visa",
+"en",
+"Cameroon Visa Photo Size",
+"passport-photo/cameroon-visa-photo.html",
+null,
+null
+],
+[
+"canada",
+"canada-pr-card",
+"en",
+"Canada PR Card Photo Size",
+"passport-photo/canada-pr-card-photo.html",
+null,
+null
+],
+[
+"canada",
+"canada-visa",
+"en",
+"Canada Visa (TRV / Study / Work / Express Entry) Photo Size",
+"passport-photo/canada-visa-photo.html",
+null,
+null
+],
+[
+"china",
+"china-visa",
+"en",
+"China Visa Photo Size",
+"passport-photo/china-visa-photo.html",
+null,
+null
+],
+[
+"china",
+"china-green-card",
+"en",
+"China Green Card Photo Size",
+"passport-photo/china-green-card-photo.html",
+null,
+null
+],
+[
+"china",
+"china-ncre-exam",
+"en",
+"China NCRE Computer Exam (全国计算机等级考试) Photo Size",
+"passport-photo/china-ncre-exam-photo.html",
+null,
+null
+],
+[
+"china",
+"china-civil-service-exam",
+"en",
+"China Civil Service Exam (国考) Photo Size",
+"passport-photo/china-civil-service-exam-photo.html",
+null,
+null
+],
+[
+"croatia",
+"croatia-id-card",
+"en",
+"Croatia ID Card Photo Size",
+"passport-photo/croatia-id-card-photo.html",
+null,
+null
+],
+[
+"cyprus",
+"cyprus-id-card",
+"en",
+"Cyprus ID Card Photo Size",
+"passport-photo/cyprus-id-card-photo.html",
+null,
+null
+],
+[
+"cyprus",
+"cyprus-visa",
+"en",
+"Cyprus Visa Photo Size",
+"passport-photo/cyprus-visa-photo.html",
+null,
+null
+],
+[
+"czech-republic",
+"czech-id-card",
+"en",
+"Czech Republic ID Card Photo Size",
+"passport-photo/czech-republic-id-card-photo.html",
+null,
+null
+],
+[
+"czech-republic",
+"czech-residence",
+"en",
+"Czech Republic Residence Permit (Povolení k pobytu) Photo Size",
+"passport-photo/czech-republic-residence-permit-photo.html",
+null,
+null
+],
+[
+"denmark",
+"denmark-id-card",
+"en",
+"Denmark ID Card Photo Size",
+"passport-photo/denmark-id-card-photo.html",
+null,
+null
+],
+[
+"denmark",
+"denmark-visa",
+"en",
+"Denmark Visa Photo Size",
+"passport-photo/denmark-visa-photo.html",
+null,
+null
+],
+[
+"denmark",
+"denmark-drivers-licence",
+"en",
+"Denmark Driver's Licence Photo Size",
+"passport-photo/denmark-drivers-licence-photo.html",
+null,
+null
+],
+[
+"dominican-republic",
+"dominican-republic-visa",
+"en",
+"Dominican Republic Visa Photo Size",
+"passport-photo/dominican-republic-visa-photo.html",
+null,
+null
+],
+[
+"dominican-republic",
+"dominican-republic-national-id",
+"en",
+"Dominican Republic Cédula (National ID) Photo Size",
+"passport-photo/dominican-republic-cedula-photo.html",
+null,
+null
+],
+[
+"dominican-republic",
+"dominican-republic-residence",
+"en",
+"Dominican Republic Residence Permit (Residencia) Photo Size",
+"passport-photo/dominican-republic-residence-permit-photo.html",
+null,
+null
+],
+[
+"estonia",
+"estonia-id-card",
+"en",
+"Estonia ID Card Photo Size",
+"passport-photo/estonia-id-card-photo.html",
+null,
+null
+],
+[
+"estonia",
+"estonia-residence",
+"en",
+"Estonia Residence Permit (Elamisluba) Photo Size",
+"passport-photo/estonia-residence-permit-photo.html",
+null,
+null
+],
+[
+"ethiopia",
+"ethiopia-visa",
+"en",
+"Ethiopia eVisa Photo Size",
+"passport-photo/ethiopia-evisa-photo.html",
+null,
+null
+],
+[
+"finland",
+"finland-visa",
+"en",
+"Finland Visa Photo Size",
+"passport-photo/finland-visa-photo.html",
+null,
+null
+],
+[
+"finland",
+"finland-id-card",
+"en",
+"Finland ID Card Photo Size",
+"passport-photo/finland-id-card-photo.html",
+null,
+null
+],
+[
+"finland",
+"finland-residence",
+"en",
+"Finland Residence Permit Photo Size",
+"passport-photo/finland-residence-photo.html",
+null,
+null
+],
+[
+"finland",
+"finland-drivers-licence",
+"en",
+"Finland Driver's Licence Photo Size",
+"passport-photo/finland-drivers-licence-photo.html",
+null,
+null
+],
+[
+"france",
+"france-id-card",
+"en",
+"France ID Card (CNI) Photo Size",
+"passport-photo/france-id-card-photo.html",
+null,
+null
+],
+[
+"france",
+"france-visa",
+"en",
+"France Schengen Visa Photo Size",
+"passport-photo/france-visa-photo.html",
+null,
+null
+],
+[
+"france",
+"france-drivers-licence",
+"en",
+"France Driver's Licence Photo Size",
+"passport-photo/france-drivers-licence-photo.html",
+null,
+null
+],
+[
+"france",
+"france-residence",
+"en",
+"France Residence Permit (Titre de séjour) Photo Size",
+"passport-photo/france-residence-permit-photo.html",
+null,
+null
+],
+[
+"georgia",
+"georgia-visa",
+"en",
+"Georgia Visa Photo Size",
+"passport-photo/georgia-visa-photo.html",
+null,
+null
+],
+[
+"germany",
+"germany-id-card",
+"en",
+"Germany ID Card Photo Size",
+"passport-photo/germany-id-card-photo.html",
+null,
+null
+],
+[
+"germany",
+"germany-visa",
+"en",
+"Germany Schengen Visa Photo Size",
+"passport-photo/germany-visa-photo.html",
+null,
+null
+],
+[
+"germany",
+"germany-drivers-licence",
+"en",
+"Germany Driver's Licence Photo Size",
+"passport-photo/germany-drivers-licence-photo.html",
+null,
+null
+],
+[
+"germany",
+"germany-residence-permit",
+"en",
+"Germany Residence Permit (Aufenthaltstitel) Photo Size",
+"passport-photo/germany-residence-permit-photo.html",
+null,
+null
+],
+[
+"greece",
+"greece-visa",
+"en",
+"Greece Visa Photo Size",
+"passport-photo/greece-visa-photo.html",
+null,
+null
+],
+[
+"hungary",
+"hungary-id-card",
+"en",
+"Hungary ID Card Photo Size",
+"passport-photo/hungary-id-card-photo.html",
+null,
+null
+],
+[
+"hungary",
+"hungary-visa",
+"en",
+"Hungary Visa Photo Size",
+"passport-photo/hungary-visa-photo.html",
+null,
+null
+],
+[
+"iceland",
+"iceland-id-card",
+"en",
+"Iceland ID Card Photo Size",
+"passport-photo/iceland-id-card-photo.html",
+null,
+null
+],
+[
+"iceland",
+"iceland-visa",
+"en",
+"Iceland Visa Photo Size",
+"passport-photo/iceland-visa-photo.html",
+null,
+null
+],
+[
+"india",
+"india-visa",
+"en",
+"India e-Visa (for foreigners) Photo Size",
+"passport-photo/india-visa-photo.html",
+null,
+null
+],
+[
+"india",
+"india-oci",
+"en",
+"India OCI Card Photo Size",
+"passport-photo/india-oci-photo.html",
+null,
+null
+],
+[
+"india",
+"india-pan-card",
+"en",
+"India PAN Card Photo Size",
+"passport-photo/india-pan-card-photo.html",
+null,
+null
+],
+[
+"india",
+"india-pcc",
+"en",
+"India PCC (Police Clearance Certificate) Photo Size",
+"passport-photo/india-pcc-photo.html",
+null,
+null
+],
+[
+"india",
+"india-driving-license",
+"en",
+"India Driving License Photo Size",
+"passport-photo/india-driving-license-photo.html",
+null,
+null
+],
+[
+"india",
+"india-voter-id",
+"en",
+"India Voter ID Photo Size",
+"passport-photo/india-voter-id-photo.html",
+null,
+null
+],
+[
+"india",
+"india-ibps-bank-exam",
+"en",
+"India IBPS / SBI Bank Exam Photo Size",
+"passport-photo/india-ibps-bank-exam-photo.html",
+null,
+null
+],
+[
+"india",
+"india-upsc-application",
+"en",
+"India UPSC Application Photo Size",
+"passport-photo/india-upsc-application-photo.html",
+null,
+null
+],
+[
+"indonesia",
+"indonesia-visa-3x4",
+"en",
+"Indonesia Visa 3×4cm Photo Size",
+"passport-photo/indonesia-visa-photo-3x4.html",
+null,
+null
+],
+[
+"indonesia",
+"indonesia-visa-4x6",
+"en",
+"Indonesia Visa 4×6cm Red Photo Size",
+"passport-photo/indonesia-visa-photo-4x6.html",
+null,
+null
+],
+[
+"indonesia",
+"indonesia-visa-35x45",
+"en",
+"Indonesia Visa 35×45mm Photo Size",
+"passport-photo/indonesia-visa-photo-35x45.html",
+null,
+null
+],
+[
+"indonesia",
+"indonesia-evoa",
+"en",
+"Indonesia EVoA Photo Size",
+"passport-photo/indonesia-evoa-photo.html",
+null,
+null
+],
+[
+"indonesia",
+"indonesia-evisa",
+"en",
+"Indonesia E-Visa Photo Size",
+"passport-photo/indonesia-evisa-photo.html",
+null,
+null
+],
+[
+"iraq",
+"iraq-visa",
+"en",
+"Iraq Visa Photo Size",
+"passport-photo/iraq-visa-photo.html",
+null,
+null
+],
+[
+"japan",
+"japan-visa",
+"en",
+"Japan Visa Photo Size",
+"passport-photo/japan-visa-photo.html",
+null,
+null
+],
+[
+"japan",
+"japan-residence-card",
+"en",
+"Japan Residence Card Photo Size",
+"passport-photo/japan-residence-card-photo.html",
+null,
+null
+],
+[
+"japan",
+"japan-my-number-card",
+"en",
+"Japan My Number Card Photo Size",
+"passport-photo/japan-my-number-card-photo.html",
+null,
+null
+],
+[
+"japan",
+"japan-evisa",
+"en",
+"Japan e-Visa Photo Size",
+"passport-photo/japan-evisa-photo.html",
+null,
+null
+],
+[
+"jordan",
+"jordan-visa",
+"en",
+"Jordan Visa Photo Size",
+"passport-photo/jordan-visa-photo.html",
+null,
+null
+],
+[
+"kazakhstan",
+"kazakhstan-id-card",
+"en",
+"Kazakhstan ID Card Photo Size",
+"passport-photo/kazakhstan-id-card-photo.html",
+null,
+null
+],
+[
+"latvia",
+"latvia-residence",
+"en",
+"Latvia Residence Permit (Uzturēšanās atļauja) Photo Size",
+"passport-photo/latvia-residence-permit-photo.html",
+null,
+null
+],
+[
+"malaysia",
+"malaysia-visa",
+"en",
+"Malaysia Visa Photo Size",
+"passport-photo/malaysia-visa-photo.html",
+null,
+null
+],
+[
+"malaysia",
+"malaysia-evisa",
+"en",
+"Malaysia eVISA / eNTRI Photo Size",
+"passport-photo/malaysia-evisa-photo.html",
+null,
+null
+],
+[
+"malaysia",
+"malaysia-spa-job-application",
+"en",
+"Malaysia SPA Job Application (MyResume) Photo Size",
+"passport-photo/malaysia-spa-job-application-photo.html",
+null,
+null
+],
+[
+"malta",
+"malta-id-card",
+"en",
+"Malta ID Card Photo Size",
+"passport-photo/malta-id-card-photo.html",
+null,
+null
+],
+[
+"malta",
+"malta-visa",
+"en",
+"Malta Visa Photo Size",
+"passport-photo/malta-visa-photo.html",
+null,
+null
+],
+[
+"mexico",
+"mexico-visa",
+"en",
+"Mexico Visa Photo Size",
+"passport-photo/mexico-visa-photo.html",
+null,
+null
+],
+[
+"mexico",
+"mexico-drivers-licence",
+"en",
+"Mexico Driver's Licence Photo Size",
+"passport-photo/mexico-drivers-licence-photo.html",
+null,
+null
+],
+[
+"myanmar",
+"myanmar-visa",
+"en",
+"Myanmar eVisa Photo Size",
+"passport-photo/myanmar-evisa-photo.html",
+null,
+null
+],
+[
+"norway",
+"norway-visa",
+"en",
+"Norway Visa Photo Size",
+"passport-photo/norway-visa-photo.html",
+null,
+null
+],
+[
+"oman",
+"oman-visa",
+"en",
+"Oman eVisa Photo Size",
+"passport-photo/oman-evisa-photo.html",
+null,
+null
+],
+[
+"pakistan",
+"pakistan-cnic",
+"en",
+"Pakistan CNIC / NICOP Photo Size",
+"passport-photo/pakistan-cnic-photo.html",
+null,
+null
+],
+[
+"pakistan",
+"pakistan-drivers-licence",
+"en",
+"Pakistan Driver's Licence Photo Size",
+"passport-photo/pakistan-drivers-licence-photo.html",
+null,
+null
+],
+[
+"pakistan",
+"pakistan-ppsc-application",
+"en",
+"Pakistan PPSC Online Application Photo Size",
+"passport-photo/pakistan-ppsc-application-photo.html",
+null,
+null
+],
+[
+"philippines",
+"philippines-visa",
+"en",
+"Philippines Visa Photo Size",
+"passport-photo/philippines-visa-photo.html",
+null,
+null
+],
+[
+"philippines",
+"philippines-nbi-clearance",
+"en",
+"Philippines NBI Clearance Photo Size",
+"passport-photo/philippines-nbi-clearance-photo.html",
+null,
+null
+],
+[
+"philippines",
+"philippines-civil-service-exam",
+"en",
+"Philippines Civil Service Exam ID Photo Size",
+"passport-photo/philippines-civil-service-exam-photo.html",
+null,
+null
+],
+[
+"romania",
+"romania-id-card",
+"en",
+"Romania ID Card Photo Size",
+"passport-photo/romania-id-card-photo.html",
+null,
+null
+],
+[
+"romania",
+"romania-visa",
+"en",
+"Romania Visa Photo Size",
+"passport-photo/romania-visa-photo.html",
+null,
+null
+],
+[
+"romania",
+"romania-residence",
+"en",
+"Romania Residence Permit (Permis de ședere) Photo Size",
+"passport-photo/romania-residence-permit-photo.html",
+null,
+null
+],
+[
+"senegal",
+"senegal-visa",
+"en",
+"Senegal Visa Photo Size",
+"passport-photo/senegal-visa-photo.html",
+null,
+null
+],
+[
+"serbia",
+"serbia-id-card",
+"en",
+"Serbia ID Card Photo Size",
+"passport-photo/serbia-id-card-photo.html",
+null,
+null
+],
+[
+"slovakia",
+"slovakia-id-card",
+"en",
+"Slovakia ID Card Photo Size",
+"passport-photo/slovakia-id-card-photo.html",
+null,
+null
+],
+[
+"spain",
+"spain-dni",
+"en",
+"Spain DNI / ID Card Photo Size",
+"passport-photo/spain-dni-photo.html",
+null,
+null
+],
+[
+"spain",
+"spain-visa",
+"en",
+"Spain Schengen Visa Photo Size",
+"passport-photo/spain-visa-photo.html",
+null,
+null
+],
+[
+"spain",
+"spain-tie",
+"en",
+"Spain Foreigner ID Card (TIE) Photo Size",
+"passport-photo/spain-tie-photo.html",
+null,
+null
+],
+[
+"spain",
+"spain-residence",
+"en",
+"Spain Residence Permit (Tarjeta de residencia) Photo Size",
+"passport-photo/spain-residence-permit-photo.html",
+null,
+null
+],
+[
+"sudan",
+"sudan-visa",
+"en",
+"Sudan Visa Photo Size",
+"passport-photo/sudan-visa-photo.html",
+null,
+null
+],
+[
+"sweden",
+"sweden-id-card",
+"en",
+"Sweden ID Card Photo Size",
+"passport-photo/sweden-id-card-photo.html",
+null,
+null
+],
+[
+"sweden",
+"sweden-visa",
+"en",
+"Sweden Visa Photo Size",
+"passport-photo/sweden-visa-photo.html",
+null,
+null
+],
+[
+"tanzania",
+"tanzania-visa",
+"en",
+"Tanzania eVisa Photo Size",
+"passport-photo/tanzania-evisa-photo.html",
+null,
+null
+],
+[
+"uk",
+"uk-visa",
+"en",
+"United Kingdom UK Standard Visitor Visa Photo Size",
+"passport-photo/uk-visa-photo.html",
+null,
+null
+],
+[
+"uk",
+"uk-drivers-licence",
+"en",
+"United Kingdom Driver's Licence Photo Size",
+"passport-photo/uk-drivers-licence-photo.html",
+null,
+null
+],
+[
+"uk",
+"uk-id-card",
+"en",
+"United Kingdom UK BRP / eVisa Photo Size",
+"passport-photo/uk-id-card-photo.html",
+null,
+null
+],
+[
+"us",
+"us-green-card",
+"en",
+"United States Green Card / I-485 Photo Size",
+"passport-photo/us-green-card-photo.html",
+null,
+null
+],
+[
+"venezuela",
+"venezuela-visa",
+"en",
+"Venezuela Visa Photo Size",
+"passport-photo/venezuela-visa-photo.html",
+null,
+null
+],
+[
+"venezuela",
+"venezuela-national-id",
+"en",
+"Venezuela Cédula (National ID) Photo Size",
+"passport-photo/venezuela-cedula-photo.html",
+null,
+null
+],
+[
+"venezuela",
+"venezuela-residence",
+"en",
+"Venezuela Residence Permit Photo Size",
+"passport-photo/venezuela-residence-permit-photo.html",
+null,
+null
+],
+[
+"yemen",
+"yemen-visa",
+"en",
+"Yemen Visa Photo Size",
+"passport-photo/yemen-visa-photo.html",
+null,
+null
+]
+]

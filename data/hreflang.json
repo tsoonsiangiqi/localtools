@@ -189,6 +189,30 @@
   "fr": "fr/signer-pdf.html",
   "de": "de/pdf-unterschreiben.html"
  },
+ "compress-image-to-100kb.html": {
+  "id": "id/kompres-foto-100kb.html"
+ },
+ "compress-image-to-200kb.html": {
+  "id": "id/kompres-foto-200kb.html"
+ },
+ "compress-image-to-500kb.html": {
+  "id": "id/kompres-foto-500kb.html"
+ },
+ "compress-pdf-to-200kb.html": {
+  "id": "id/kompres-pdf-200kb.html"
+ },
+ "compress-pdf-to-1mb.html": {
+  "id": "id/kompres-pdf-1mb.html"
+ },
+ "organize-pdf.html": {
+  "id": "id/atur-halaman-pdf.html"
+ },
+ "split-pdf.html": {
+  "id": "id/pisah-pdf.html"
+ },
+ "remove-objects.html": {
+  "id": "id/hapus-objek-foto.html"
+ },
  "country/malaysia.html": {
   "ms": "ms/country/malaysia.html",
   "zh": "zh/country/malaysia.html"
