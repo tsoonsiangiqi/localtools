@@ -30,7 +30,7 @@ EXTRA = {
  'country/index.html': [
   ('Which countries are covered?', '102 countries. Each country page lists the official passport, visa and ID photo sizes plus the online form tools people there use most, such as PDF compression and photo resizing to a KB limit.'),
   ('Are the country pages in my language?', 'Every country whose main language is not English also has a page in its own language, for example Japanese for Japan, Hindi for India and Arabic for the Gulf states. Use the language buttons at the top of each country page.'),
-  ('Is it free, and are my photos uploaded?', 'It is free and supported by ads. All tools run in your browser, so your photos and documents never leave your device.'),
+  ('Is it free, and are my photos uploaded?', 'Yes, it is free. All tools run in your browser, so your photos and documents never leave your device.'),
  ],
 }
 
