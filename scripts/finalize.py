@@ -70,6 +70,8 @@ for p in ROOT.rglob('*.html'):
     # (language switcher removed at the owner's request; localized pages stay reachable via hreflang + sitemap)
     if any(k in s for k in NEEDS_CDN):
         block.append('<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>')
+    if rel == 'index.html':
+        block.append('<meta name="p:domain_verify" content="cabb40ab03e667123961d2e48a4474ed"/>')  # Pinterest website claim
     block.append('<script type="module" src="assets/analytics.js"></script>')
     block.append('<!-- /social -->')
     s = s.replace('</head>', '\n'.join(block) + '\n</head>', 1)
