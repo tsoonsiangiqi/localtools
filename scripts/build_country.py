@@ -162,7 +162,10 @@ def hub(c, lang='en', n=None):
         h = loc(f'passport-photo/{d["slug"]}.html', lang)
         if h in seen: continue
         kb = S['kb'].format(x=d['maxKB']) if d.get('maxKB') else ''
-        tasks.append((S['doctask'].format(n=n, doc=doc_name(c, d, S, lang)),
+        dn = doc_name(c, d, S, lang)
+        if n and dn.startswith(n) and dn.strip() != n: dn = dn[len(n):].strip(' -·')  # avoid '香港香港身份證'
+        nn = '' if (dn.split() and n and dn.split()[0] in n.split()) else n   # 'Emirates ID' for UAE
+        tasks.append((' '.join(S['doctask'].format(n=nn, doc=dn).split()),
                       S['docdesc'].format(w=d['widthMm'], h=d['heightMm'], pw=d['widthPx'], ph=d['heightPx'], bg=bgname(d, S), kb=kb), h, doc_icon(d)))
     if cid in EU_SCHENGEN and SCHENGEN:
         sd = SCHENGEN['documents'][0]
