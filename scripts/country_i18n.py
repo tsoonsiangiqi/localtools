@@ -371,3 +371,31 @@ for _part in (_A, _B, _C, _D, _E):
 for _f in (_FA, _FE):
     for _lang, _v in _f.items():
         FORMS_L.setdefault(_lang, {}).update(_v)
+
+# ---- Traditional Chinese (Hong Kong, Taiwan) — Search Console shows HK ID-photo queries at position 9–11
+TARGETS['zh-hant'] = {'hong-kong': '香港', 'taiwan': '台灣'}
+SW['zh-hant'] = '切換語言'
+L['zh-hant'] = {
+ 'title': '{n}護照相片尺寸、簽證相片與網上申請工具 – 免費 | PDFfoto',
+ 'desc': '{n}證件相片尺寸和網上申請工具一站搞定：{doc}相片 {w}×{h} 毫米{visa}{forms}，壓縮 PDF 等。免費，檔案不會上傳。',
+ 'desc_visa': '，簽證相片 {w}×{h} 毫米', 'desc_forms': '',
+ 'badge': '🌏 各國熱門', 'h1': '{n}：證件相片尺寸與網上申請工具',
+ 'sub': '{n}官方護照、簽證和身份證相片尺寸，以及網上申請最常用的工具 — 免費又私密。每個相片工具打開時都已設好官方尺寸和底色。',
+ 'qa': '快速回答', 'answer': '{n}{doc}相片：{w}×{h} 毫米（300 DPI 下 {pw}×{ph} 像素），{bg}底。', 'make': '馬上製作 →',
+ 'top': '{n}熱門需求', 'ready': '{n}表格的現成尺寸', 'custom': '為任何表格調整相片或簽名', 'sizes': '{n}證件相片尺寸',
+ 'th': ('證件', '尺寸', '像素 (300 DPI)', '底色'), 'official': '官方來源', 'forms': '{n}網上申請與上傳', 'open': '打開 →', 'source': '來源',
+ 'faqh': '常見問題', 'checked': '2026 年 12 月核對。要求可能變動，提交前請以官方公告為準。', 'other': '其他國家', 'all': '各國熱門 →',
+ 'doctask': '{n}{doc}相片', 'docdesc': '{w}×{h} 毫米（{pw}×{ph} 像素），{bg}底{kb}。', 'kb': '，最大 {x} KB',
+ 'schengen': '申根簽證相片', 'schengen_d': '{w}×{h} 毫米，適用於申根區簽證。',
+ 'everyday': [('壓縮 PDF 用於網上申請', '把掃描檔案壓到 100 KB、200 KB、500 KB 或 1 MB。'), ('把文件掃描成 PDF', '把手機拍的證書和證件合成一個 PDF。'),
+              ('把相片壓到指定 KB', '符合 50 KB、200 KB 等上傳限制。'), ('更換相片底色', '證件相片白底、藍底、紅底。'),
+              ('HEIC 轉 JPG', '把 iPhone 相片轉成各網站都接受的格式。'), ('PDF 簽名', '不用列印就能在表格上簽名。')],
+ 'faq_size': ('{n}{doc}相片尺寸是多少？', '{answer}用證件相片工具免費製作，下載電子版或 4×6 吋沖印排版。'),
+ 'faq_visa': ('{n}簽證相片尺寸是多少？', '{w}×{h} 毫米（{pw}×{ph} 像素），{bg}底。'),
+ 'faq_home': ('在家怎樣拍{n}護照相片？', '站在淺色素牆前，光線均勻，用手機在約 1.5 米外拍攝，然後打開證件相片工具。底色、裁切和尺寸會按{n}的要求自動設好。'),
+ 'faq_shrink': ('{n}網上申請時怎樣壓縮 PDF 或相片？', '用「壓縮 PDF」壓到 200 KB 或 1 MB 等限制，用「壓縮圖片」壓到準確的 KB。檔案不會上傳。'),
+ 'faq_up': ('我的相片和文件會被上傳嗎？', '不會。PDFfoto 的所有工具都在瀏覽器裡運行，護照、身份證和證書都只留在你的裝置上。'),
+ 'card': dict(L['zh']['card']), 'js': dict(L['zh']['js']),
+ 'bg': {'white': '白', 'red': '紅', 'blue': '藍', 'light grey': '淺灰', 'off-white': '米白'},
+ 'terms': [('HKID Card', '香港身份證'), ('Passport', '護照'), ('Visa', '簽證')],
+}

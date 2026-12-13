@@ -237,10 +237,12 @@
   "zh": "zh/country/china.html"
  },
  "country/taiwan.html": {
-  "zh": "zh/country/taiwan.html"
+  "zh": "zh/country/taiwan.html",
+  "zh-hant": "zh-hant/country/taiwan.html"
  },
  "country/hong-kong.html": {
-  "zh": "zh/country/hong-kong.html"
+  "zh": "zh/country/hong-kong.html",
+  "zh-hant": "zh-hant/country/hong-kong.html"
  },
  "country/singapore.html": {
   "zh": "zh/country/singapore.html"

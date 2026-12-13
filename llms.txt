@@ -239,3 +239,5 @@
 - [ኢትዮጵያ](https://pdffoto.com/am/country/ethiopia.html) (am)
 - [Kenya](https://pdffoto.com/sw/country/kenya.html) (sw)
 - [Tanzania](https://pdffoto.com/sw/country/tanzania.html) (sw)
+- [香港](https://pdffoto.com/zh-hant/country/hong-kong.html) (zh-hant)
+- [台灣](https://pdffoto.com/zh-hant/country/taiwan.html) (zh-hant)
