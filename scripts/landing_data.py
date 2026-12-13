@@ -505,3 +505,75 @@ COMMON = {
         '>Create PDF<': '>PDF erstellen<', 'Drag the pictures to change the page order.': 'Bilder ziehen, um die Reihenfolge zu ändern.'},
 }
 UI = COMMON
+
+# ---- more exact-size pages (Search Console: "compress pdf to 100kb / 200kb / 1mb" queries rank 1–6, Dec 2026)
+for _lab, _b in [('10 KB', 10240), ('15 KB', 15360), ('30 KB', 30720), ('40 KB', 40960), ('150 KB', 153600), ('300 KB', 307200), ('500 KB', 512000), ('1 MB', 1048576)]:
+    EN[f"compress-image-to-{_lab.replace(' ', '').lower()}.html"] = img_size(_lab, _b)
+for _lab, _b in [('50 KB', 51200), ('150 KB', 153600), ('300 KB', 307200), ('5 MB', 5242880)]:
+    EN[f"compress-pdf-to-{_lab.replace(' ', '').lower()}.html"] = pdf_size(_lab, _b)
+
+
+# ---- Indonesian pages for queries already showing in Search Console (atur halaman pdf, pisah pdf, hapus objek foto …)
+def _id_img(label, b):
+    return dict(base='compress-image.html', en=f"compress-image-to-{label.replace(' ', '').lower()}.html", preset={'target': str(b), 'fmt': 'image/jpeg'},
+        title=f'Kompres Foto {label} Online Gratis – Perkecil Ukuran Foto, Tanpa Upload | PDFfoto',
+        desc=f'Kompres foto menjadi {label} atau kurang secara gratis untuk CPNS, SSCASN, lamaran kerja dan formulir online. JPG, PNG, banyak foto sekaligus. Berjalan di browser, tanpa upload.',
+        h1=f'Kompres Foto {label}', sub=f'Batas ukuran sudah diatur ke {label}. Seret foto Anda dan setiap foto diperkecil sampai muat.',
+        answer=f'<b>Jawaban singkat:</b> seret foto ke kotak di bawah. Alat ini mencari kualitas tertinggi yang muat dalam {label} dan hanya memperkecil gambar jika perlu — hasilnya diunduh sebagai JPG.',
+        howto=f'Cara kompres foto ke {label}', steps=['Seret satu atau beberapa foto ke kotak.', f'Setiap foto otomatis dikompres sampai {label} atau kurang.', 'Unduh fotonya, satu per satu atau sekaligus.'],
+        faq=[(f'Bagaimana cara kompres foto ke {label}?', f'Buka halaman ini dan seret fotonya — batasnya sudah {label}.'),
+             ('Apakah bisa untuk pas foto dan tanda tangan CPNS?', 'Bisa. Untuk pas foto dengan latar merah dan ukuran resmi, gunakan Pas Foto; untuk ukuran file, gunakan halaman ini.'),
+             ('Apakah foto saya diunggah?', 'Tidak. Kompresi berjalan di browser Anda.')],
+        related=[('id/pas-foto.html', 'Pas Foto'), ('id/kompres-pdf.html', 'Kompres PDF'), ('compress-image.html', 'Compress Image')], relh='Alat lainnya', faqh='Pertanyaan umum')
+
+
+def _id_pdf(label, b):
+    return dict(base='compress-pdf.html', en=f"compress-pdf-to-{label.replace(' ', '').lower()}.html", preset={'target': str(b), 'level': '150:0.75'},
+        title=f'Kompres PDF {label} Online Gratis – Perkecil PDF, Tanpa Upload | PDFfoto',
+        desc=f'Kompres PDF menjadi {label} atau kurang secara gratis untuk CPNS, lamaran kerja, beasiswa dan formulir online. Berjalan di browser — tanpa upload, tanpa daftar, tanpa watermark.',
+        h1=f'Kompres PDF {label}', sub=f'Batas ukuran sudah diatur ke {label}. Seret PDF Anda dan file diperkecil sampai muat.',
+        answer=f'<b>Jawaban singkat:</b> seret PDF ke kotak di bawah. Alat ini menurunkan kualitas gambar bertahap sampai file {label} atau lebih kecil, lalu mengunduhnya. PDF hasil scan paling banyak menyusut.',
+        howto=f'Cara kompres PDF ke {label}', steps=['Seret PDF ke kotak (batas sudah diatur).', 'Tunggu beberapa detik selagi setiap halaman dioptimalkan.', f'Unduh PDF — ukurannya {label} atau kurang.'],
+        faq=[(f'Bagaimana cara memperkecil PDF ke {label}?', f'Gunakan halaman ini: ukuran maksimum sudah {label}, jadi alat terus mengompres sampai PDF muat.'),
+             ('Kenapa PDF saya masih terlalu besar?', 'Dokumen yang sangat panjang mungkin tidak muat. Pisahkan dulu dengan Pisah PDF, lalu kompres setiap bagian.'),
+             ('Apakah PDF saya diunggah?', 'Tidak. Semuanya berjalan di browser, jadi KTP, ijazah dan dokumen Anda tetap di perangkat.')],
+        related=[('id/kompres-pdf.html', 'Kompres PDF'), ('id/pisah-pdf.html', 'Pisah PDF'), ('id/gabung-pdf.html', 'Gabung PDF')], relh='Alat PDF lainnya', faqh='Pertanyaan umum')
+
+
+INTL['id'].update({
+    'kompres-foto-100kb.html': _id_img('100 KB', 102400),
+    'kompres-foto-200kb.html': _id_img('200 KB', 204800),
+    'kompres-foto-500kb.html': _id_img('500 KB', 512000),
+    'kompres-pdf-200kb.html': _id_pdf('200 KB', 204800),
+    'kompres-pdf-1mb.html': _id_pdf('1 MB', 1048576),
+    'atur-halaman-pdf.html': dict(base='organize-pdf.html', en='organize-pdf.html',
+        title='Atur Halaman PDF Online Gratis – Pindah, Hapus, Putar Halaman | PDFfoto',
+        desc='Atur halaman PDF secara gratis: pindahkan urutan halaman, hapus, atau putar halaman lalu simpan PDF baru. Berjalan di browser, tanpa upload dan tanpa watermark.',
+        h1='Atur Halaman PDF', sub='Seret halaman untuk mengubah urutan, hapus halaman yang tidak perlu, dan putar halaman yang miring.',
+        answer='<b>Jawaban singkat:</b> seret PDF ke kotak di bawah. Semua halaman tampil sebagai gambar kecil — seret untuk memindahkan, klik untuk menghapus atau memutar, lalu unduh PDF baru.',
+        howto='Cara mengatur halaman PDF', steps=['Seret PDF ke kotak.', 'Seret halaman ke posisi baru, hapus atau putar halaman.', 'Klik simpan dan unduh PDF baru.'],
+        faq=[('Bagaimana cara memindahkan halaman PDF?', 'Seret gambar kecil halaman ke posisi yang diinginkan, lalu simpan.'),
+             ('Bisa menghapus halaman PDF?', 'Bisa, klik ikon hapus pada halaman yang tidak diperlukan.'),
+             ('Apakah gratis dan aman?', 'Ya, gratis tanpa watermark, dan PDF tidak pernah keluar dari perangkat Anda.')],
+        related=[('id/pisah-pdf.html', 'Pisah PDF'), ('id/gabung-pdf.html', 'Gabung PDF'), ('id/kompres-pdf.html', 'Kompres PDF')], relh='Alat PDF lainnya', faqh='Pertanyaan umum'),
+    'pisah-pdf.html': dict(base='split-pdf.html', en='split-pdf.html',
+        title='Pisah PDF Online Gratis – Pisahkan Halaman PDF Jadi Beberapa File | PDFfoto',
+        desc='Pisah PDF secara gratis: ambil halaman tertentu atau pisahkan setiap halaman menjadi file terpisah. Berjalan di browser, tanpa upload, tanpa daftar.',
+        h1='Pisah PDF', sub='Ambil halaman yang Anda perlukan atau pecah PDF menjadi beberapa file.',
+        answer='<b>Jawaban singkat:</b> seret PDF ke kotak di bawah, pilih halaman atau rentang halaman (misalnya 1-3, 5), lalu unduh hasilnya.',
+        howto='Cara memisahkan PDF', steps=['Seret PDF ke kotak.', 'Pilih halaman atau rentang halaman yang ingin dipisahkan.', 'Unduh file PDF hasil pisah.'],
+        faq=[('Bagaimana cara memisahkan halaman PDF?', 'Pilih nomor halaman atau rentangnya, lalu unduh — setiap bagian menjadi PDF sendiri.'),
+             ('Bisa memisahkan setiap halaman?', 'Bisa, pilih opsi satu file per halaman.'),
+             ('Apakah PDF saya diunggah?', 'Tidak, semuanya berjalan di browser Anda.')],
+        related=[('id/atur-halaman-pdf.html', 'Atur Halaman PDF'), ('id/gabung-pdf.html', 'Gabung PDF'), ('id/kompres-pdf.html', 'Kompres PDF')], relh='Alat PDF lainnya', faqh='Pertanyaan umum'),
+    'hapus-objek-foto.html': dict(base='remove-objects.html', en='remove-objects.html',
+        title='Hapus Objek di Foto Online Gratis – AI Hapus Orang & Benda | PDFfoto',
+        desc='Hapus objek, orang, tulisan atau benda yang mengganggu dari foto dengan AI secara gratis. Cukup sapukan kuas di atasnya. Berjalan di browser, tanpa upload, tanpa watermark.',
+        h1='Hapus Objek di Foto', sub='Sapukan kuas di atas benda yang ingin dihapus — AI mengisinya dengan latar yang cocok.',
+        answer='<b>Jawaban singkat:</b> seret foto ke kotak di bawah, sapukan kuas di atas objek yang ingin dihilangkan, lalu klik hapus. AI berjalan di perangkat Anda dan hasilnya bisa langsung diunduh.',
+        howto='Cara menghapus objek di foto', steps=['Seret foto ke kotak.', 'Sapukan kuas di atas objek yang ingin dihapus.', 'Klik hapus, lalu unduh foto hasilnya.'],
+        faq=[('Bagaimana cara menghapus objek di foto?', 'Tandai objek dengan kuas, lalu klik hapus — AI mengisi area itu dengan latar sekitarnya.'),
+             ('Bisa menghapus orang dari foto?', 'Bisa, tandai orangnya dengan kuas. Hasil terbaik untuk latar yang sederhana.'),
+             ('Apakah foto saya diunggah?', 'Tidak. AI berjalan di browser Anda, tanpa watermark.')],
+        related=[('id/hapus-background.html', 'Hapus Background'), ('id/pas-foto.html', 'Pas Foto'), ('remove-objects.html', 'Remove Objects')], relh='Alat lainnya', faqh='Pertanyaan umum'),
+})
