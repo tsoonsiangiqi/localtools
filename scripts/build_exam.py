@@ -122,7 +122,46 @@ EXAMS = {
        ('Are my files uploaded?', 'No. Everything happens in your browser.')]),
 }
 
-HI = {'hub': ('ऑनलाइन फॉर्म के लिए फोटो और सिग्नेचर का साइज़ कैसे बदलें?', 'फॉर्म में लिखे पिक्सेल और KB डालें, फिर अपनी फोटो और सिग्नेचर चुनें — सही साइज़ की JPG तुरंत डाउनलोड हो जाती है।'), 'ibps': ('IBPS फोटो और सिग्नेचर का साइज़ कितना होना चाहिए?', 'फोटो 200 × 230 पिक्सेल और 20–50 KB, सिग्नेचर 140 × 60 पिक्सेल और 10–20 KB, दोनों JPG फॉर्मेट में। यह टूल दोनों को सही साइज़ में बदल देता है और कुछ भी अपलोड नहीं होता।'), 'sbi': ('SBI PO और Clerk के लिए फोटो और सिग्नेचर का साइज़ क्या है?', 'फोटो 200 × 230 पिक्सेल और 20–50 KB, सिग्नेचर 140 × 60 पिक्सेल और 10–20 KB, JPG फॉर्मेट में।'), 'ssc': ('SSC सिग्नेचर का साइज़ कितना होना चाहिए?', 'सिग्नेचर JPG फॉर्मेट में 10–20 KB का होना चाहिए, लगभग 6.0 × 2.0 सेमी। SSC CGL और CHSL में फोटो आवेदन के दौरान कैमरे से लाइव ली जाती है।'), 'upsc': ('UPSC फोटो और सिग्नेचर का साइज़ कितना है?', 'फोटो JPG में 20–200 KB और सिग्नेचर JPG में 20–100 KB (350–500 पिक्सेल) का होना चाहिए। सिग्नेचर एक ही सफ़ेद कागज़ पर तीन बार करके एक इमेज में स्कैन करें।'), 'neet': ('NEET फोटो का साइज़ कितना होना चाहिए?', 'पासपोर्ट साइज़ और पोस्टकार्ड साइज़ (4 × 6 इंच) फोटो JPG में 10–200 KB, और सिग्नेचर 4–30 KB का होना चाहिए।'), 'photo-20-50': ('फोटो को 20 से 50 KB में कैसे करें?', 'फोटो इस पेज पर डालें — वह 200 × 230 पिक्सेल में कटकर 20–50 KB की JPG बन जाती है। कुछ भी अपलोड नहीं होता।'), 'sign-10-20': ('सिग्नेचर को 10 से 20 KB में कैसे करें?', 'सफ़ेद कागज़ पर किए सिग्नेचर की फोटो डालें — टूल किनारे हटाकर बैकग्राउंड सफ़ेद करता है और 10–20 KB की JPG बनाता है।')}
+EXAMS.update({
+ 'jee-main-photo-signature-size': dict(
+  id='jee', name='JEE Main (NTA)',
+  title='JEE Main Photo Size 2026 Resizer – Photo 10–200 KB, Signature 10–100 KB, JPG | PDFfoto',
+  desc='Resize your JEE Main 2026 photograph to 3.5×4.5 cm, 10–200 KB and your signature to 3.5×1.5 cm, 10–100 KB, saved as JPG files named Photograph and Signature. Free and private — nothing uploaded.',
+  h1='JEE Main Photo & Signature Resizer',
+  sub='Photograph and signature for the JEE Main application form — the KB ranges from the NTA information bulletin, JPG, nothing uploaded.',
+  slots=[dict(PHOTO, file='Photograph', w=413, h=531, min=10, max=200, flex=True, note='Recent colour photo, white background, at least 80% of the face (with ears) visible, no mask.'),
+         dict(SIGN, file='Signature', w=413, h=177, min=10, max=100, flex=True, note='Sign on white paper with a black pen.')],
+  rules=['Photograph: JPG, 10–200 KB, about 3.5 × 4.5 cm, file named “Photograph”.', 'Signature: JPG, 10–100 KB, about 3.5 × 1.5 cm, file named “Signature”.', 'Check the latest information bulletin on jeemain.nta.nic.in before you upload.'],
+  faq=[('What is the JEE Main photo size in KB?', 'A JPG between 10 KB and 200 KB, about 3.5 × 4.5 cm, with a white background and at least 80% of the face visible.'),
+       ('What is the JEE Main signature size?', 'A JPG between 10 KB and 100 KB, about 3.5 × 1.5 cm, signed on white paper.'),
+       ('What should the files be named?', 'The bulletin asks for the photo to be named “Photograph” and the signature “Signature” — the files from this page already have those names.'),
+       ('Are my files uploaded?', 'No. Everything is processed in your browser.')]),
+ 'cuet-photo-signature-size': dict(
+  id='cuet', name='CUET UG & PG (NTA)',
+  title='CUET Photo Size 2026 Resizer – Photo 10–200 KB, Signature 10–50 KB, JPG | PDFfoto',
+  desc='Resize your CUET UG 2026 photograph to 10–200 KB and signature to 10–50 KB in JPG for the NTA application form. White background, exact KB range. Free and private — nothing uploaded.',
+  h1='CUET Photo & Signature Resizer',
+  sub='Photograph and signature for the CUET application form — exact KB range, JPG, nothing uploaded.',
+  slots=[dict(PHOTO, w=413, h=531, min=10, max=200, flex=True, note='Recent colour photo, white background, at least 80% of the face (with ears) visible, no mask.'),
+         dict(SIGN, w=413, h=177, min=10, max=50, flex=True, note='Sign on white paper with a black pen, not in capital letters.')],
+  rules=['Photograph: JPG, 10–200 KB, white background.', 'Signature: JPG, 10–50 KB (CUET UG 2026 bulletin).', 'CUET PG has asked for other signature limits in some years — open “Change size” if your bulletin differs.'],
+  faq=[('What is the CUET photo size in KB?', 'A JPG between 10 KB and 200 KB with a white background and at least 80% of the face visible.'),
+       ('What is the CUET signature size?', 'For CUET UG 2026, a JPG between 10 KB and 50 KB. Check your own bulletin, as limits have changed between years and between UG and PG.'),
+       ('Are my files uploaded?', 'No. Everything is processed in your browser.')]),
+ 'rrb-ntpc-signature-size': dict(
+  id='rrb', name='RRB NTPC, Group D, ALP & Technician',
+  title='RRB NTPC Signature Size 2026 Resizer – 30–49 KB JPG, Min 140×60 px | PDFfoto',
+  desc='Resize your signature to 30–49 KB JPG (at least 140×60 pixels) for RRB NTPC, Group D, ALP and Technician 2026 forms. The photo is now taken live in the form. Free and private — nothing uploaded.',
+  h1='RRB NTPC Signature Resizer',
+  sub='Railway (RRB) 2026 forms take your photo live with the camera — the signature still has to be uploaded as a 30–49 KB JPG.',
+  slots=[dict(SIGN, w=420, h=180, min=30, max=49, flex=True, minW=140, maxW=800, note='Running handwriting in black ink on white paper, not capital letters.')],
+  rules=['Signature: JPG, 30–49 KB, at least 140 × 60 pixels (CEN 06/2026 and 07/2026).', 'Photograph: captured live with your webcam or phone camera during the application — no photo file is uploaded.', 'If a clean signature is below 30 KB, blank padding is added inside the JPG so it reaches the minimum; the picture stays the same.'],
+  faq=[('What is the RRB NTPC signature size in KB?', 'A JPG between 30 KB and 49 KB, at least 140 × 60 pixels, in running handwriting on white paper.'),
+       ('Do I need to upload a photo for RRB NTPC 2026?', 'No. The 2026 forms capture a live photograph with your camera during the application; only the signature is uploaded.'),
+       ('Are my files uploaded?', 'No. Everything is processed in your browser.')]),
+})
+
+HI = {'hub': ('ऑनलाइन फॉर्म के लिए फोटो और सिग्नेचर का साइज़ कैसे बदलें?', 'फॉर्म में लिखे पिक्सेल और KB डालें, फिर अपनी फोटो और सिग्नेचर चुनें — सही साइज़ की JPG तुरंत डाउनलोड हो जाती है।'), 'ibps': ('IBPS फोटो और सिग्नेचर का साइज़ कितना होना चाहिए?', 'फोटो 200 × 230 पिक्सेल और 20–50 KB, सिग्नेचर 140 × 60 पिक्सेल और 10–20 KB, दोनों JPG फॉर्मेट में। यह टूल दोनों को सही साइज़ में बदल देता है और कुछ भी अपलोड नहीं होता।'), 'sbi': ('SBI PO और Clerk के लिए फोटो और सिग्नेचर का साइज़ क्या है?', 'फोटो 200 × 230 पिक्सेल और 20–50 KB, सिग्नेचर 140 × 60 पिक्सेल और 10–20 KB, JPG फॉर्मेट में।'), 'ssc': ('SSC सिग्नेचर का साइज़ कितना होना चाहिए?', 'सिग्नेचर JPG फॉर्मेट में 10–20 KB का होना चाहिए, लगभग 6.0 × 2.0 सेमी। SSC CGL और CHSL में फोटो आवेदन के दौरान कैमरे से लाइव ली जाती है।'), 'upsc': ('UPSC फोटो और सिग्नेचर का साइज़ कितना है?', 'फोटो JPG में 20–200 KB और सिग्नेचर JPG में 20–100 KB (350–500 पिक्सेल) का होना चाहिए। सिग्नेचर एक ही सफ़ेद कागज़ पर तीन बार करके एक इमेज में स्कैन करें।'), 'neet': ('NEET फोटो का साइज़ कितना होना चाहिए?', 'पासपोर्ट साइज़ और पोस्टकार्ड साइज़ (4 × 6 इंच) फोटो JPG में 10–200 KB, और सिग्नेचर 4–30 KB का होना चाहिए।'), 'photo-20-50': ('फोटो को 20 से 50 KB में कैसे करें?', 'फोटो इस पेज पर डालें — वह 200 × 230 पिक्सेल में कटकर 20–50 KB की JPG बन जाती है। कुछ भी अपलोड नहीं होता।'), 'jee': ('JEE Main फोटो और सिग्नेचर का साइज़ कितना है?', 'फोटो JPG में 10–200 KB (लगभग 3.5 × 4.5 सेमी, नाम “Photograph”) और सिग्नेचर JPG में 10–100 KB (नाम “Signature”) होना चाहिए।'), 'cuet': ('CUET फोटो और सिग्नेचर का साइज़ कितना है?', 'CUET UG 2026 में फोटो JPG में 10–200 KB और सिग्नेचर JPG में 10–50 KB होना चाहिए, सफ़ेद बैकग्राउंड के साथ।'), 'rrb': ('RRB NTPC सिग्नेचर का साइज़ कितना है?', 'सिग्नेचर JPG में 30–49 KB और कम से कम 140 × 60 पिक्सेल होना चाहिए। 2026 में फोटो आवेदन के दौरान कैमरे से लाइव ली जाती है।'), 'sign-10-20': ('सिग्नेचर को 10 से 20 KB में कैसे करें?', 'सफ़ेद कागज़ पर किए सिग्नेचर की फोटो डालें — टूल किनारे हटाकर बैकग्राउंड सफ़ेद करता है और 10–20 KB की JPG बनाता है।')}
 
 ALL = list(EXAMS)
 
