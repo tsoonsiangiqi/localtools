@@ -99,7 +99,7 @@ EXAMS = {
        ('What is the NEET signature size?', 'A JPG between 4 KB and 30 KB, signed in running handwriting with a black pen.'),
        ('Are my files uploaded?', 'No. Everything is processed in your browser.')]),
  'photo-resize-20kb-50kb': dict(
-  id='photo-20-50', name='any form that asks for a 20–50 KB photo',
+  id='photo-20-50', name='any form that asks for a 20–50 KB photo', h2='Photo size for online forms (20–50 KB)',
   title='Photo Resize 20 KB to 50 KB – Passport Photo for Online Forms, Free | PDFfoto',
   desc='Resize a photo to between 20 KB and 50 KB (200×230 px by default) for job, exam and government application forms. Change the pixels or KB range if your form differs. Free, no upload.',
   h1='Resize Photo to 20–50 KB',
@@ -110,7 +110,7 @@ EXAMS = {
        ('What if my form needs 10–100 KB or 300 × 400 px?', 'Open “Change size” and type the numbers before choosing the photo.'),
        ('Are my photos uploaded?', 'No. Everything happens in your browser.')]),
  'signature-resize-10kb-20kb': dict(
-  id='sign-10-20', name='any form that asks for a 10–20 KB signature',
+  id='sign-10-20', name='any form that asks for a 10–20 KB signature', h2='Signature size for online forms (10–20 KB)',
   title='Signature Resize 10 KB to 20 KB – 140×60 px Signature for Online Forms, Free | PDFfoto',
   desc='Resize a scanned signature to between 10 KB and 20 KB (140×60 px by default) for exam, bank and government application forms. Trims the paper, whitens the background, JPG. Free, no upload.',
   h1='Resize Signature to 10–20 KB',
@@ -229,7 +229,7 @@ def page(slug, X):
   <div class="exam-grid">{''.join(card(i, s, DOCLINK.get(X['id'])) for i, s in enumerate(slots))}</div>
   <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
   <section class="content">
-    <h2>{e(X['name'])} photo and signature size</h2>
+    <h2>{e(X.get('h2', X['name'] + ' photo and signature size'))}</h2>
     <table class="spec-table"><tr><th>Document</th><th>Pixels</th><th>File size</th><th>Format</th></tr>{rows}</table>
     <ul>{rules}</ul>
     <p style="color:var(--muted)">Sizes checked in {UPDATED}. Rules can change with each notification, so always compare with the official notice before you submit. You can change any size under “Change size” on the cards.</p>
