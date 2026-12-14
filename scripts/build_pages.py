@@ -165,7 +165,25 @@ for c in C:
         others = ''.join(f'<li><a href="passport-photo/{o["slug"]}.html">{e(label(c, o))}</a> ({o["widthMm"]}×{o["heightMm"]} mm)</li>' for o in c['documents'] if o is not d)
         reqs = ''.join(f'<li>{e(r)}</li>' for r in d['requirements'])
         off = f'<p>Official source: <a href="{c["official"]}" rel="noopener">{e(c["official"])}</a>. Rules change — always double-check before you apply.</p>' if c['official'] else '<p>Rules change — always double-check with the issuing authority before you apply.</p>'
+        cm = f'{w/10:g} × {h/10:g} cm'
+        q = [(f'What is the {L} photo size?', f'{w} × {h} mm ({cm}, {inch}); {d["widthPx"]} × {d["heightPx"]} pixels for digital use.'),
+             (f'What background is required for a {L} photo?', d['background'] + '.'),
+             (f'What is the {L} photo size in cm and inches?', f'{cm}, which is {inch}.'),
+             (f'How big should the head be in a {L} photo?', f'About {d["headMm"]} mm from chin to the top of the head. The tool shows head guides and frames your face to this size.')]
+        rl = ' '.join(d['requirements']).lower()
+        gl = next((r for r in d['requirements'] if 'glasses' in r.lower()), None)
+        if gl:
+            extra = gl[len('No glasses'):].strip(' ()') if gl.startswith('No glasses') else ''
+            ans = ('No. Glasses are not allowed' + (f' ({extra})' if extra else '') + '. Take them off before the photo.') if gl.startswith('No glasses') else gl.rstrip('.') + '.'
+            q.append((f'Can I wear glasses in a {L} photo?', ans))
+        import re as _re
+        mm_ = _re.search(r'within the (?:last|past) (\d+) months?', rl)
+        if mm_:
+            q.append((f'How recent must a {L} photo be?', f'It must have been taken within the last {mm_.group(1)} months.'))
+        q.append((f'Can I make a {L} photo at home for free?', 'Yes. Upload a phone photo; the tool removes the background, crops to the official size and creates a printable 4x6 sheet, all in your browser.'))
+        faqhtml = ''.join(f'<h3>{e(a)}</h3><p>{e(b)}</p>' for a, b in q)
         content = f'''<section class="content">
+  <p class="answer"><b>Quick answer:</b> {e(L)} photo: {w} × {h} mm ({cm}), {d["widthPx"]} × {d["heightPx"]} px, {e(d["background"].lower())} background, head about {d["headMm"]} mm.</p>
   <h2>{e(L)} photo size and requirements</h2>
   <table style="border-collapse:collapse;width:100%;font-size:15px">
     <tr><td style="padding:6px 0"><b>Photo size</b></td><td>{w} × {h} mm ({inch})</td></tr>
@@ -180,12 +198,11 @@ for c in C:
   <li>Look straight at the camera with a neutral expression and both eyes open.</li>
   <li>Upload above — the size, background ({e(d["bgColorLabel"])}) and framing are already set for {e(L)}.</li>
   <li>Download the digital file for online forms, or print the 4×6" sheet.</li></ol>
+  <h2>FAQ</h2>
+  {faqhtml}
   {f"<h2>Other {e(c['name'])} photo sizes</h2><ul>{others}</ul>" if others else ''}
   <p><a href="passport-photo/">← All countries</a></p>
 </section>'''
-        q = [(f'What is the {L} photo size?', f'{w} × {h} mm ({inch}); {d["widthPx"]} × {d["heightPx"]} pixels for digital use.'),
-             (f'What background is required for a {L} photo?', d['background'] + '.'),
-             (f'Can I make a {L} photo at home for free?', 'Yes. Upload a phone photo; the tool removes the background, crops to the official size and creates a printable 4x6 sheet, all in your browser.')]
         ld = [faq(q), {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Passport photo', 'item': f'{SITE}/passport-photo/'},
             {'@type': 'ListItem', 'position': 2, 'name': L, 'item': f'{SITE}/passport-photo/{d["slug"]}.html'}]}]

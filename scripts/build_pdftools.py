@@ -45,7 +45,7 @@ TOOLS = {
         ('Is it free and private?', 'Yes. The conversion runs inside your browser, so your PDF is never uploaded, and there is no sign-up or watermark.'),
         ('Can I convert PDF to PNG?', 'Yes, choose PNG as the format. PNG is lossless and best for text and diagrams.'),
         ('Does it work with scanned PDFs?', 'Yes. Scanned pages are rendered as images just like any other page.')],
-   kind='pdf2img', key='pdf to jpg'),
+   kind='pdf2img', key='pdf to jpg', howto='convert PDF to JPG'),
  'split-pdf': dict(
    title='Split PDF – Free Online PDF Splitter, Extract Pages, No Upload | PDFfoto',
    desc='Split a PDF into single pages or custom page ranges for free. Extract the pages you need in your browser - no upload, no sign-up, no watermark.',
@@ -56,7 +56,7 @@ TOOLS = {
    faq=[('How do I split a PDF into separate pages?', 'Choose “Every page into its own PDF”, drop your file and download the ZIP.'),
         ('How do I extract specific pages from a PDF?', 'Choose “Custom ranges” and type the pages, e.g. 2-4 or 1, 3, 7. Each range is saved as a separate PDF.'),
         ('Is my PDF uploaded?', 'No. Splitting happens in your browser.'), ('Can I split a password-protected PDF?', 'Remove the password first; encrypted PDFs cannot be split.')],
-   kind='split', key='split pdf'),
+   kind='split', key='split pdf', howto='split a PDF'),
  'compress-pdf': dict(
    title='Compress PDF – Reduce PDF Size to 100KB, 200KB, 1MB Free, No Upload | PDFfoto',
    desc='Compress PDF files online for free and make them small enough for email and upload forms. Three compression levels. Runs in your browser - no upload, no watermark.',
@@ -69,7 +69,7 @@ TOOLS = {
         ('Will the text still be selectable?', 'No. To get large savings, each page is turned into an optimized image, so text cannot be selected or searched afterwards. Keep your original if you need editable text.'),
         ('Is my PDF uploaded?', 'No. Compression runs in your browser, so contracts and IDs stay on your device.'),
         ('What if the file gets bigger?', 'Some PDFs are already optimized. In that case we keep your original and suggest a stronger level.')],
-   kind='compress', key='compress pdf'),
+   kind='compress', key='compress pdf', howto='compress a PDF'),
  'word-to-pdf': dict(
    title='Word to PDF Converter – Free DOCX to PDF Online, No Upload | PDFfoto',
    desc='Convert Word documents (DOCX) to PDF online for free. Pages, images, tables, headers and footers are kept. Runs in your browser - no upload, no sign-up, no watermark.',
@@ -98,7 +98,7 @@ TOOLS = {
         ('Is my PDF uploaded?', 'No. Everything happens in your browser.')],
    kind='rotate', key='rotate a PDF'),
  'organize-pdf': dict(
-   title='Organize PDF – Reorder, Delete and Rotate Pages Online Free | PDFfoto',
+   title='Rearrange PDF Pages Online Free – Organize, Reorder, Delete & Rotate | PDFfoto',
    desc='Rearrange PDF pages by drag and drop, delete pages you do not need and rotate single pages. Free, in your browser, no upload, no watermark.',
    h1='Organize PDF', sub='Drag pages into a new order, delete pages and rotate single pages.', badge='🔒 Edited on your device · nothing uploaded',
    opts='', extra='<div class="thumbs" id="pages"></div><p class="center"><button class="btn" id="save" type="button" hidden>Save PDF</button></p>',
@@ -194,7 +194,7 @@ def page(slug, T):
   </div>
   <div class="ad-slot"><!-- ADSENSE ad unit --> Ad</div>
   <section class="content">
-    <h2>How to {T['key']} online</h2>
+    <h2>How to {T.get('howto', T['key'])} online</h2>
     <ol>{steps}</ol>
     <h2>FAQ</h2>{faq}
     <h2>More PDF tools</h2><p>{others}</p>
