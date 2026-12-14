@@ -16,6 +16,28 @@ FAQ_H2 = re.compile(r'<h2[^>]*>\s*(FAQ|Frequently asked questions|Common questio
 PUBLISHER = {'@type': 'Organization', 'name': 'PDFfoto', 'url': SITE + '/', 'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png'}}
 
 EXTRA = {
+ 'jpg-to-pdf.html': [
+  ('How do I combine multiple JPG images into one PDF?', 'Add all the images at once, drag them into the order you want, keep "One PDF" selected and click Create PDF. Every image becomes one page of the same PDF.'),
+  ('How do I convert JPG to PDF on iPhone or Android?', 'Open this page in Safari or Chrome, tap the box and pick photos from your gallery or Files, then tap Create PDF. The PDF is saved to your downloads; no app is needed.'),
+  ('Is this JPG to PDF converter free without sign-up?', 'Yes. It is free, needs no account and adds no watermark.'),
+  ('Can I convert JPEG, PNG and HEIC to PDF too?', 'Yes. JPG and JPEG are the same format, and PNG, WebP, GIF, BMP and iPhone HEIC photos work the same way.'),
+  ('How do I make the PDF smaller?', 'Images keep their original quality, so the PDF can be large. Run it through Compress PDF afterwards to reach a size such as 1 MB or 200 KB.'),
+ ],
+ 'pdf-to-jpg.html': [
+  ('How do I convert a PDF to high-quality JPG?', 'Choose Print (300 DPI) before you drop the PDF. 150 DPI is fine for screens and sharing; 300 DPI gives sharp images for printing.'),
+  ('Can I save only one page of a PDF as JPG?', 'Yes. Every page is shown as its own image, so you can download just the page you need, or all pages as a ZIP.'),
+  ('How do I convert PDF to JPG on iPhone or Android?', 'Open this page in your phone browser, pick the PDF from Files and download the images. No app or sign-up is needed.'),
+  ('Is there a watermark or page limit?', 'No watermark is added, and you do not need an account.'),
+ ],
+ 'organize-pdf.html': [
+  ('How do I rearrange PDF pages online for free?', 'Drop the PDF here, drag the page thumbnails into the new order, then click Save PDF. It is free, with no sign-up and no watermark.'),
+  ('Can I move a page to the start or end of a PDF?', 'Yes. Drag its thumbnail to the first or last position, or use the ← → buttons to move it one place at a time.'),
+  ('Can I rotate or remove pages at the same time?', 'Yes. Use ⟳ to rotate a page and ✕ to delete it, then save once.'),
+ ],
+ 'split-pdf.html': [
+  ('How do I split a PDF online for free?', 'Drop the PDF here, choose every page or your own ranges, and download the files. It is free, with no sign-up and no watermark.'),
+  ('How do I split a PDF on iPhone or Android?', 'Open this page in your phone browser, pick the PDF from Files and download the parts. No app is needed.'),
+ ],
  'merge-pdf.html': [
   ('How do I merge PDF files on iPhone or Android?', 'Open this page in Safari or Chrome, tap the box to pick your PDFs from Files, put them in order and tap Merge PDFs. The combined file is saved to your downloads; no app is needed.'),
   ('Can I change the order of the files?', 'Yes. Use the ↑ and ↓ buttons next to each file before you merge. The PDFs are joined from top to bottom.'),
@@ -87,6 +109,20 @@ for p in ROOT.rglob('*.html'):
     s = re.sub(r'\n?<!-- seo -->.*?<!-- /seo -->', '', s, flags=re.S)
     if rel in EXTRA:
         s = add_extra(s, EXTRA[rel])
+        def _sync(m):
+            try:
+                obj = json.loads(m.group(1))
+            except Exception:
+                return m.group(0)
+            objs = obj if isinstance(obj, list) else [obj]
+            for o2 in objs:
+                if isinstance(o2, dict) and o2.get('@type') == 'FAQPage':
+                    have = {x.get('name') for x in o2.get('mainEntity', [])}
+                    for q, a in EXTRA[rel]:
+                        if q not in have:
+                            o2['mainEntity'].append({'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}})
+            return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + '</script>'
+        s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', _sync, s, flags=re.S)
     canon = re.search(r'<link rel="canonical" href="(.*?)">', s)
     url = canon.group(1) if canon else SITE + '/' + ('' if rel == 'index.html' else rel.replace('index.html', ''))
     lang = (re.search(r'<html lang="([^"]+)"', s) or [None, 'en'])[1]
