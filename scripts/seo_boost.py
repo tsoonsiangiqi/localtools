@@ -107,6 +107,9 @@ for p in ROOT.rglob('*.html'):
     o = s
     rel = p.relative_to(ROOT).as_posix()
     s = re.sub(r'\n?<!-- seo -->.*?<!-- /seo -->', '', s, flags=re.S)
+    _idl = '<a class="link" href="id-photo.html">Passport &amp; ID Photo ✨</a>'
+    if _idl in s and 'href="country/">' not in s.split('</header>')[0]:
+        s = s.replace(_idl, _idl + '\n  <a class="link" href="country/">Popular by Country 🌏</a>', 1)
     if rel in EXTRA:
         s = add_extra(s, EXTRA[rel])
         def _sync(m):
