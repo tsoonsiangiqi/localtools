@@ -16,8 +16,11 @@ window.gtag = window.gtag || gtag;
 
 if (GA_ID) {
   const granted = stored === 'granted' || (!needsConsent && stored !== 'denied');
+  const adOK = !needsConsent && stored !== 'denied';
   gtag('consent', 'default', {
-    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    // Ads: outside the EEA/UK/CH personalised ads are allowed by default (disclosed in the privacy policy,
+    // opt-out via Google Ads Settings). Inside, they stay denied until consent (AdSense Privacy & messaging).
+    ad_storage: adOK ? 'granted' : 'denied', ad_user_data: adOK ? 'granted' : 'denied', ad_personalization: adOK ? 'granted' : 'denied',
     analytics_storage: granted ? 'granted' : 'denied', wait_for_update: 500,
   });
   gtag('js', new Date());
