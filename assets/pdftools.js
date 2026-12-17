@@ -1,3 +1,4 @@
+const escH = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 // PDF to JPG/PNG, Split PDF, Compress PDF, Word to PDF — all in the browser (pdf.js, pdf-lib, docx-preview, html2canvas).
 import { setupDrop, download, fmtSize, baseName, track, saveHistory } from './common.js';
 
@@ -193,7 +194,7 @@ function initWordTool() {
       track('word2pdf', { pages: pages.length });
     } catch (e) {
       console.error(e);
-      status('Could not convert this file: ' + (e.message || e) + '. If it is password-protected, remove the password first.');
+      status('Could not convert this file: ' + escH(e.message || e) + '. If it is password-protected, remove the password first.');
     }
   });
   $('print').onclick = () => last && printDocx(last).catch(e => alert('Print failed: ' + e.message));
@@ -280,7 +281,7 @@ export function initPdfTool(kind) {
       progress(1);
     } catch (e) {
       console.error(e);
-      status('Could not process this PDF: ' + (e.message || e) + (/encrypt|password/i.test(e.message || '') ? ' (password-protected PDFs are not supported)' : ''));
+      status('Could not process this PDF: ' + escH(e.message || e) + (/encrypt|password/i.test(e.message || '') ? ' (password-protected PDFs are not supported)' : ''));
     }
   });
 }

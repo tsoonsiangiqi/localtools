@@ -1,3 +1,4 @@
+const escH = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 // Rotate, Organize (reorder / delete pages), Page numbers, Watermark, Sign PDF, PDF to Text — all in the browser.
 import { setupDrop, download, fmtSize, baseName, track, saveHistory } from './common.js';
 
@@ -334,7 +335,7 @@ export function init(kind) {
       await TOOLS[kind](f, data);
     } catch (e) {
       console.error(e);
-      status(/^type the page/.test(e.message || '') ? '⚠️ Please ' + e.message : 'Could not process this PDF: ' + (e.message || e) + (/encrypt|password/i.test(e.message || '') ? ' (password-protected PDFs are not supported)' : ''));
+      status(/^type the page/.test(e.message || '') ? '⚠️ Please ' + escH(e.message) : 'Could not process this PDF: ' + escH(e.message || e) + (/encrypt|password/i.test(e.message || '') ? ' (password-protected PDFs are not supported)' : ''));
     }
     if (['rotate', 'numbers', 'watermark'].includes(kind)) $('rerunbox').hidden = false;
   };

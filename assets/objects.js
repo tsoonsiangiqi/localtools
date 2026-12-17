@@ -1,3 +1,4 @@
+const escH = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 // Remove Objects: paint over something in YOUR photo and AI fills the area in.
 // Model: MI-GAN (Picsart AI Research, MIT License) run with onnxruntime-web (MIT), entirely in the browser.
 import { setupDrop, download, baseName, track, saveHistory } from './common.js';
@@ -193,7 +194,7 @@ export function initObjects() {
     status('Paint over what you want to remove, then click <b>Remove</b>. Loading the AI model in the background…');
     getSession(p => status(`Paint over what you want to remove. Downloading the AI model (first time only)… ${Math.round(p * 100)}%`))
       .then(() => status('Ready. Paint over what you want to remove, then click <b>Remove</b>.'))
-      .catch(e => status('Could not load the AI model: ' + e.message));
+      .catch(e => status('Could not load the AI model: ' + escH(e.message)));
   };
   setupDrop($('drop'), $('file'), fs => load(fs[0]));
 
@@ -214,7 +215,7 @@ export function initObjects() {
       maskCv.getContext('2d').clearRect(0, 0, maskCv.width, maskCv.height); redraw();
       status(`<span class="ok">Done</span> in ${((performance.now() - t0) / 1000).toFixed(1)} s. Paint more areas to keep cleaning, or download.`);
       track('remove_objects');
-    } catch (e) { console.error(e); status('Something went wrong: ' + (e.message || e)); }
+    } catch (e) { console.error(e); status('Something went wrong: ' + escH(e.message || e)); }
     finally { $('remove').disabled = false; }
   };
   $('save').onclick = () => img.toBlob(b => { download(b, name + '-clean.jpg'); saveHistory(b, name + '-clean.jpg', 'Remove Objects'); }, 'image/jpeg', 0.95);
