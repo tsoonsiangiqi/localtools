@@ -167,3 +167,28 @@ for p in ROOT.rglob('*.html'):
         p.write_text(s)
         n += 1
 print('seo_boost', n, 'pages')
+
+# --- Focus the index: pages Google has never shown (data/noindex.txt) are kept for users but set to noindex,
+# dropped from the sitemap, and removed from other pages' hreflang sets.
+NOI = ROOT / 'data' / 'noindex.txt'
+if NOI.exists():
+    noidx = {l.strip() for l in NOI.read_text().splitlines() if l.strip()}
+    urls = {SITE + '/' + p for p in noidx}
+    k = 0
+    for p in ROOT.rglob('*.html'):
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.startswith(('node_modules/', 'pins/', 'promo/')):
+            continue
+        key = rel[:-len('index.html')] if rel.endswith('index.html') else rel
+        s = o = p.read_text()
+        if key in noidx:
+            s = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex,follow">', s)
+        s = re.sub(r'\s*<link rel="alternate" hreflang="[^"]+" href="([^"]+)">',
+                   lambda m: '' if m.group(1) in urls else m.group(0), s)
+        if s != o:
+            p.write_text(s); k += 1
+    sm = ROOT / 'sitemap.xml'
+    x = sm.read_text()
+    x = re.sub(r'\s*<url><loc>([^<]+)</loc>.*?</url>', lambda m: '' if m.group(1) in urls else m.group(0), x)
+    sm.write_text(x)
+    print('noindex focus:', len(noidx), 'pages noindexed;', k, 'files touched')
